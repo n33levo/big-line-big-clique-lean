@@ -1,0 +1,2908 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={The big-line--big-clique conjecture is true},
+  pdfauthor={Sohail (Neel) Sarkar},
+  pdfkeywords={visibility graph, collinear points, projective rigidity}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\allowdisplaybreaks[2]
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\vx}{\mathbf v}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inv}{\mathcal I}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\urlstyle{same}
+
+\title{The big-line--big-clique conjecture is true}
+\author{Sohail (Neel) Sarkar}
+\address{University of Toronto, Toronto, Ontario, Canada}
+\email{sohail.sarkar@mail.utoronto.ca}
+\subjclass[2020]{Primary 52C10, 05D10. Secondary 52C25}
+\keywords{Visibility graph, collinear points, big-line--big-clique conjecture,
+  projective rigidity}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Two points of a finite planar set are visible if their open segment
+contains no other point of the set. We prove the big-line--big-clique
+conjecture of K\'ara, P\'or and Wood. For every $\ell,k\ge2$, every
+sufficiently large finite planar set contains $\ell$ collinear points
+or $k$ pairwise visible points. We argue by induction on $k$.
+If the conjecture failed, a finite-field argument would give
+arbitrarily large counterexamples admitting nonprojective
+infinitesimal motions that preserve collinearities. By tracking
+the order of the points as the direction of projection rotates,
+we show that the limiting motion must be projective, contradicting
+its normalization.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $P$ be a finite set of points in the plane. Two distinct points
+$p,q\in P$ are \emph{visible} if $(p,q)\cap P=\varnothing$, where
+$(p,q)$ denotes the open segment joining them. Otherwise we call the
+pair \emph{blocked} and each point of $(p,q)\cap P$ a \emph{blocker}.
+The \emph{visibility graph} $G(P)$ has vertex set $P$ and an edge
+for each visible pair.
+
+How large can $P$ be if no line contains $\ell$ of its points and
+$G(P)$ has no $K_k$? For $\ell,k\ge2$, write $N(\ell,k)$ for the
+least integer $n$ such that every finite planar set of at least $n$
+points contains $\ell$ collinear points or $k$ pairwise visible
+points. Put $N(\ell,k)=\infty$ if there is no such $n$.
+K\'ara, P\'or and Wood~\cite{KPW} conjectured that $N(\ell,k)$ is
+always finite.
+
+Deleting one point can create many visibility edges. Take the
+centre of a circle and the endpoints of $m$ distinct diameters.
+Removing the centre makes all $m$ opposite pairs visible. We use
+convex restrictions to retain all blockers and allow edge
+deletions of bounded degree.
+
+\begin{theorem}\label{thm:main}
+Let $L,k$ be positive integers and let $\Delta\ge0$ be an integer.
+There is an integer $B(L,k,\Delta)$ with the following property.
+Suppose that $P\subset\R^2$ is finite, $|P|\ge B(L,k,\Delta)$, and
+every line contains at most $L$ points of $P$. If $G_{\mathrm{del}}$ is a subgraph
+of $G(P)$ of maximum degree at most $\Delta$, then $G(P)-E(G_{\mathrm{del}})$
+contains a $K_k$.
+\end{theorem}
+
+\begin{corollary}[Big-line--big-clique conjecture]\label{cor:blbc}
+For every pair of integers $\ell,k\ge2$, the number $N(\ell,k)$ is finite.
+\end{corollary}
+\begin{proof}
+Take $L=\ell-1$ and $\Delta=0$ in Theorem~\ref{thm:main}.
+\end{proof}
+
+Conversely, the conjecture implies Theorem~\ref{thm:main}.
+In a visible clique of order $(k-1)(\Delta+1)+1$, colour the graph
+of deleted edges properly with $\Delta+1$ colours. A largest colour
+class contains a surviving $K_k$. In the induction we vary
+$\Delta$ while keeping the clique size fixed.
+
+\subsection{Earlier work}
+
+The conjecture is immediate for $\ell\le3$. K\'ara, P\'or and
+Wood~\cite{KPW} proved it for $k\le4$. Addario-Berry and
+coauthors~\cite{Addario} obtained the case $(\ell,k)=(4,5)$,
+as recorded by Abel et al.~\cite{Abel}. Abel et al.\ proved
+the case $k=5$ for every $\ell$ by minimizing the area of a convex
+pentagon with no points of the set in its interior. Bar\'at et
+al.~\cite{Barat} showed that $328\ell^2$ points suffice to force
+$\ell$ collinear points or a strictly convex pentagon whose closed
+convex hull contains no other point of the set.
+
+For sets with no four collinear points, Hujter and
+Kisfaludi-Bak~\cite{HujterKisfaludiBak} proved that $2311$ points
+force chromatic number at least six. Bonnet~\cite{Bonnet} used
+this result and a weighted count of blocked pairs in a projection
+order to prove $N(4,6)\le 10^{11055931}$. Cambie~\cite{Cambie}
+subsequently obtained $N(4,6)\le880$. Bhattacharya et
+al.~\cite{Bhattacharya} showed that every sufficiently large
+finite set with no four collinear points contains seven points
+with at most one blocked pair.
+
+P\'or and Wood~\cite{PWBlockers} studied the number of blockers
+needed to obstruct visibility. They also constructed a countably
+infinite planar set with no four collinear points and no three
+pairwise visible points~\cite{PWInfinite}.
+
+Problems~69 and~70 in Green's list~\cite{Green} relate visibility
+to the question of when many collinear triples force many points
+onto a cubic. In~\cite{Sarkar} the author proved visibility bounds
+when all but a bounded number of the points lie on a cubic, when
+there are $O(|P|)$ lines containing exactly two points, and when the set lies on a
+fixed irreducible algebraic curve. The result on ordinary lines
+uses Green and Tao's structure theorem~\cite{GT}.
+
+\subsection{Outline of the proof}
+
+\emph{1. Induction and rigidity (Sections~\ref{sec:induction}--\ref{sec:rigid}).}
+Suppose the first failure occurs at clique size $t+1$. Every
+sufficiently large convex restriction contains a surviving $K_t$. Dividing it
+into strips gives many blocked pairs through each outside point.
+If all large counterexamples were rigid, those of any fixed large
+size would form finitely many projective equivalence classes.
+Overlapping restrictions would then give an injection of each larger
+counterexample into one fixed finite projective plane. Hence arbitrarily large
+counterexamples admit nonprojective infinitesimal motions.
+
+\emph{2. Coordinates and velocities (Sections~\ref{sec:sweep}--\ref{sec:motion}).}
+As the projection direction rotates, each swap of adjacent points
+sweeps out a parallelogram. Weighted counts below a line become
+Lipschitz functions on the resulting tiling. A determinant of two
+gradients counts pairs. Together with the bound on blocked pairs,
+this yields projective coordinates on a convex restriction in which
+the point measures tend to $\xi(dx)\,dY$ on the unit square, with
+$\xi$ diffuse. We normalize the motions so that the joint limiting
+law $\mu$ of positions and velocities cannot lie on the graph of
+a projective field.
+
+\emph{3. The local limit (Sections~\ref{sec:secondsweep}--\ref{sec:averaging}).}
+A blocker can approach an endpoint even when the endpoints stay
+apart. To recover the blocker relations, we repeat the sweep in the
+new coordinates, magnify the tiling by the number of points and
+take a local limit. Only then do we average over expanding regions.
+
+\emph{4. Velocities along lines (Sections~\ref{sec:lift}, \ref{sec:trans}--\ref{sec:affine}).}
+For finite restrictions recovered from this limit, projection in
+three dimensions gives an affine separator in the plane of abscissa
+and transverse velocity. Counting each endpoint once per incident
+pair gives the same limiting law on both sides. This law must lie on the
+separator. Thus for almost every line $Y=a+cx$ crossing the
+vertical sides of the square, the velocity $(u,v)$ satisfies
+\[
+ v-cu=\alpha(a,c)+\beta(a,c)x.
+\]
+
+\emph{5. The contradiction (Section~\ref{sec:identify}).}
+Two slopes determine a unique velocity almost everywhere.
+Smoothing in $Y$ and differentiating in $c$ show that this field
+is projective, contradicting the normalization of $\mu$.
+
+\subsection{Notation}
+Point sets are finite unless stated otherwise. A \emph{diffuse}
+measure has no atoms. We write $dq,dz$ for planar Lebesgue measure
+and $h_\#\mu$ for the image of $\mu$ under $h$. Subscripts on
+marginals specify the retained coordinates. We test weak convergence
+against bounded continuous functions and vague convergence against
+continuous functions of compact support~\cite{Billingsley,Kallenberg}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$x,y$ & endpoint ranks in Sections~\ref{sec:sweep}--\ref{sec:normalize},
+abscissas from Section~\ref{sec:secondsweep} on\\
+$q_{ij}$ & position of the pair $i,j$ in the tiling\\
+$M_n,H_n,T_n$ & measures of pairs, blocked pairs and triples with a chosen blocker\\
+$D_q$ & vector measure representing gradients at $q$\\
+$p=(a,c)^T$ & parameters of the line $Y=a+cx$ in the second sweep\\
+$\mathsf M,\mathsf H,\mathsf T$ & local limits of the rescaled counting measures\\
+$\widehat P,P$ & conditional pair intensity and its projection onto abscissas
+\end{tabular}
+\end{center}
+
+\section{Induction and convex restrictions}\label{sec:induction}
+
+We induct on $k$, simultaneously for all finite $L,\Delta$. The case
+$k=1$ is immediate. For $k=2$ and $L\ge2$, the nearest point on each
+ray from $p\in P$ is visible, so
+\[
+ \deg_{G(P)-E(G_{\mathrm{del}})}(p)\ge \frac{|P|-1}{L-1}-\Delta>0
+\]
+as soon as $|P|\ge (L-1)\Delta+2$. For $L=1$, no set of two points satisfies the
+line bound.
+
+Suppose Theorem~\ref{thm:main} fails, and let $k=t+1$ be the least
+failing clique size over all finite values of the other parameters.
+Then $t\ge2$, and
+\begin{equation}\label{eq:pred}
+ B(L',t,\Delta')<\infty
+ \qquad\text{for every finite }L',\Delta'.
+\end{equation}
+Fix $L\ge2$ and $\Delta\ge0$ witnessing failure, and set
+$B_0=B(L,t,\Delta)$. We may increase any threshold as needed. Each
+parameter in \eqref{eq:pred} will be fixed before the configuration
+size tends to infinity.
+
+\begin{definition}
+An \emph{admissible configuration} is a finite planar set $P$ with
+at most $L$ points on each line, together with a graph
+$G_{\mathrm{del}}\subseteq G(P)$ of maximum degree at most $\Delta$, such that
+$G(P)-E(G_{\mathrm{del}})$ contains no $K_{t+1}$. Its remaining edges are called
+\emph{surviving edges}. A \emph{convex restriction} is a set $P\cap C$
+with $C$ convex.
+\end{definition}
+
+Admissible configurations have unbounded order. Convex restrictions
+remain admissible. Indeed, every blocker between retained endpoints
+also lies in $C$, so $G(P\cap C)=G(P)[P\cap C]$. The graph of
+deleted edges is always restricted to the retained vertices.
+
+\begin{lemma}[Blocked pairs from a fixed point]\label{lem:blocked}
+If $Q$ is a convex restriction of an admissible configuration and
+$p\in P\setminus Q$, then at least
+\begin{equation}\label{eq:anchor}
+ \left\lfloor\frac{|Q|}{B_0}\right\rfloor-\Delta
+\end{equation}
+points of $Q$ form blocked pairs with $p$.
+\end{lemma}
+
+\begin{proof}
+Project $Q$ onto a line in a direction for which the images are
+distinct. Divide the resulting order into consecutive blocks of
+$B_0$ points and a remainder. Each full block is cut out of $Q$ by a strip,
+so it is a convex restriction and contains a surviving $K_t$. Some vertex of that clique
+is not joined to $p$ by a surviving edge, since otherwise it extends
+to a $K_{t+1}$. These vertices are distinct, and at most $\Delta$ of
+their pairs with $p$ are deleted edges.
+\end{proof}
+
+Applying the lemma on both sides of $p$ in a generic projection gives
+at least
+\begin{equation}\label{eq:globalblocked}
+ \frac{|P|}{B_0}-O(1)
+\end{equation}
+blocked partners, where the constant depends only on $B_0,\Delta$.
+A chosen blocker serves at most $L$ partners of a fixed $p$, since
+all these points lie on the same line.
+
+\section{Reduction to infinitesimal rigidity}\label{sec:rigid}
+
+We use the notion of infinitesimal rigidity for projective
+incidences studied in~\cite{BermanRigidity,Berman}. Here the lines
+are determined by points, so we can write all constraints in terms
+of point coordinates.
+
+Let $P=\{p_1,\ldots,p_n\}$. An \emph{infinitesimal motion}, or
+\emph{motion}, assigns a velocity $w_i\in\R^2$ to each $p_i$ so
+as to preserve all collinearities to first order. For a collinear
+triple, order the labels so that $p_s$ lies between $p_i$ and $p_j$.
+The equation is
+\begin{equation}\label{eq:flex}
+ \det\bigl(p_j-p_i,w_s-(1-\theta)w_i-\theta w_j\bigr)=0,
+ \qquad p_s=(1-\theta)p_i+\theta p_j,\quad 0<\theta<1.
+\end{equation}
+Indeed, writing $b=p_j-p_i$, the derivative of the collinearity
+determinant is
+\[
+ \det(w_j-w_i,\theta b)+\det(b,w_s-w_i)
+ =\det\bigl(b,w_s-(1-\theta)w_i-\theta w_j\bigr).
+\]
+We impose \eqref{eq:flex} on every collinear triple, irrespective
+of the deleted edges.
+
+Infinitesimal projective transformations have the form
+\begin{equation}\label{eq:pgl}
+ w(p)=d+Mp+(e\cdot p)p,
+ \qquad d,e\in\R^2,\quad M\in\R^{2\times2}.
+\end{equation}
+Indeed, differentiate the projective map
+\[
+ p\longmapsto
+ \frac{(I+\varepsilon M)p+\varepsilon d}{1-\varepsilon e\cdot p}
+\]
+at $\varepsilon=0$. Conversely, subtracting a scalar matrix from
+the infinitesimal generator makes its bottom right entry zero,
+giving precisely \eqref{eq:pgl}. We call a configuration
+\emph{infinitesimally projectively rigid}, or simply \emph{rigid},
+if all solutions of \eqref{eq:flex} have form \eqref{eq:pgl}.
+A solution of the linearized equations need not extend to a
+deformation.
+
+Rigidity is projectively invariant. A projectivity multiplies each
+collinearity determinant by a smooth nonzero factor. At a collinear
+triple the determinant vanishes, so its differential is multiplied
+by the same factor. Conjugation preserves projective motions.
+Admissibility is preserved when the projective denominator has one
+strict sign on the convex hull, since the map then preserves segments.
+
+\begin{lemma}[Extension from a convex restriction]\label{lem:extend}
+A motion on an admissible configuration that is projective on a
+convex restriction $Q$ of size at least $B_0(\Delta+L+1)$ is
+projective everywhere.
+\end{lemma}
+
+\begin{proof}
+Subtract the projective motion and put $C=\operatorname{conv}(Q)$.
+All velocities on $Q$ vanish, and every remaining point is outside
+$C$. Proceed in increasing distance from $C$. By \eqref{eq:anchor},
+$p\notin Q$ has at least $L$ blocked partners in $Q$, so two lie
+on distinct lines through $p$. Every blocker
+$s=(1-\theta)p+\theta q$, $q\in Q$, satisfies
+\[
+ \operatorname{dist}(s,C)
+ \le(1-\theta)\operatorname{dist}(p,C)
+ <\operatorname{dist}(p,C).
+\]
+Its velocity therefore vanishes. Equation~\eqref{eq:flex} makes
+$w_p$ parallel to both chosen directions, hence zero. The strict
+inequality also handles points at equal distance from $C$.
+\end{proof}
+
+\subsection{Reduction to one finite field}
+
+The finite field must be independent of the configuration size.
+
+\begin{lemma}\label{lem:reduction}
+For a finite set $S\subset\R$ there is a unital ring homomorphism
+from $\mathbb Z[S]$ to a finite field. Any prescribed finite list of
+nonzero elements of $\mathbb Z[S]$ can be required to have nonzero
+images.
+\end{lemma}
+
+\begin{proof}
+Adjoin the reciprocals of the listed elements to $S$. Take a maximal
+algebraically independent subset $t=(t_1,\ldots,t_r)$ of $S$ over
+$\mathbb Q$. Then $\mathbb Q(S)$ is a finite extension of
+$\mathbb Q(t)$, since it is generated by finitely many algebraic
+elements over that field. Choose a basis $b_1=1,b_2,\ldots,b_d$
+of this extension. The coordinates of all elements of $S$ and all
+products $b_i b_j$ in this basis belong to
+\[
+ R=\mathbb Z[t_1,\ldots,t_r,1/g(t)]
+\]
+for a single nonzero polynomial $g$ with integer coefficients,
+obtained by multiplying denominators. Hence
+$\mathcal R=\bigoplus_{i=1}^d Rb_i$ is a ring containing $\mathbb Z[S]$.
+
+Choose an integer tuple $a$ with $g(a)\ne0$ and a prime $p$ not
+dividing $g(a)$. Evaluation at $a$ followed by reduction modulo $p$
+maps $R$ onto $\mathbb F_p$. If $\mathfrak m$ is its kernel, the ring
+$\mathcal R/\mathfrak m\mathcal R$ is a $d$-dimensional vector space
+over $\mathbb F_p$, by the displayed basis construction. In particular
+it is finite and nonzero. Quotienting it by a maximal ideal gives the
+required finite field. The prescribed elements have inverses in
+$\mathcal R$, so none maps to zero.
+\end{proof}
+
+\begin{lemma}\label{lem:prime}
+There are arbitrarily large nonrigid admissible configurations.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that every admissible configuration of size at least
+$m$ is rigid, where we take $m>4L$. We shall apply
+Lemma~\ref{lem:reduction} to a finite list of points and changes of
+coordinates coming entirely from configurations of size $m$.
+
+\smallskip
+\noindent\emph{Finitely many normalized configurations.}
+A projective frame consists of four points, no three collinear.
+Any set of more than $3L$ labels contains a frame. Choose a noncollinear
+triple and then a fourth point outside the three lines it determines.
+In an ordered admissible $m$-tuple, send an ordered frame to
+\[
+ [1:0:0],\quad[0:1:0],\quad[0:0:1],\quad[1:1:1].
+\]
+There is a unique such projectivity. Indeed, the first three vectors
+of a frame form a basis and can be rescaled so their sum represents
+the fourth point.
+
+For each remaining label set one nonzero homogeneous coordinate equal
+to one. These charts, which may differ from point to point, give
+$d=2(m-4)$ free coordinates. Write down the determinant equations
+for the full list of collinear triples of the tuple. Their Jacobian
+has rank $d$ at the normalized tuple. A vector in its kernel pulls
+back under the fixed projectivity to a motion vanishing on the frame.
+Rigidity makes this motion projective. In normalized coordinates its
+generator has the three coordinate vectors and their sum as
+eigenvectors, hence is scalar. The kernel is therefore zero.
+
+Choose $d$ equations with nonsingular Jacobian there, and denote the
+resulting polynomial map by $f\colon\R^d\to\R^d$. To see that $f$
+has only finitely many nonsingular zeros, write
+\[
+ f(X)-f(Y)=B(X,Y)(X-Y),\qquad B(Y,Y)=Df(Y).
+\]
+The entries of $B$ are polynomials. One obtains its $j$th column
+by changing the $j$th coordinate alone in a telescoping sum and
+dividing the corresponding difference by $X_j-Y_j$. For each
+nonsingular zero $a$, the polynomial $\det B(X,a)$ is nonzero
+at $a$ and vanishes at every other zero $b$, since $B(b,a)(b-a)=0$.
+These polynomials are linearly independent by evaluation at the
+zeros. Their degrees are bounded in terms of $f$, so they belong
+to a finite-dimensional space. This proves finiteness. There are
+only finitely many choices of frame indices, charts, lists of triples
+and subsystems. Thus only finitely many normalized ordered tuples
+can occur.
+
+\smallskip
+\noindent\emph{A common field.}
+Represent each point of each tuple by a vector with one entry equal
+to one. For every identification of an ordered frame of one tuple
+with an ordered frame of another, take an invertible matrix for the
+unique projectivity between the frames. Apply
+Lemma~\ref{lem:reduction} to all coordinates and matrix entries.
+Require that the matrix determinants and one nonzero two-by-two
+minor for each pair of distinct points of each tuple remain nonzero.
+Write $F$ for the resulting field. Every tuple now consists of
+distinct points of $\mathbb P^2(F)$, and every chosen matrix is
+invertible over $F$ after reduction.
+
+\smallskip
+\noindent\emph{Overlapping restrictions.}
+In any admissible configuration of size $n\ge m$, take the intervals
+of $m$ consecutive labels in all generic projection orders. These are
+convex restrictions, so the preceding construction applies to them.
+Join two intervals if their intersection contains a frame.
+Within one order a slide by one position leaves $m-1>3L$ labels
+in common.
+
+Rotate the projection direction through a half-turn. At each of
+finitely many exceptional directions, disjoint tied blocks reverse.
+Each block contains at most $L$ labels. In an interval occupying
+the same positions before and after an event, only the blocks
+meeting its two ends can change membership. If the interval uses
+$h$ of the $s$ labels of such a block, it loses at most
+$\min(h,s-h)\le\lfloor L/2\rfloor$ of them. Thus at least
+$m-L>3L$ labels remain in common. This proves connectivity.
+Moreover, any two labels tie in some direction. In a nearby
+generic order the whole tied block is consecutive and fits in an
+interval of length $m$. Hence every pair occurs in one restriction.
+
+\smallskip
+\noindent\emph{Reduction of all labels.}
+Choose a normalization for each interval and fix one as the common
+coordinate system. Transport each point to this system by multiplying
+the matrices along a path of overlaps. At each step the matrix
+represents the actual change of coordinates because it agrees on
+a shared frame. Thus different choices of interval and path for the
+same label give proportional vectors over $\R$. All their two-by-two
+minors vanish, so the minors still vanish after reduction. Neither
+reduced vector is zero, since every matrix in the product remains
+invertible. The reduced projective point is therefore well defined.
+
+For any two labels, start in a common interval and use the same
+path for both. They remain distinct. This injects all $n$ labels
+into $\mathbb P^2(F)$ and gives
+\[
+ n\le |F|^2+|F|+1.
+\]
+The bound is independent of $n$, a contradiction.
+\end{proof}
+
+\section{Coplanarity of a finite lift}\label{sec:lift}
+
+In Section~\ref{sec:trans} we will attach a third coordinate to
+each point of a finite restriction. The first two coordinates will
+already be limits, so they may coincide or acquire new collinearities.
+We keep the labels, graph and lists of blockers of the original
+configuration.
+
+\begin{lemma}\label{lem:lift}
+Let an admissible configuration have $m$ labels. Assign them
+coordinates $(x_i,H_i,U_i)$, allowing coincidences. Suppose the
+following conditions hold.
+\begin{enumerate}
+\item The points $(x_i,H_i)$ are not all collinear. Every original
+      blocker projects to the closed segment between its endpoints.
+\item Each $x$-value occurs at most $B_0$ times.
+\item A pair with distinct $x$-values is not a deleted visibility
+      edge. All its original blockers lie on its open
+      three-dimensional segment and have strictly intermediate
+      $x$-values.
+\end{enumerate}
+For all sufficiently large $m$, depending only on the fixed
+parameters $L,t,\Delta$, the lifted labels are coplanar.
+Consequently $U_i=a+bx_i+cH_i$ for constants $a,b,c$.
+\end{lemma}
+
+\begin{proof}
+A subset of labels retaining every original blocker of each of
+its pairs has the induced visibility graph in the original coordinates. If it has at least $B_0$ labels,
+\eqref{eq:pred} gives a surviving $K_t$.
+
+\medskip
+\noindent\emph{Bounds on lines.}
+Every line in the $(x,H)$-plane contains at most $3B_0$ labels,
+counted with multiplicity. For vertical lines this follows from (2).
+For a nonvertical line $\ell$, choose a label $p$ at the least positive
+distance from it. Any label on $\ell$ with $x\ne x_p$ has a
+surviving edge to $p$. By (3), a blocker would project strictly
+between them, at a smaller positive distance from $\ell$.
+
+The labels on $\ell$ with $x<x_p$ retain their blockers by (1).
+If there were $B_0$ of them, their surviving $K_t$ would extend
+by $p$. The same holds for $x>x_p$, and (2) bounds those with
+$x=x_p$ by $B_0$. This proves the claim. A line in three dimensions
+also contains at most $3B_0$ labels, since its projection is a line
+or a point.
+
+\medskip
+\noindent\emph{Bounds on planes.}
+Suppose the lift spans three dimensions. For any plane $\Pi$,
+choose a label $p$ at the least positive distance from it. Separately
+on each side $x<x_p$ and $x>x_p$, retain one representative of
+each distinct location on $\Pi$. The distance argument makes
+every representative adjacent to $p$ by a surviving edge.
+
+In the visibility graph of these locations, delete edges whose
+representatives have equal $x$-values, deleting at most $B_0$ edges
+per vertex. Every remaining edge survives in the original graph.
+Indeed, by (3) an original blocker would lie strictly between the
+two locations in $\Pi$, on the same side of $x_p$. Its location
+would therefore be present and prevent visibility. Condition (3)
+also rules out a deleted edge.
+
+Set $C_1=B(3B_0,t,B_0)$. The line bound just proved applies, so either
+side having $C_1$ locations would give a $K_t$ extendible by $p$.
+Each location has at most $B_0$ labels, and at most $B_0$ labels
+have $x=x_p$. Every plane therefore contains at most
+\[
+ C_2=B_0+2B_0C_1
+\]
+labels.
+
+\medskip
+\noindent\emph{Projection from a point of least abscissa.}
+Choose $p$ with minimal $x$ and project all labels with $x>x_p$
+from $p$ to the plane $x=x_p+1$ by the map
+\[
+ \pi(r)=p+\frac{r-p}{x_r-x_p}.
+\]
+Represent each distinct projected
+point by the nearest label on its ray. That representative has a
+surviving edge to $p$, since a blocker would be nearer on the
+same ray. The bound on labels per line gives at least $(m-B_0)/(3B_0)$ projected points.
+At most $C_2$ lie on any line, since it and $p$ span a plane.
+
+Delete projected visibility edges whose representatives have equal
+original $x$-values, at degree at most $B_0$. All remaining edges
+survive originally. Indeed, an original blocker
+$r=(1-\theta)r_1+\theta r_2$ has $x_r>x_p$ by (3). Its projection
+is strictly between the distinct endpoint images, with weights
+proportional to
+\[
+ (1-\theta)(x_{r_1}-x_p),\qquad
+ \theta(x_{r_2}-x_p).
+\]
+Both weights are positive, and the blocker's image is retained
+regardless of its ray representative, contradicting projected
+visibility.
+
+Put $C_3=B(C_2,t,B_0)$. If $m\ge B_0+3B_0C_3$, induction supplies a
+surviving $K_t$ of representatives, which extends by $p$, a
+contradiction. The constants are chosen successively as
+$B_0,C_1,C_2,C_3$, always using clique size $t$ in \eqref{eq:pred}.
+Thus the lift is coplanar. Since its $(x,H)$-projection is not
+collinear, the containing plane has a nonzero $U$-coefficient,
+giving the asserted formula.
+\end{proof}
+
+\section{A sweep and its pair measures}\label{sec:sweep}
+
+Consider a sequence of nonrigid admissible configurations of sizes
+$n\to\infty$ given by
+Lemma~\ref{lem:prime}. Rotate slightly and label the points
+$p_i=(X_i,Y_i)$ so that $X_1<\cdots<X_n$. Put $r_i=i/n$.
+The ranks are asymptotically uniform even when the abscissas
+concentrate near a single point.
+
+\subsection{The tiling}
+
+Order the numbers $Y_i-aX_i$ as $a$ increases from $-\infty$ to
+$+\infty$. The order changes from $1,\ldots,n$ to $n,\ldots,1$.
+At a tie, a consecutive block of collinear points reverses.
+Just before the event the block is in increasing order of $X_i$.
+Resolve its reversal into adjacent swaps, using each pair once.
+Disjoint tied blocks may be treated in any order. This determines
+the drawing while retaining the original collinearities and
+visibility relations. Projection orders of this kind are
+classical~\cite{GP}.
+
+For each order, draw a path starting at the origin with steps
+$e_i=n^{-1}(1,r_i)$ taken in that order. We call an initial segment
+of the order a \emph{prefix} and the sum of its steps its prefix
+vector. Swapping $e_i,e_j$ for $i<j$ replaces the lower path around
+their parallelogram by the upper path (Figure~\ref{fig:swap}).
+Each path is a graph over the horizontal axis, and each swap
+raises this graph on the interval between the two common vertices.
+Thus
+the tiles have disjoint interiors and fill the region between
+the first and last paths. This is the usual sweep tiling
+\cite{FW}, here of the convex polygon
+\[
+ Z_n=\sum_{i=1}^n[0,e_i].
+\]
+At a fixed horizontal coordinate, increasing and decreasing rank
+orders give the lowest and highest points of this Minkowski sum.
+The tile $T_{ij}$ has area $(r_j-r_i)/n^2$. Assign to this pair
+the location
+\begin{equation}\label{eq:base}
+ q_{ij}=\sum_{p_s\text{ strictly below the line }p_ip_j}e_s.
+\end{equation}
+The points strictly below the event line form the prefix before
+the entire tied block. Every point of $T_{ij}$ equals $q_{ij}$
+plus a sum of at most $L$ steps with coefficients in $[0,1]$. Hence
+\begin{equation}\label{eq:disttile}
+ \sup_{q\in T_{ij}}|q-q_{ij}|\le \sqrt2 L/n.
+\end{equation}
+In particular, if $p_s$ blocks the pair $p_i,p_j$, then
+$q_{is}=q_{ij}=q_{sj}$ even though the three tiles have disjoint
+interiors. We use the strict lower halfplane in \eqref{eq:base}
+precisely to have this equality.
+Summing the first or last $\lfloor un\rfloor$ ranks shows that
+$Z_n$ tends to the closure of
+\[
+ \Omega=\{(u,v):0<u<1,\ u^2/2<v<u-u^2/2\}.
+\]
+Every compact subset of $\Omega$ eventually lies in $Z_n$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.7,>=Stealth]
+\coordinate (S) at (0,0);
+\coordinate (I) at (2,0.5);
+\coordinate (J) at (2,1.8);
+\coordinate (T) at (4,2.3);
+\fill[black!7] (S)--(I)--(T)--(J)--cycle;
+\draw[thick,->] (S)--(I);
+\draw[thick,->] (I)--(T);
+\draw[thick,dashed,->] (S)--(J);
+\draw[thick,dashed,->] (J)--(T);
+\node[below left] at (S) {$s$};
+\node[below] at (I) {$s+e_i$};
+\node[above] at (J) {$s+e_j$};
+\node[above right] at (T) {$s+e_i+e_j$};
+\node at (2,1.16) {$T_{ij}$};
+\end{tikzpicture}
+\caption{The swap of $i<j$ replaces the lower path by the upper
+path. Here $s$ is the prefix vector immediately before the two
+steps. It can differ from $q_{ij}$ at a multiple tie.}
+\label{fig:swap}
+\end{figure}
+
+
+\subsection{Pairs and blockers}
+
+Let $M_n$ place mass $n^{-2}$ at $(q_{ij},r_i,r_j)$ for each
+$i<j$, and let $H_n$ retain the masses for blocked pairs.
+Choose one blocker $p_s$ of each blocked pair and place mass
+$n^{-2}$ at $(q_{ij},r_i,r_s,r_j)$ in $T_n$. Write $q,x,z,y$
+for these coordinates. They satisfy $x<z<y$ and
+\begin{equation}\label{eq:projections}
+ (T_n)_{qxy}=H_n\le M_n,\qquad
+ (T_n)_{qxz},(T_n)_{qzy}\le L M_n.
+\end{equation}
+Indeed, fixing an endpoint and its blocker leaves at most $L$
+choices for the other endpoint, all with the same location
+\eqref{eq:base}.
+
+The measures have mass at most $1/2$ in fixed compact sets.
+Pass to weak limits $M,H,T$~\cite{Billingsley}.
+Nonnegative continuous tests preserve \eqref{eq:projections}.
+The $xy$ marginal of $M$ is $dx\,dy$ on $0<x<y<1$, by Riemann
+sums. The adjacent-pair bounds therefore give
+$T\{x=z\}=T\{z=y\}=0$. Thus strict betweenness survives.
+
+The tile areas also give
+\begin{equation}\label{eq:area}
+ \int_{q\in A}(y-x)\,dM(q,x,y)
+   =\Leb^2(A\cap\Omega)\qquad(A\text{ Borel}).
+\end{equation}
+To see this, integrate a continuous function over $Z_n$ and
+replace its value on each tile by its value at $q_{ij}$.
+The total error is $o(1)$, and the resulting sum is its integral
+against $(y-x)M_n$. Pass to the limit and use uniqueness of
+measures. Since $y-x>0$ almost everywhere, \eqref{eq:area}
+implies absolute continuity of the spatial marginal of $M$.
+The outer-pair bounds give the same conclusion for $H,T$.
+None of the three spatial marginals charges $\partial\Omega$.
+
+\subsection{A weighted count of blocked pairs}
+
+Weights let us count blocked pairs in small regions of the tiling,
+both here and in Section~\ref{sec:averaging}.
+
+\begin{lemma}\label{lem:sweep-sector}
+Fix $i$ and restrict the partners $j>i$ to an interval of ranks.
+Group these partners by equal slope from $p_i$, in increasing order
+of slope. For each group $r=1,\ldots,m$ let $a_r$ be its size,
+$b_r$ the number of its members blocked from $p_i$, and $q_r$ its
+common position \eqref{eq:base}. For $m\ge1$ and weights $s_r\ge0$,
+\begin{align}
+ \sum_{r=1}^{m}s_r\bigl(a_r/B_0-b_r\bigr)
+ &\le(1+\Delta)\left(s_m+\sum_{r<m}|s_{r+1}-s_r|\right),
+ \label{eq:weighted}\\
+ \sum_{r<m}|q_{r+1}-q_r|&\le 2\sqrt2.\label{eq:variation}
+\end{align}
+Both bounds hold also with steps $(1,X_i)/n$ if $0\le X_i\le1$
+and with the partners restricted to an interval of abscissas.
+\end{lemma}
+
+\begin{proof}
+The partners in any consecutive set of groups form a convex
+restriction omitting $p_i$. Indeed, on $X>X_i$ the slope bounds
+are linear inequalities, and the rank bounds specify a vertical
+strip. Thus \eqref{eq:anchor} bounds the sum of $a_r/B_0-b_r$
+on every such interval by $1+\Delta$.
+
+For $u\ge0$, partition $\{r:s_r>u\}$ into maximal intervals.
+Count each interval by its right endpoint. Integrating their
+number over $u$ gives $s_m+\sum_{r<m}(s_r-s_{r+1})_+$.
+Since $s_r=\int_0^\infty\ind_{\{s_r>u\}}\,du$, the interval
+bound gives \eqref{eq:weighted} even when some summands are
+negative.
+
+For \eqref{eq:variation}, first follow all event lines through
+$p_i$, including those with partners to its left. Each other
+label changes side only at its own slope and is omitted from the
+strict prefix at that event. It contributes at most twice its
+step length to the total variation, and every step has length
+at most $\sqrt2/n$. Passing to a subsequence of the events can
+only decrease the variation. The argument applies to both
+choices of steps.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+The limiting measures satisfy $H\ge B_0^{-1}M$.
+\end{lemma}
+
+\begin{proof}
+Fix intervals $I,J$ of ranks and a nonnegative Lipschitz function
+$\psi$ on the square containing all the $q_{ij}$. For each $i$
+with $r_i\in I$, take partners with $r_j\in J$, $j>i$, and set
+$s_r=\psi(q_r)$ in Lemma~\ref{lem:sweep-sector}. The right side
+of \eqref{eq:weighted} is at most
+\[
+ (1+\Delta)\bigl(\|\psi\|_\infty+2\sqrt2\operatorname{Lip}(\psi)\bigr).
+\]
+An empty list contributes zero. Summing over $i$ and dividing
+by $n^2$ gives
+\[
+ \int\psi(q)\ind_{I\times J}(x,y)
+        \bigl(B_0^{-1}\,dM_n-dH_n\bigr)\le O_\psi(n^{-1}).
+\]
+Rank boundaries have zero limiting mass by the $xy$ marginal
+of $M$. Passing to the limit proves the inequality on each
+rank rectangle. Approximation of nonnegative continuous functions
+by step functions in the ranks and Lipschitz functions in $q$
+gives the measure inequality.
+\end{proof}
+
+\section{A determinant formula for the limiting pairs}\label{sec:det}
+
+We examine pairs at a fixed position $q$ in the tiling. Write
+\[
+ M=dq\,M_q,\qquad H=dq\,H_q,\qquad T=dq\,T_q.
+\]
+Here the measures on the right are finite for almost every $q$.
+To obtain them, disintegrate each measure over its spatial marginal
+and multiply the resulting probability kernel by the density of
+that marginal with respect to area
+\cite[Theorems~6.3 and~6.4]{Kallenberg}.
+
+Testing with a countable dense family of nonnegative functions
+transfers the measure inequalities outside one null set. Thus
+\eqref{eq:area}, \eqref{eq:projections} and Lemma~\ref{lem:lower}
+give
+\begin{equation}\label{eq:cond}
+\begin{gathered}
+ \int_{x<y}(y-x)\,dM_q=1,\qquad
+ B_0^{-1}M_q\le(T_q)_{xy}\le M_q,\\
+ (T_q)_{xz},(T_q)_{zy}\le L M_q,\qquad
+ T_q\{x<z<y\}=T_q([0,1]^3).
+\end{gathered}
+\end{equation}
+
+\subsection{Weighted prefix sums}
+
+Let $\mathcal D$ be the countable family of continuous piecewise
+linear functions on $[0,1]$ with rational breakpoints and rational
+values at those breakpoints, including $0$ and $1$.
+At a path vertex corresponding to a prefix $S$, prescribe
+$n^{-1}\sum_{i\in S}f(r_i)$, then extend affinely over the tiles.
+Call the resulting function $F_{n,f}$.
+
+This extension is well defined and continuous. Opposite edges
+of a tile have the same increment, so its corner values are
+affine. At a fixed horizontal coordinate, a path vertex rises
+strictly whenever its prefix changes, since a swap replaces a
+smaller rank by a larger one. Thus a revisited vertex has the
+same prefix. Each edge spans exactly one horizontal mesh interval,
+so no other vertex lies in its relative interior. The interpolants
+on adjacent tiles agree along their common edge. On $T_{ij}$, the function differs by at most
+$L\|f\|_\infty/n$ from the weighted sum strictly below $p_ip_j$.
+This halfplane, shifted slightly down to avoid all points,
+works for every $f$.
+
+On a tile with ranks $x<y$, the gradient $(a,b)$ satisfies
+$a+xb=f(x)$ and $a+yb=f(y)$. Consequently
+\begin{equation}\label{eq:grad}
+ \nabla F_{n,f}
+ =\frac{(yf(x)-xf(y),\ f(y)-f(x))}{y-x},
+\end{equation}
+with $|b|\le\operatorname{Lip}(f)$ and
+$|a|\le\|f\|_\infty+\operatorname{Lip}(f)$. Convexity of $Z_n$
+makes these global Lipschitz bounds. By a diagonal subsequence,
+\[
+ F_{n,f}\longrightarrow F_f
+ \quad\text{locally uniformly on }\Omega,
+ \qquad F_1(u,v)=u,\quad F_{\rm id}(u,v)=v.
+\]
+Rademacher's theorem~\cite{EvansGariepy} and countability give a
+common set of differentiability points.
+
+\subsection{The determinant identity}
+
+\begin{lemma}\label{lem:det}
+For almost every $q\in\Omega$ there is a finite vector measure
+$D=D_q$ on $[0,1]$ such that
+\begin{align}
+ \nabla F_f(q)&=\int f\dd D\qquad(f\in\mathcal D),\label{eq:D}\\
+ dM_q(x,y)&=\det(dD(x),dD(y))\qquad(x<y).\label{eq:det}
+\end{align}
+The second formula denotes the restriction of
+$D_1\otimes D_2-D_2\otimes D_1$ to $x<y$.
+\end{lemma}
+\begin{proof}
+Integrate \eqref{eq:grad} against a compactly supported spatial
+test. Tile area cancels $y-x$, and replacing the test on a tile
+by its value at $q_{ij}$ costs $o(1)$. Distributional convergence
+of gradients then gives
+\[
+ \nabla F_f(q)=\int_{x<y}
+ (yf(x)-xf(y),\ f(y)-f(x))\,dM_q(x,y).
+\]
+The right side defines $\int f\dd D$ for a finite vector measure
+$D$ whose components are differences of weighted marginals of $M_q$.
+
+On each tile,
+\[
+ \det(\nabla F_{n,f},\nabla F_{n,g})
+ =\frac{f(x)g(y)-f(y)g(x)}{y-x}.
+\]
+Again tile area cancels the denominator. To pass the determinant
+to the limit, use
+\[
+ \det(\nabla U,\nabla V)
+ =\partial_u(U\partial_vV)-\partial_v(U\partial_uV).
+\]
+For smooth functions the mixed derivatives cancel. Smoothing
+on compact subsets gives the identity for Lipschitz functions,
+since the smoothed gradients converge strongly in local $L^2$.
+Now set $U=F_{n,f}$, $V=F_{n,g}$. The first factor in each product
+on the right converges locally uniformly. The other factor converges
+weakly star in $L^\infty_{\rm loc}$ by the gradient bounds and
+distributional convergence. Testing the divergence against a smooth
+function therefore gives convergence of the determinants. This is the
+two-dimensional weak continuity of the Jacobian~\cite{BCO}.
+We obtain, simultaneously for $f,g\in\mathcal D$,
+\[
+ \det\left(\int f\dd D,\int g\dd D\right)
+ =\int_{x<y}(f(x)g(y)-f(y)g(x))\,dM_q.
+\]
+Uniform approximation extends this to continuous $f,g$.
+Density of sums of product functions identifies the signed
+measures $D_1\otimes D_2-D_2\otimes D_1$ and
+$M_q-M_q^{\rm op}$, where $M_q^{\rm op}$ interchanges the
+coordinates. Restrict to $x<y$ to obtain \eqref{eq:det}.
+\end{proof}
+
+\subsection{Excluding atoms}
+
+We apply the next lemma to both ranks and directions.
+
+\begin{lemma}\label{lem:noatom}
+Let $D$ be a finite vector measure on a bounded interval, with
+values in $\R^2$. Suppose the measure
+\[
+ P(dx,dy)=\det(dD(x),dD(y))\quad(x<y)
+\]
+is nonnegative and nonzero. Suppose a finite positive measure $T$
+on triples $x<z<y$ satisfies
+\[
+ B_0^{-1}P\le T_{xy}\le P,\qquad T_{xz},T_{zy}\le LP.
+\]
+Then the total variation $\rho=|D|$ is diffuse.
+\end{lemma}
+\begin{proof}
+Write $D=b\rho$ with $|b|=1$ and put $[x,y]=\det(b(x),b(y))$.
+Thus $[x,y]\ge0$ for $\rho\otimes\rho$-almost every $x<y$ and
+\[
+ dP(x,y)=[x,y]\,d\rho(x)d\rho(y)\quad(x<y).
+\]
+Since $P\ne0$, the vectors $b$ are not almost everywhere parallel
+to a single vector.
+
+Suppose $\rho\{a\}>0$. On one side of $a$ there is positive
+mass of vectors not parallel to $b(a)$. Reversing ranks and
+reflecting vectors if necessary, take this side to be the right.
+These operations preserve determinant signs and exchange the
+adjacent-pair bounds. Set
+\[
+ S=\{y>a:[a,y]>0\},\qquad
+ d\lambda(y)=\ind_S(y)[a,y]\,d\rho(y).
+\]
+This nonzero measure has the same null sets as $\rho|_S$.
+The part of $T$ with first coordinate $a$ has last-coordinate
+marginal at least $B_0^{-1}\rho\{a\}\lambda$, by the outer
+lower bound. Its intermediate coordinate lies in $S$, by the
+first adjacent upper bound.
+
+Let $s=\inf\operatorname{supp}\lambda$. Then $\lambda\{s\}=0$.
+This is immediate for $s=a$. Otherwise an atom at $s$ would
+require positive triple mass with endpoints $a,s$ and blocker
+strictly between them, whereas the first adjacent marginal is
+bounded by $L\rho\{a\}\lambda$ and has no mass below $s$.
+
+Choose $w\in S$, $w>s$, such that $[u,w]\ge0$ for almost every
+$u<w$. Fubini's theorem and the absence of an atom at $s$ permit
+this choice.
+For almost every $a<z<y<w$ with $z,y\in S$, expansion in the
+basis $b(a),b(w)$ gives
+\[
+ [z,y][a,w]=[a,y][z,w]-[a,z][y,w]\le[a,y],
+\]
+since the subtracted term is nonnegative and $[z,w]\le1$.
+For $s<r<w$, set $E=S\cap(a,r)$. A triple starting at $a$ and
+ending in $E$ also has its intermediate coordinate in $E$.
+The outer lower and second adjacent upper bounds imply
+\[
+ B_0^{-1}\rho\{a\}\lambda(E)
+ \le L P\{z,y\in E:z<y\}
+ \le\frac{L}{[a,w]}\rho(E)\lambda(E).
+\]
+Here $\lambda(E)>0$ by the definition of $s$. Cancellation gives
+$\rho(E)\ge\rho\{a\}[a,w]/(B_0L)>0$, contradicting
+$\rho(E)\to0$ as $r\downarrow s$. Indeed, $\lambda$ and
+$\rho|_S$ have the same null sets, and $\lambda$ has no mass in
+$(-\infty,s]$.
+\end{proof}
+
+In particular, $|D_q|$ is diffuse for almost every $q\in\Omega$.
+Apply the lemma with $P=M_q$ and $T=T_q$ using \eqref{eq:cond}
+and \eqref{eq:det}. We also have
+\[
+ \int dD_q=(1,0)^T,\qquad \int x\,dD_q=(0,1)^T
+\]
+by the coordinate functions $F_1,F_{\rm id}$.
+
+\section{Recovering coordinates from the cut orders}\label{sec:normalize}
+
+The ranks used in the first sweep need not reflect the distances
+between abscissas. An arbitrary change of abscissa could destroy
+collinearities. We recover a projective change of coordinates by
+comparing the heights of nearby cuts at three abscissas.
+
+We first give an argument that will also apply in
+Section~\ref{sec:averaging}. Let $D=g\rho$ on $[0,1]$ satisfy
+Lemma~\ref{lem:noatom} with pair and triple measures $P,T$, where
+$\rho=|D|$ and $|g|=1$ almost everywhere. Thus $\rho$ is diffuse and
+\[
+ dP(x,y)=\det(g(x),g(y))\,d\rho(x)d\rho(y),\qquad x<y.
+\]
+
+Call $x$ \emph{typical} if every neighbourhood of $g(x)$ is attained
+on sets of positive $\rho$-measure arbitrarily close to $x$ on
+both sides, and the ordered determinant signs involving $x$ hold
+for almost every other value. Almost every $x$ is typical. To prove
+the first assertion, restrict $\rho$ to the inverse images of a
+countable base on the unit circle. For each restriction, all support
+points except the extremes and the countably many endpoints of
+complementary intervals have positive measure arbitrarily close on
+both sides. The complement of the support is null for that
+restriction. Diffuseness removes these
+exceptions. The second assertion is Fubini's theorem. All marginals
+of $P,T$ are absolutely continuous with respect to $\rho$, so
+almost every pair and triple below consists of typical values.
+
+\subsection{Choosing three directions}\label{subsec:directions}
+
+\begin{lemma}\label{lem:directions}
+There are typical values $x_1<x_2<x_3$ with
+$\det(g(x_1),g(x_3))>0$ such that $g(x_2)$ lies strictly inside
+the cone generated by $g(x_1),g(x_3)$. The image under $g$ of
+$\rho$ restricted to $(x_1,x_3)$ is diffuse.
+\end{lemma}
+\begin{proof}
+
+\emph{Choose the outer values.} Choose typical $x_1<x_3$ with
+\[
+ \det(g(x_1),g(x_3))>0,
+ \qquad P\{(x,y):x_1<x<y<x_3\}>0.
+\]
+To obtain both properties, sample $(x_1,z,x_3)$ from normalized
+$T$, then sample $(x_1,z',z)$ by conditioning $T$ on its outer
+pair $(x_1,z)$. This is legitimate because
+$T_{xz}\ll P\ll T_{xy}$. The new triple has law absolutely
+continuous with respect to $T$, and $(z',z)$ has law absolutely
+continuous with respect to $P$. It therefore belongs to the
+support of $P$ almost surely. Since $x_1<z'<z<x_3$, a small
+neighbourhood has positive mass inside the stated triangle. The
+original outer pair has positive determinant by its density.
+
+Write $g_i=g(x_i)$. The determinant signs place almost every
+$g(x)$, $x_1<x<x_3$, in the closed cone generated by $g_1,g_3$,
+whose angle is less than $\pi$.
+
+\medskip
+\noindent\emph{Exclude atoms in the directions.}
+Choose unit vectors $b_1,b_2$ with $b_1$ on the cone's bisector and
+$\det(b_1,b_2)=1$. On $(x_1,x_3)$, set
+\[
+ d\mu=(b_1\cdot g)\,d\rho,
+ \qquad h=\frac{b_2\cdot g}{b_1\cdot g}.
+\]
+Here $b_1\cdot g$ is bounded below by a positive constant, so
+$\mu\sim\rho$ and $h$ is bounded. Moreover,
+\[
+ dP(x,y)=(h(y)-h(x))\,d\mu(x)d\mu(y),\qquad x<y,
+\]
+so $h(x)\le h(y)$ for $\mu\otimes\mu$-almost every pair $x<y$.
+
+Restrict all variables of $P,T$ to $(x_1,x_3)$ and apply $h$
+coordinatewise. The outer marginal lower bound survives restriction,
+since middle values stay between their endpoints. With
+$\sigma=h_\#\mu$, the transformed pair measure is
+$(v-u)\,d\sigma(u)d\sigma(v)$ for $u<v$. Indeed, for
+$\mu\otimes\mu$-almost every pair, $h(x)<h(y)$ implies $x<y$,
+and equal $h$-values contribute zero. The transformed adjacent
+marginals are still dominated by $L$ times the transformed pair
+measure. They therefore give strict order in the transformed
+triples, even when $T$ is singular with respect to $\rho^{\otimes3}$.
+
+The vector measure $(1,u)^T\,d\sigma(u)$ gives exactly this
+determinant density. Its pair measure is nonzero by the choice
+of the outer values. Lemma~\ref{lem:noatom} shows that its total
+variation, and hence $\sigma$, is diffuse. As $h$ determines the
+unit direction $g$ in the cone and $\mu\sim\rho$ there, the
+directions have no atoms.
+
+In particular the two boundary rays have zero inner measure.
+We may therefore choose a typical $x_2\in(x_1,x_3)$ whose
+direction lies strictly inside the cone.
+\end{proof}
+
+Write $g_i=g(x_i)$ and $g_2=\alpha g_1+\beta g_3$, where
+$\alpha,\beta>0$. For $(u,v)\in\mathbb Q^2$ define $w_{uv}$ by
+\begin{equation}\label{eq:directions}
+ \alpha g_1\cdot w_{uv}=u,\qquad
+ \beta g_3\cdot w_{uv}=v.
+\end{equation}
+Then $g_2\cdot w_{uv}=u+v$.
+
+\subsection{Comparisons at three abscissas}
+
+Two cuts with the same first parameter need not have the same
+height at the first abscissa. The abscissas may also approach
+one another.
+
+\begin{lemma}\label{lem:three_columns}
+Let $X_{1,j}<X_{2,j}<X_{3,j}$ and let $l^j_{uv}$ be affine
+functions of $X$, indexed by $(u,v)\in\mathbb Q^2$. Suppose that
+for every two fixed rational pairs, eventually
+\begin{align*}
+ u<u'&\ \Longrightarrow\quad
+ l^j_{uv}(X_{1,j})<l^j_{u'v'}(X_{1,j}),\\
+ v<v'&\ \Longrightarrow\quad
+ l^j_{uv}(X_{3,j})<l^j_{u'v'}(X_{3,j}),\\
+ u+v<u'+v'&\ \Longrightarrow\quad
+ l^j_{uv}(X_{2,j})<l^j_{u'v'}(X_{2,j}).
+\end{align*}
+Put
+\[
+ \gamma_j=\frac{X_{2,j}-X_{1,j}}{X_{3,j}-X_{1,j}},\quad
+ k^j_{uv}=l^j_{uv}-l^j_{00},\quad h_j=k^j_{11}(X_{2,j}).
+\]
+Then $h_j>0$ eventually, and
+\begin{equation}\label{eq:ordinal}
+ U_j(u,v):=\frac{(1-\gamma_j)k^j_{uv}(X_{1,j})}{h_j}
+ \longrightarrow\frac u2,\qquad
+ V_j(u,v):=\frac{\gamma_j k^j_{uv}(X_{3,j})}{h_j}
+ \longrightarrow\frac v2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The middle comparison gives $h_j>0$. Affinity gives
+\[
+ U_j(u,v)+V_j(u,v)=\frac{k^j_{uv}(X_{2,j})}{h_j}.
+\]
+Thus $U_j,V_j,U_j+V_j$ respect strict order in $u,v,u+v$,
+respectively. Also $U_j(0,0)=V_j(0,0)=0$ and
+$U_j(1,1)+V_j(1,1)=1$.
+
+\medskip
+\noindent\emph{Bounds.}
+First take $0<u,v<1$. Eventually both terms are positive and
+their sum is less than one. If only $0<v<1$ is prescribed, compare
+$V_j(u,v)$ with the values at $(1/2,v_-)$ and $(1/2,v_+)$, where
+$0<v_-<v<v_+<1$. Thus $0<V_j(u,v)<1$ eventually for each fixed
+$u$. Similarly $0<U_j(u,v)<1$ eventually whenever $0<u<1$.
+
+For rational $a$, comparison of the sums at $(a+3/8,1/4)$ and
+$(a,3/4)$ now gives
+\[
+ U_j(a+3/8,1/4)<U_j(a,3/4)+1.
+\]
+A bound from above at $(a,3/4)$ therefore gives one at $(a+1/4,3/4)$
+by strict order in the first parameter. In the other direction, a
+lower bound at $(a+3/8,1/4)$ gives one at $(a+1/8,1/4)$.
+Starting at $1/2$ and iterating these steps gives upper bounds
+arbitrarily far to the right and lower bounds arbitrarily far to
+the left. Comparing once more in the first parameter bounds
+$U_j(u,v)$ for each fixed pair. Interchange the parameters to
+bound $V_j(u,v)$. Each bound requires only finitely many comparisons.
+
+\smallskip
+\noindent\emph{Identification of the limits.}
+From any subsequence extract simultaneous limits $U_*(u,v),V_*(u,v)$
+of $U_j,V_j$ on $\mathbb Q^2$. Define three functions on $\R$ by
+\[
+ \begin{aligned}
+ U(s)&=\sup_{u<s}U_*(u,v),& V(s)&=\sup_{v<s}V_*(u,v),\\
+ H(s)&=\sup_{u+v<s}\bigl(U_*(u,v)+V_*(u,v)\bigr),
+ \end{aligned}
+\]
+where each supremum runs over all rational pairs satisfying the
+indicated inequality. The order comparisons make these functions
+nondecreasing and finite. For example, any pair with first parameter
+greater than $s$ supplies an upper bound for $U(s)$.
+
+For real $s,t$, take rational $u_i\uparrow s$, $v_i\uparrow t$
+strictly from below. The values $U_*(u_i,v_i)$ tend to $U(s)$,
+since $u_i$ eventually exceeds every fixed rational less than $s$.
+The same argument gives the limits $V(t)$ for $V_*(u_i,v_i)$ and
+$H(s+t)$ for their sum. Thus
+\[
+ U(s)+V(t)=H(s+t)\qquad(s,t\in\R).
+\]
+It follows that $H-H(0)$ is additive and nondecreasing, hence
+linear. So $U,V$ are affine with the same slope. For rational
+$u,v$ we have $U(u)\le U_*(u,v)\le U(u+\delta)$ for every
+$\delta>0$, and similarly for $V_*(u,v)$. Continuity identifies
+all the original rational limits. The values at $(0,0)$ force
+zero intercepts and the sum at $(1,1)$ forces slope $1/2$.
+This identifies every subsequential limit and proves \eqref{eq:ordinal}.
+
+\end{proof}
+
+\subsection{The projective normalization}
+
+\begin{proposition}\label{prop:product_normalization}
+There are nonrigid admissible configurations of unbounded order
+in the unit square, with distinct abscissas and empirical measures
+converging to
+\begin{equation}\label{eq:product}
+ \xi(dX')\,dY'\quad\text{on }[0,1]^2,
+\end{equation}
+where $\xi$ is a diffuse probability measure. They are obtained
+from convex restrictions by projective maps with positive
+denominators on those restrictions.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Nearby cuts.}
+Choose $q\in\Omega$ where \eqref{eq:cond} and
+Lemma~\ref{lem:det} hold, $|D_q|$ is diffuse and every $F_f$
+with $f\in\mathcal D$ is differentiable.
+Apply Lemma~\ref{lem:directions} to $D_q$ and define $w_{uv}$ by
+\eqref{eq:directions}. Enumerate the rational pairs starting
+with $(0,0),(1,1)$, and enumerate $\mathcal D$ starting with
+$1,\mathrm{id}$. Choose $\varepsilon_j\downarrow0$ so the first
+$j$ points $q+\varepsilon_j w_{uv}$ lie in a fixed compact
+neighbourhood of $q$ inside $\Omega$. Then choose $n_j$ increasing
+so that $n_j\varepsilon_j\ge j$, that neighbourhood lies in
+$Z_{n_j}$, and the first $j$ functions $F_{n_j,f}$ differ from
+$F_f$ there by at most $\varepsilon_j/j$.
+
+For each of these positions use a tile containing it and let
+$Y=l^j_{uv}(X)$ be the line of that tile shifted slightly down
+to avoid all labels without changing the strict prefix.
+Let $C_j(w_{uv})$ be the set of labels below the line and
+$N_f(C)=\sum_{i\in C}f(r_i)$. The unused lines at stage $j$
+may be chosen arbitrarily. For any fixed $w,w'$ in this family,
+\begin{equation}\label{eq:witness}
+ \frac{N_f(C_j(w'))-N_f(C_j(w))}{n_j\varepsilon_j}
+    \longrightarrow (w'-w)\cdot\int f\,dD_q
+       \qquad(f\in\mathcal D).
+\end{equation}
+Indeed, the error in either count relative to the interpolated
+value times $n_j$ is at most $L\|f\|_\infty$. The conclusion
+follows from differentiability at $q$ and \eqref{eq:D}.
+
+\medskip
+\noindent\emph{Step 2. From counts to heights.}
+Suppose $x$ is typical and $g(x)\cdot(w'-w)>0$. On each side
+of $x$, choose a nonnegative test, supported away from $x$, for
+which \eqref{eq:witness} is positive. Typicality supplies positive
+$\rho$-measure on which the directional evaluation is positive.
+The positive part of the signed measure $(w'-w)\cdot D_q$ is
+therefore nonzero in each of the two open intervals. Regularity
+gives nonnegative continuous tests of positive integral there.
+Approximate them by nonnegative tests in $\mathcal D$ with
+supports still inside those intervals.
+
+A positive count difference requires a label below the second
+cut but not the first. There is such a label on each side of $x$.
+The difference of the affine cut heights is therefore positive
+throughout the intervening interval, including every sequence of
+abscissas whose ranks tend to $x$. Reverse the argument for a
+negative comparison.
+
+Choose actual abscissas $X_{i,j}$ with ranks tending to $x_i$.
+The three evaluations of $w_{uv}$ give the hypotheses of
+Lemma~\ref{lem:three_columns}. Use its notation
+$\gamma_j,h_j,U_j,V_j$ and conclusion \eqref{eq:ordinal}.
+
+\medskip
+\noindent\emph{Step~3. The change of coordinates.}
+Suppress $j$ on $X_1,X_2,X_3$ and define
+\[
+ s=\frac{X-X_1}{X_3-X_1},\qquad
+ \omega_j(s)=\frac{1-s}{1-\gamma_j}+\frac{s}{\gamma_j},
+\]
+\[
+ X'=\frac{s/\gamma_j}{\omega_j(s)},\qquad
+ Y'=\frac{2\bigl(Y-l^j_{00}(X)\bigr)}{h_j\omega_j(s)}.
+\]
+This is a nonsingular projective map with positive denominator
+on $X_1\le X\le X_3$. Both numerators and the denominator are affine,
+the second numerator has nonzero $Y$-coefficient, and
+\[
+ \frac{dX'}{ds}=\frac1{\gamma_j(1-\gamma_j)\omega_j(s)^2}>0.
+\]
+It sends the three abscissas to $0,1/2,1$. Affinity transforms
+the cut $(u,v)$ to height
+\[
+ 2(1-X')U_j(u,v)+2X'V_j(u,v)
+ \longrightarrow (1-X')u+X'v
+\]
+uniformly on $0\le X'\le1$.
+
+\medskip
+\noindent\emph{Step 4. Limiting abscissas.}
+For $\rho$-almost every $x\in(x_1,x_3)$, $x$ is typical
+and $g(x)$ belongs to the cone above. For such an $x$, write
+\[
+ g(x)=a(x)\alpha g_1+b(x)\beta g_3,
+ \qquad \tau(x)=\frac{b(x)}{a(x)+b(x)}.
+\]
+The coefficients are nonnegative and not both zero. Every sequence
+of labels with ranks tending to $x$ has normalized abscissas
+tending to $\tau(x)$. Indeed, whenever $a(x)u+b(x)v\ne0$, Step~2
+shows that the height difference of the $(u,v)$ and $(0,0)$ cuts at
+these labels eventually has the sign of this expression. If a subsequential abscissa limit were
+$s'\ne\tau(x)$, some rational $(u,v)$ would give opposite strict
+signs for this form and $(1-s')u+s'v$, contradicting Step~3.
+The witnesses in Step~2 make the comparison hold throughout a
+neighbourhood of $x$.
+
+The value $\tau$ determines the direction of $g$, just as $h$
+does. Since $h_\#\mu$ is diffuse and $\mu\sim\rho$, the law
+of $\tau$ under the restricted $\rho$ is diffuse.
+
+\medskip
+\noindent\emph{Step 5. A convex restriction.}
+On $(x_1,x_3)$, let $\nu=w_{11}\cdot D_q$. It is positive,
+diffuse and equivalent to $\rho$, since $w_{11}\cdot g=a+b>0$.
+Choose a closed interval $I$ of positive $\nu$-measure, leaving
+positive measure on both sides inside $(x_1,x_3)$.
+
+Choose nonnegative tests of positive $\nu$-integral supported in
+the two margins. For rational $0\le u<u'\le1$, we have
+$w_{u'u'}-w_{uu}=(u'-u)w_{11}$. By \eqref{eq:witness}, both
+test counts increase. Step~2 therefore orders the two cuts
+strictly throughout a fixed neighbourhood of $I$, for large $j$.
+On this neighbourhood the difference of rank counting measures
+is nonnegative. After division by $n_j\varepsilon_j$ it converges
+there against compactly supported continuous tests to $(u'-u)\nu$.
+Indeed a piecewise linear cutoff equal to one on a given compact
+set bounds the masses there, so uniform approximation extends
+\eqref{eq:witness} to those tests. We may restrict to $I$ because
+its endpoints have zero $\nu$-measure.
+
+Retain labels with ranks in $I$ between cuts $(0,0)$ and $(1,1)$.
+This is a convex restriction, of size
+\[
+ n_j\varepsilon_j\nu(I)+o(n_j\varepsilon_j)\longrightarrow\infty.
+\]
+The transformed cut $(u,u)$ has height tending uniformly to $u$.
+For $0<t<1$ sandwich the count below $Y'=t$ between the counts
+below the cuts at rational $u<t<u'$. Against a nonnegative
+continuous rank test $\varphi$, the normalized bounds tend to
+$u\int_I\varphi\,d\nu/\nu(I)$ and $u'\int_I\varphi\,d\nu/\nu(I)$.
+Letting $u,u'$ tend to $t$ gives the joint limiting law
+$(\nu|_I/\nu(I))\otimes dY'$ for rank and height. The two outer
+cuts converge uniformly to heights zero and one.
+
+In a joint subsequential limit of rank, abscissa and height, the
+rank marginal is $\nu|_I/\nu(I)$. Almost every such rank is
+typical. Approximate a support point by actual labels and apply
+Step~4 to see that the abscissa above rank $x$ must be $\tau(x)$. Thus
+\eqref{eq:product} holds with
+\[
+ \xi=\tau_\#\left(\frac{\nu|_I}{\nu(I)}\right),
+\]
+which is diffuse. A vertical affine change tending to the identity puts the whole
+restriction in the unit square without changing the limit.
+
+A positive denominator preserves admissibility.
+By Lemma~\ref{lem:extend}, all sufficiently large restrictions
+still have a nonprojective motion. The coordinate change
+preserves nonrigidity, and $X'$ is strictly increasing.
+\end{proof}
+
+We now drop the primes and denote the new orders by $n$.
+The measure $\xi$ need not be absolutely continuous.
+
+\section{Normalizing the motions}\label{sec:motion}
+
+Choose a nonprojective motion on each configuration from
+Section~\ref{sec:normalize}. Scaling by the largest velocity could
+leave only a vanishing fraction of points with appreciable velocity.
+We instead fix a quantile of the residuals after subtracting a
+projective field.
+
+\subsection{A quantile normalization}
+
+Fix $0<\eta<1/(100B_0(L+1))$ and $k_n=\lceil(1-\eta)n\rceil$.
+For a motion $(w_i)$ and a projective field $W$ as in
+\eqref{eq:pgl}, let $r_n(W)$ be the $k_n$-th smallest of the
+residuals $|w_i-W(p_i)|$.
+
+\begin{lemma}\label{lem:quantile}
+The minimum of $r_n(W)$ over projective fields is attained. For a
+nonprojective motion and all sufficiently large $n$, it is positive.
+\end{lemma}
+\begin{proof}
+For each set $I$ of $k_n$ labels, the minimum of
+$\max_{i\in I}|w_i-W(p_i)|$ is a distance to a linear subspace
+of a finite-dimensional normed space, hence is attained. Take the
+least of these finitely many minima.
+
+If this minimum is zero, subtract a minimizing field. At most
+$\eta n$ velocities remain nonzero. For any $i$,
+\eqref{eq:globalblocked} supplies at least $n/B_0-O(1)$ blocked
+partners. Choose a blocker for each. Discard partners with
+nonzero velocity or a chosen blocker of nonzero velocity. This
+discards at most $(L+1)\eta n$, since a blocker serves at most $L$
+partners of $i$. More than $L$ partners remain for large $n$,
+so two lie on distinct lines through $p_i$. Equation~\eqref{eq:flex}
+forces $w_i$ to be parallel to both lines, hence zero. This holds
+for every $i$, contrary to the original motion being nonprojective.
+\end{proof}
+
+Subtract a minimizing field and divide by the positive minimum.
+For every projective field $W$, the resulting velocities satisfy
+\begin{equation}\label{eq:quant}
+ \#\{i:|w_i|\le1\}\ge k_n,\qquad
+ \#\{i:|w_i-W(p_i)|<1\}<k_n.
+\end{equation}
+
+\subsection{Tightness}
+
+\begin{lemma}\label{lem:tight}
+The empirical laws of the normalized velocities are tight.
+\end{lemma}
+\begin{proof}
+Choose $\delta>0$ so that every strip of width $2\delta$
+contains fewer than $n/(4B_0)$ points for all large $n$.
+Otherwise, for some $n_j\to\infty$, strips
+$|a_j\cdot p-b_j|\le\delta_j$ with $|a_j|=1$ and
+$\delta_j\to0$ would have empirical mass at least $1/(4B_0)$.
+Their offsets are bounded since they meet the unit square.
+Pass to a subsequence with $(a_j,b_j)\to(a,b)$. On the $j$th
+strip inside the square,
+\[
+ |a\cdot p-b|\le \sqrt2\,|a_j-a|+|b_j-b|+\delta_j.
+\]
+The closed-set inequality applied to shrinking closed
+neighbourhoods of $a\cdot p=b$ would give this line positive
+mass under $\xi(dx)\,dY$, a contradiction.
+
+At a point with $|w_i|>K\ge1$, retain blocked partners whose own
+and chosen blocker's velocities have norm at most one, and which
+lie outside the strip through $p_i$ parallel to $w_i$. By \eqref{eq:globalblocked} the number retained is at least
+\[
+ n/B_0-O(1)-(L+1)\eta n-n/(4B_0)\ge n/(2B_0)
+\]
+for large $n$, uniformly in $K$. If
+$p_s=(1-\theta)p_i+\theta p_j$ is the chosen blocker, the
+component of $w_i$ perpendicular to $p_j-p_i$ has absolute value
+at least $K\delta/\sqrt2$. Projecting \eqref{eq:flex} in this
+direction gives
+\[
+ (1-\theta)K\delta/\sqrt2\le2,
+ \qquad |p_s-p_j|\le4/(K\delta).
+\]
+Each ordered pair $(s,j)$ accounts for at most $L$ choices of
+$i$, all on the line through $p_s,p_j$. Therefore
+\begin{equation}\label{eq:velocitytail}
+ \frac1n\#\{i:|w_i|>K\}
+ \le 2B_0L\,\frac1{n^2}
+       \#\{(s,j):|p_s-p_j|\le4/(K\delta)\}.
+\end{equation}
+Weak convergence of the product point measures bounds the limsup
+on the right by the mass of this closed distance neighbourhood
+under $(\xi(dx)\,dY)^{\otimes2}$. As $K\to\infty$, that mass
+tends to zero because the spatial law has no atoms.
+\end{proof}
+
+Since the positions lie in a compact set, we can pass to a joint
+subsequential limit. Disintegrating as in Section~\ref{sec:det} gives
+\begin{equation}\label{eq:joint}
+ \frac1n\sum_i\delta_{(X_i,Y_i,w_i)}
+ \weak \mu(dx,dY,dw)=\xi(dx)\,dY\,\nu_{x,Y}(dw).
+\end{equation}
+
+We fix a measurable version of the probability kernel $\nu_{x,Y}$
+and give it an arbitrary probability value on the exceptional null set.
+
+\begin{lemma}\label{lem:nonprojectivelimit}
+The measure $\mu$ is not supported on the graph of a projective field.
+\end{lemma}
+\begin{proof}
+Otherwise the open set $\{|w-W(x,Y)|<1\}$ has full limiting
+mass. The open-set inequality would imply
+$n^{-1}\#\{i:|w_i-W(p_i)|<1\}\to1$, whereas
+\eqref{eq:quant} bounds its limsup by $1-\eta$.
+\end{proof}
+
+\section{The sweep in the normalized coordinates}\label{sec:secondsweep}
+
+Repeat the sweep using the actual abscissas $X_i$ in place of
+ranks. For a diffuse probability $\lambda$ on $[0,1]$, put
+\[
+ \vx_x=(1,x)^T,\qquad
+ A_\lambda=\int\vx_x\vx_x^T\,d\lambda(x),\qquad A=A_\xi.
+\]
+The matrix $A_\lambda$ is positive definite, since a nonzero
+affine function cannot vanish $\lambda$-almost everywhere. In fact
+$\det A_\lambda$ is the variance of $x$ under $\lambda$.
+Use steps $\vx_{X_i}/n$, with the same notation for the new
+polygon, pair locations and functions $F_{n,f}$. The tiling,
+error bounds and gradient formula \eqref{eq:grad} hold with
+$x=X_i<y=X_j$.
+
+\subsection{Lines and their positions}
+
+A parameter $p=(a,c)^T$ represents the halfplane $Y<a+cX$. Define
+\[
+ \mathcal O=\{p:0<a+cx<1\text{ for every }x\in[0,1]\},
+ \qquad \Phi(p)=\int\vx_x[a+cx]_0^1\,d\xi(x),
+\]
+where the brackets denote truncation to $[0,1]$. The vector
+$\Phi(p)$ records the mass below the line and its first moment
+in $x$ for the limiting point measure.
+
+\begin{lemma}\label{lem:cutparameter}
+If $p_n\to p$, the prefix vector of the halfplane with parameter
+$p_n$ converges to $\Phi(p)$. For $p\in\mathcal O$, one has
+$\Phi(p)=Ap$, with no other preimage in $\R^2$. Every closed
+square in $A\mathcal O$, together with a small neighbourhood,
+lies in $Z_n$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+For a fixed line this follows from \eqref{eq:joint}, since the
+limiting point measure gives the line mass zero. As $p_n\to p$,
+the two membership indicators can differ inside the unit square
+only in a shrinking band about this fixed line. Closed bands of
+arbitrarily small limiting mass bound the error for both components. Strict prefixes are path vertices,
+including at ties. For $p\in\mathcal O$, truncation is absent,
+so $\Phi(p)=Ap$. Writing $l_p(x)=a+cx$, we have
+\[
+ (p'-p)\cdot(\Phi(p')-\Phi(p))
+ =\int(l_{p'}-l_p)([l_{p'}]_0^1-l_p)\,d\xi.
+\]
+Because $0<l_p<1$, the integrand is positive wherever the two
+heights differ. If $p'\ne p$, they agree at at most one point,
+of $\xi$-measure zero. Thus the integral is positive.
+Finally, approximate the corners of a slightly larger square
+by prefix vertices and use convexity of $Z_n$.
+\end{proof}
+
+\subsection{The limiting pair measure}
+
+For marked endpoints $b=(x,w)$ and $b'=(y,w')$, write
+\[
+ \Lambda_p(db)=\xi(dx)\nu_{x,a+cx}(dw).
+\]
+For fixed $x,c$, the substitution $Y=a+cx$ is a translation
+of $a$. Fubini's theorem thus makes $\Lambda_p$ independent of
+the chosen kernel version for almost every $p\in\mathcal O$.
+
+\begin{lemma}\label{lem:pairlaw}
+The measure placing mass $n^{-2}$ at
+$(q_{ij},(X_i,w_i),(X_j,w_j))$ for $X_i<X_j$ converges on
+$A\mathcal O$ to
+\begin{equation}\label{eq:macrolaw}
+ dq\,\mathcal P_q(db,db'),\qquad
+ \mathcal P_q(db,db')=
+ \ind_{x<y}\frac{y-x}{\det A}
+ \Lambda_{A^{-1}q}(db)\Lambda_{A^{-1}q}(db').
+\end{equation}
+Convergence also holds on every closed square in $A\mathcal O$.
+\end{lemma}
+\begin{proof}
+The empirical measure on ordered endpoints is the product of the
+empirical laws in \eqref{eq:joint}, restricted to $X_i<X_j$.
+It converges off $x=y$, and the omitted small-gap part tends to
+zero by diffuseness of $\xi$. There the joining line depends
+continuously on its endpoints, and its prefix tends to
+$\Phi(p)$ by Lemma~\ref{lem:cutparameter}. Applying this on
+compact sets off the diagonal identifies the joint limit with
+the pair locations included.
+
+For fixed $x<y$, substitute
+\[
+ (Y,Y')=(a+cx,a+cy),\qquad dY\,dY'=(y-x)\,da\,dc.
+\]
+A position in $A\mathcal O$ has a unique parameter
+$p\in\mathcal O$. Hence $q=Ap$ and
+$dq=\det A\,da\,dc$. The endpoint velocities have the product
+conditional law, giving \eqref{eq:macrolaw}. Its spatial density
+also gives zero mass to square boundaries.
+\end{proof}
+
+In particular,
+\[
+ \int_{x<y}(y-x)^2\,d\xi(x)d\xi(y)=\operatorname{Var}_\xi(x)=\det A,
+ \qquad \int(y-x)\,d\mathcal P_q=1.
+\]
+The mean intensity $\mathcal P_q$ does not determine which pairs
+occur together in a small region of the tiling.
+
+\section{A stationary local limit}\label{sec:local}
+
+Each tile has diameter of order $1/n$. We magnify the tiling by
+$n$ about a random centre and let $n\to\infty$ on fixed bounded
+regions. We then let the observation radius $R\to\infty$ in the
+resulting stationary process, keeping the abscissas and velocities
+attached to each pair.
+
+\subsection{The local process}
+
+Fix a closed square $Q\subset A\mathcal O$ of positive area,
+choose $q_n$ uniformly in $Q$, and use the coordinate
+$z=n(q'-q_n)$. Let $\mathsf M_n$ put one mark at
+\[
+ z_{ij}=n(q_{ij}-q_n)
+\]
+for each pair $i,j$, carrying the endpoint data
+$b_i=(X_i,w_i),b_j=(X_j,w_j)$ in increasing abscissa order.
+Compactify each velocity coordinate to $[-\infty,\infty]$.
+Also retain the blocked-pair submeasure $\mathsf H_n$ and the
+measure $\mathsf T_n$ obtained by choosing one blocker per
+blocked pair. These two measures carry only abscissa marks.
+Every mark has unit mass and the position of its outer pair.
+After forgetting velocities in $\mathsf M_n$, we have exactly
+the projection inequalities \eqref{eq:projections}. We fix the
+choices of blockers and all resolutions of ties before sampling
+$q_n$.
+
+For $f\in\mathcal D$, put
+\[
+ U_{n,f}(z)=n\bigl(F_{n,f}(q_n+z/n)-F_{n,f}(q_n)\bigr).
+\]
+Extend $F_{n,f}$ outside $Z_n$ by nearest-point projection.
+The potentials vanish at zero and have the Lipschitz bounds
+of Section~\ref{sec:det}. Since $Q\subset A\mathcal O$, every
+fixed bounded region eventually lies inside the rescaled tiling.
+
+For any deterministic list of pairs $\mathcal L_n$ and bounded
+Borel set $E\subset\R^2$,
+\begin{equation}\label{eq:moment}
+ \E\,\#\{ij\in\mathcal L_n:z_{ij}\in E\}
+ \le \frac{|E|\,|\mathcal L_n|}{|Q|\,n^2}.
+\end{equation}
+Indeed, each condition $z_{ij}\in E$ restricts the centre to
+area at most $|E|/n^2$. There are at most $n^2/2$ pairs, so
+the expected counts on bounded regions are uniformly bounded.
+Markov's inequality on an exhaustion by compact squares gives
+count bounds with arbitrarily small total exceptional probability.
+The underlying spaces are products of $\R^2$ with compact metric
+mark spaces. The spaces of locally finite measures are Polish
+in the vague topology, and the count bounds give relative
+compactness \cite[Theorem~A2.3]{Kallenberg}. A vague limit of
+counting measures is again a counting measure, allowing
+multiplicity. Indeed, on each relatively compact open ball
+whose boundary is null for the limit, its mass is an integer
+by convergence. Shrinking such balls around any support point
+shows that its mass is at least one and integral. Local finiteness
+then leaves only finitely many support points in each compact set.
+
+The potentials are tight in the topology of locally uniform
+convergence by Arzel\`a--Ascoli. Include $q_n$ in the joint law.
+The product has only countably many factors, so it is Polish
+and the joint laws are tight. By Prokhorov's theorem and the
+Skorokhod representation theorem
+\cite[Theorems~16.3 and~4.30]{Kallenberg}, we may pass to a
+subsequence and realize joint convergence almost surely on one
+probability space. Denote the limits by
+\[
+ \mathsf M,\quad\mathsf H,\quad\mathsf T,\quad
+ (U_f)_{f\in\mathcal D},\quad q.
+\]
+In particular $q$ is uniform on $Q$. At each finite stage the
+measures and potentials are Borel functions of the centre alone,
+because the configuration and all the choices above are fixed.
+The joint law is concentrated on the graph of this function.
+This remains true in the representation, simultaneously for all
+stages. We can therefore use the original finite configurations
+at the realized centres later in the proof.
+
+\subsection{Translation invariance and intensity}
+
+Translation by $-h$, with potentials replaced by
+$U_{n,f}(z+h)-U_{n,f}(h)$, gives the process centred at
+$q_n+h/n$, except that its recorded centre remains $q_n$.
+The uniform laws on $Q$ and $Q+h/n$ differ in total variation
+by $O_h(1/n)$, and the change in recorded centre also vanishes.
+Translation and recentering are continuous, so the limiting
+law is invariant under every $h\in\R^2$, with $q$ fixed.
+On its canonical space let $\tau_h$ denote translation, and
+let $\Inv$ be the invariant $\sigma$-field of the translations
+$\tau_{(1,0)},\tau_{(0,1)}$. In particular, $q$ is $\Inv$-measurable.
+
+\begin{lemma}\label{lem:noloss}
+The conditional mean of $\mathsf M$ given $q$ is
+$dz\,\mathcal P_q(db,db')$.
+Almost surely, every limiting pair mark has finite velocities,
+strictly ordered abscissas, and both abscissas in the two-sided
+support of $\xi$. Here $x$ is a two-sided support point if
+$\xi((x-\delta,x))$ and $\xi((x,x+\delta))$ are positive for
+all $\delta>0$. The limiting triple marks have strictly
+ordered abscissas. After a further subsequence, every fixed
+bounded region eventually contains no deleted-edge marks.
+\end{lemma}
+
+\begin{proof}
+For continuous tests $\psi,f,\chi$ on the spatial plane, compact
+mark space and $Q$, respectively, with $\psi$ compactly supported,
+integration over the centre gives
+\[
+ \E\!\left[\chi(q_n)\int\psi(z)f(b,b')\,d\mathsf M_n\right]
+ =\frac1{|Q|n^2}\sum_{i<j}f(b_i,b_j)
+   \int\psi(z)(\ind_Q\chi)(q_{ij}-z/n)\,dz.
+\]
+By \eqref{eq:macrolaw}, this tends to
+\[
+ \frac{\int\psi}{|Q|}
+ \int_Q\chi(q)\int f\,d\mathcal P_q\,dq.
+\]
+To handle $\partial Q$, remove a thin band of vanishing limiting
+mass and use uniform continuity on the remainder.
+
+Passing from almost sure convergence to means requires uniform
+integrability. Fix $\delta>0$. The marks in a bounded region
+with $y-x\ge\delta$ have a deterministic count bound $C_\delta$.
+Their rescaled tiles have disjoint interiors, area at least $\delta$,
+and lie in a fixed enlargement of the region by \eqref{eq:disttile}. For the other pairs, \eqref{eq:moment}
+and \eqref{eq:joint} bound the limsup expected count by a
+constant times
+\[
+ (\xi\otimes\xi)\{|x-y|\le\delta\}\longrightarrow0
+ \qquad(\delta\downarrow0).
+\]
+Indeed, if $X_n$ is the count in this region and $Y_{n,\delta}$
+the count of pairs of gap less than $\delta$, then
+$X_n\le C_\delta+Y_{n,\delta}$. For $K>2C_\delta$ we have
+$X_n\ind_{\{X_n>K\}}\le2Y_{n,\delta}$. This proves uniform
+integrability, since finitely many initial counts are bounded.
+The same holds for the tested integrals. Taking expectations in
+the coupled limit is now justified, and a countable determining
+family of product tests identifies the conditional mean.
+
+Its endpoint marginals have finite velocities and abscissas
+absolutely continuous with respect to $\xi$, and give zero
+mass to equal abscissas. The support points of a diffuse measure
+that are not two-sided lie among the countably many endpoints
+of complementary intervals and the extremes of the support.
+An exhaustion of the spatial plane now proves the pair assertions.
+The projection inequalities \eqref{eq:projections} pass to the
+limit, since projected marks retain their locations and the
+mark spaces are compact. They exclude equal adjacent abscissas
+in every limiting triple.
+
+Finally, there are at most $n\Delta/2$ deleted edges. Choose a
+deterministic subsequence for which \eqref{eq:moment} bounds
+their expected count in $[-j,j]^2$ at stage $j$ by $2^{-j}$.
+Markov's inequality and Borel--Cantelli give their eventual
+absence from every bounded region.
+\end{proof}
+
+\section{Spatial averages and their intensity}\label{sec:averaging}
+
+The process need not be ergodic. Define its conditional intensity
+on endpoint pairs by
+\[
+ \widehat P=\E[\mathsf M([0,1)^2,\,\cdot\,)\mid\Inv],
+\]
+and let $P$ be its abscissa projection. Define $H,T$ similarly.
+For example, take conditional expectations against a countable
+dense rational vector space of continuous mark tests containing $1$.
+Off one null set this gives a positive linear functional bounded
+in norm by the conditional total count, finite by
+Lemma~\ref{lem:noloss}. Continuous extension and the representation
+theorem for positive functionals give the indicated random measures.
+The tower property gives
+\begin{equation}\label{eq:meancomponent}
+ \E[\widehat P\mid q]=\mathcal P_q
+\end{equation}
+since $q$ is $\Inv$-measurable and the cell has area one. Put
+\[
+ G_f=\E\!\left[
+ \left.\int_{[0,1)^2}\nabla U_f(z)\,dz\right|\Inv\right].
+\]
+These cell integrals are bounded because $U_f$ is Lipschitz.
+They are measurable, for one can integrate each partial derivative
+by taking the difference of the boundary values on opposite faces.
+
+\begin{lemma}\label{lem:averaging}
+There is a deterministic sequence of integers $R\to\infty$
+such that, almost surely,
+\begin{align}
+ R^{-2}\mathsf M(R\,\cdot\,,db,db')
+ &\xrightarrow{\mathrm{vague}} dz\,\widehat P(db,db'),\label{eq:ave}\\
+ U_f(Rz)/R&\longrightarrow G_f\cdot z
+ \qquad(f\in\mathcal D).\label{eq:pot}
+\end{align}
+The notation on the left of \eqref{eq:ave} means that a spatial
+set $E$ receives $R^{-2}$ times the count in $RE$, with marks
+unchanged. This convergence also holds for
+$\mathsf H,\mathsf T$ with intensities $H,T$.
+The second is locally uniform.
+\end{lemma}
+
+\begin{proof}
+For an integrable cell observable $Z$ and integer sites $A_R$
+in a dilated rectangle of positive area, the mean ergodic
+argument gives
+\[
+ |A_R|^{-1}\sum_{h\in A_R}Z\circ\tau_h
+ \longrightarrow\E[Z\mid\Inv]\quad\text{in }L^1.
+\]
+We include the argument for two generators. See also~\cite{Walters}.
+In $L^2$, the invariant subspace is the orthogonal complement
+of the closed span of $g-g\circ\tau_b$, $b\in\{(1,0),(0,1)\}$.
+The averages are contractions, fix invariant functions, and
+send each such difference to zero in $L^2$. Indeed, telescoping
+leaves at most $|A_R\mathbin\triangle(A_R+b)|=O(R)$ terms
+out of order $R^2$. The limiting orthogonal projection is
+conditional expectation onto $\Inv$. Truncation
+and $L^1$ contractivity extend the conclusion to integrable $Z$.
+
+Apply this to cell counts against a countable dense family of
+mark tests, including the constant one, and to the cell
+integrals of $\nabla U_f$. The $O(R)$ incomplete boundary
+cells contribute $o(R^2)$ in $L^1$, by stationarity. Cell
+boundaries almost surely carry no marks by
+Lemma~\ref{lem:noloss}. A diagonal subsequence with summable
+error probabilities gives simultaneous almost sure convergence
+for these tests and all rational rectangles. The constant test
+bounds the normalized counts on compact sets. Approximation by
+rectangle step functions yields \eqref{eq:ave} for all three
+measures.
+
+The same argument gives distributional convergence of
+$\nabla(U_f(R\,\cdot\,)/R)$ to $G_f$. The functions have a
+common Lipschitz bound and vanish at zero. Every locally
+uniform subsequential limit therefore has gradient $G_f$ and
+equals $G_f\cdot z$. Arzel\`a--Ascoli proves \eqref{eq:pot}.
+\end{proof}
+
+\subsection{The lower bound for blocked pairs}
+
+Conditional expectation preserves
+\[
+ T_{xy}=H\le P,\qquad T_{xz},T_{zy}\le LP,
+\]
+where $z$ is the middle abscissa.
+
+\begin{lemma}\label{lem:microhidden}
+Almost surely, $H\ge B_0^{-1}P$.
+\end{lemma}
+
+\begin{proof}
+Fix separated ordered rational intervals $I<J$ and a
+nonnegative compactly supported Lipschitz function $\psi$ on
+the spatial plane with $\int\psi=1$.
+
+For each $i$ with $X_i\in I$ take the partners in $J$ and
+use the slope groups of Lemma~\ref{lem:sweep-sector} with weights
+\[
+ s_r=\psi\bigl(n(q_r-q_n)/R\bigr).
+\]
+Here $q_r$ is the common position of group $r$ in the unscaled
+tiling. All such partners lie to the right of $i$.
+
+A terminal weight has expectation $O(R^2/n^2)$ by
+\eqref{eq:moment}, using one pair of the group.
+For consecutive positions at distance $d=|q_{r+1}-q_r|$,
+the Lipschitz bound gives $|s_{r+1}-s_r|\le
+\operatorname{Lip}(\psi)nd/R$. This difference is zero unless
+one of the two scaled positions meets the support of $\psi$,
+an event of probability $O(R^2/n^2)$. Hence
+\[
+ \E\sum_{r<m}|s_{r+1}-s_r|
+ \le C\frac{R}{n}\sum_{r<m}|q_{r+1}-q_r|
+ \le 2\sqrt2 C\frac{R}{n}
+\]
+by \eqref{eq:variation}, with $C$ depending only on $\psi,Q$.
+
+Forgetting velocities in $\mathsf M_n$, put
+\[
+ Z_{n,R}=R^{-2}\int\psi(z/R)\ind_{I\times J}(x,y)
+       \left(B_0^{-1}\,d\mathsf M_n-d\mathsf H_n\right).
+\]
+Summing \eqref{eq:weighted} over at most $n$ choices of $i$ gives
+a nonnegative upper bound on $R^2 Z_{n,R}$. Thus
+\[
+ \E (Z_{n,R})_+
+ \le \frac{C' n}{R^2}
+       \left(\frac{R^2}{n^2}+\frac{R}{n}\right)
+ = C'\left(\frac1n+\frac1R\right).
+\]
+First take $n\to\infty$ at fixed $R$. Vague convergence gives
+the corresponding integral for $\mathsf M,\mathsf H$, since
+the interval boundaries are null by Lemma~\ref{lem:noloss}.
+Next let $R\to\infty$ along Lemma~\ref{lem:averaging}.
+The integral tends to $B_0^{-1}P(I\times J)-H(I\times J)$.
+The fixed boundaries are null also for the conditional measures,
+by \eqref{eq:meancomponent} and diffuseness of $\xi$.
+Fatou's lemma at each limit shows that the positive part of
+the last difference has expectation zero. The conclusion holds
+simultaneously for all separated rational rectangles. These
+rectangles generate the region $x<y$, and the diagonal is null,
+proving the assertion.
+\end{proof}
+
+\subsection{Identifying the abscissa intensity}
+
+Equation~\eqref{eq:meancomponent} gives the average over invariant
+components. The order of cuts and a second moment argument
+determine the abscissa intensity in almost every component.
+
+\begin{lemma}\label{lem:invariant}
+Almost surely,
+\begin{equation}\label{eq:invariant}
+ \begin{gathered}
+ G_f=A^{-1}\int f(x)\vx_x\,d\xi(x)
+       \qquad(f\in\mathcal D),\\
+ P(dx,dy)=\ind_{x<y}\frac{y-x}{\det A}\,\xi(dx)\xi(dy).
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Determinant identities.}
+The calculation of Lemma~\ref{lem:det} gives
+\begin{align*}
+ G_f&=\int_{x<y}
+ \bigl(yf(x)-xf(y),\,f(y)-f(x)\bigr)\,dP(x,y)
+       =\int f\,dD,\\
+ \det(G_f,G_g)&=\int_{x<y}
+       \bigl(f(x)g(y)-f(y)g(x)\bigr)\,dP(x,y),
+\end{align*}
+where the first identity defines $D$. To justify passage to
+the limit, test the gradients and Jacobian of
+$U_{n,f}(R\,\cdot\,)/R,U_{n,g}(R\,\cdot\,)/R$ against a
+smooth compactly supported spatial function of integral one.
+A tile has area $(y-x)/R^2$ and lies within $O_L(1/R)$ of
+its mark divided by $R$. Replacing the test by its value at
+the scaled mark gives the displayed integrals with $P$ replaced by
+$R^{-2}\int \psi(z/R)\,\mathsf M_n(dz,\,\cdot\,)$ projected to
+abscissas, where $\psi$ is the test. The area cancels $y-x$ in
+each integrand and the oscillation of $\psi$ on the tile relative
+to its mark is $O_L(1/R)$. The total error is at most
+\[
+ C R^{-3}\mathsf M_n\{|z|\le CR\},\qquad R\ge1.
+\]
+First let $n\to\infty$ at fixed $R$, using the weak
+continuity of the Jacobian from Lemma~\ref{lem:det}. The
+limsup count is bounded by the limiting count in a larger
+box, which is $O(R^2)$ along \eqref{eq:ave}. Then
+\eqref{eq:ave}--\eqref{eq:pot} and the same weak continuity
+allow $R\to\infty$, with vanishing error. Countability makes
+the identities simultaneous.
+
+As in Lemma~\ref{lem:det}, product tests yield
+\[
+ dP(x,y)=\det(dD(x),dD(y))\quad(x<y),\qquad
+ \int dD(x)\vx_x^T=I_2.
+\]
+The second identity uses the exact coordinate potentials.
+In particular, $\int(y-x)\,dP=1$. The projection bounds
+and Lemma~\ref{lem:microhidden} give \eqref{eq:cond}, so
+Lemma~\ref{lem:noatom} makes $\rho=|D|$ diffuse. Write $D=g\rho$.
+
+\smallskip
+\noindent\emph{Actual cuts.}
+Fix an outcome satisfying these conclusions. Choose a tile
+containing $q_n+z/n$ and move its original line slightly
+downwards, preserving its strict prefix and avoiding all
+points. Let $C_n(z)$ be the set of labels below this cut,
+and put $N_f(C)=\sum_{i\in C}f(X_i)$. For each compact $K\subset\R^2$ and each
+$f\in\mathcal D$,
+\begin{equation}\label{eq:counts}
+ \lim_{R\to\infty}\limsup_{n\to\infty}\sup_{z\in K}
+ \left|\frac{N_f(C_n(Rz))-N_f(C_n(0))}{R}
+                  -G_f\cdot z\right|=0.
+\end{equation}
+Indeed, for fixed $R$ and large $n$, the fraction differs from
+$U_{n,f}(Rz)/R$ by at most $2L\|f\|_\infty/R$, uniformly on $K$.
+First $U_{n,f}$ tends to $U_f$ locally uniformly, and then
+\eqref{eq:pot} applies. We can also use the strict prefix of any
+pair's joining line in the first count when $z=z_{ij}/R\in K$.
+Its prefix vector is exactly the path vertex $q_{ij}$, where
+the interpolated sum is exact. This last assertion is uniform
+over all such pairs.
+
+\smallskip
+\noindent\emph{Three abscissas.}
+Apply Lemma~\ref{lem:directions} to $D,P,T$. Use the values
+$x_1<x_2<x_3$ and the vectors $w_{uv}$ of \eqref{eq:directions}.
+For each successive averaging scale $R_j$, use the lines defining
+$C_n(R_j w_{uv})$. Take a diagonal $n=n_j$ so late that the
+fractions in \eqref{eq:counts} converge to $G_f\cdot w_{uv}$ for
+each fixed $f$ and rational pair. This is possible by first
+making the error in the inner limsup small for the first $j$
+tests and positions, passing to a subsequence of the $R_j$ if
+necessary, and then choosing $n_j$. As before, only finitely
+many lines need be chosen at each stage.
+
+The comparisons of Step~2 of Proposition~\ref{prop:product_normalization}
+now apply with actual abscissas in place of ranks. In detail, for
+any typical $x$ with $g(x)\cdot(w'-w)>0$, two positive count
+differences supported on opposite sides of $x$ force the second
+cut to be strictly higher at $x$. This holds for every fixed
+parameter difference, including when $x$ lies outside $[x_1,x_3]$.
+All tests belong to the same countable family $\mathcal D$.
+
+Use Lemma~\ref{lem:three_columns} with the three fixed abscissas
+$x_1,x_2,x_3$. Subtract the baseline cut and divide heights by the
+positive middle increment $h_j$ in that lemma. Put
+$\gamma=(x_2-x_1)/(x_3-x_1)$. The limiting height at any $x$,
+by affine interpolation or extrapolation, is
+\[
+ \frac{x_3-x}{x_3-x_1}\frac{u}{2(1-\gamma)}
+ +\frac{x-x_1}{x_3-x_1}\frac{v}{2\gamma}
+ =\vx_x^T C w_{uv}.
+\]
+Here $C$ is invertible because the evaluations at $x_1,x_3$
+are independent linear forms in $w_{uv}$. The comparisons imply
+that $g(x)\cdot w_{uv}$ and $\vx_x^TCw_{uv}$ cannot have
+opposite strict signs. If $g(x)$ were not a positive multiple
+of $C^T\vx_x$, the two nonzero linear forms would have opposite
+strict signs on an open set. By \eqref{eq:directions} the vectors
+$w_{uv}$ are dense in the plane, a contradiction. Thus the
+proportionality holds for $\rho$-almost every $x$.
+
+Absorb this multiplier into $\rho$ and normalize to a diffuse
+probability $m$. The measure before normalization is finite
+because $|C^T\vx_x|$ is bounded away from zero. We obtain
+$dD(x)=K\vx_x\,dm(x)$ for an invertible matrix $K$.
+The moment identity gives $KA_m=I_2$, whence
+\[
+ dD(x)=A_m^{-1}\vx_x\,dm(x),\qquad
+ dP(x,y)=\ind_{x<y}\frac{y-x}{\det A_m}\,dm(x)dm(y).
+\]
+Here $\det A_m>0$ by diffuseness.
+
+\smallskip
+\noindent\emph{A weighted second moment.}
+The probability $m$ can be recovered from $P$ alone. Divide $P$ by
+$y-x$, add its transpose, and normalize the first marginal
+of the resulting measure $m\otimes m/\det A_m$.
+Thus $m$ is $\Inv$-measurable even though the choice of
+columns was made for one realization. Equation~\eqref{eq:meancomponent}
+gives
+\begin{equation}\label{eq:squares}
+ \E\left[\left.\frac{m\otimes m}{\det A_m}\right|q\right]
+       =\frac{\xi\otimes\xi}{\det A}.
+\end{equation}
+For the division, first restrict to $y-x\ge\varepsilon$,
+then exhaust $x<y$ and add the transpose. Both product
+measures have null diagonal, and the abscissa projection in
+\eqref{eq:macrolaw} is
+$\ind_{x<y}(y-x)\xi\otimes\xi/\det A$.
+
+The constant test proves integrability of $(\det A_m)^{-1}$.
+For continuous $f$, testing \eqref{eq:squares} with
+$(f-\int f\,d\xi)^{\otimes2}$ gives zero conditional mean for
+\[
+ \frac{\bigl(\int f\,dm-\int f\,d\xi\bigr)^2}{\det A_m}.
+\]
+This quantity is nonnegative, so it vanishes almost surely.
+A countable determining family gives $m=\xi$ and proves
+\eqref{eq:invariant}.
+\end{proof}
+
+\section{Finite restrictions and transverse velocities}\label{sec:trans}
+
+Fix $p=A^{-1}q=(a,c)^T$ and put
+$u_c(w)=w^{(2)}-cw^{(1)}$. This is the scalar product of $w$
+with the normal $(-c,1)$ to the line $Y=a+cx$. We shall apply Lemma~\ref{lem:lift} to finite
+restrictions chosen using the limiting counts. This requires
+retaining every original blocker and preventing its collapse
+onto an endpoint.
+
+\begin{proposition}\label{prop:trans}
+For Lebesgue-almost every $p\in\mathcal O$ there are
+$\alpha,\beta\in\R$ such that
+\begin{equation}\label{eq:trans}
+ u_c(w)=\alpha+\beta x
+ \quad\text{for }\Lambda_p\text{-almost every }(x,w).
+\end{equation}
+\end{proposition}
+
+We divide a finite restriction into upper and lower subsets and
+separate their limiting transverse coordinates by an affine line.
+In Section~\ref{sec:affine} we sample endpoints on the two sides
+by counting pairs in two disks of the tiling. The two samples
+have the same limiting distribution after normalization, forcing
+it onto the separating line.
+
+\subsection{Comparing the actual cuts}
+
+Fix a realization satisfying Sections~\ref{sec:local}
+and~\ref{sec:averaging}. For $h(x)=h_0+h_1x$, put
+$d_h=A(h_0,h_1)^T$. By \eqref{eq:invariant} and symmetry of $A$,
+\begin{equation}\label{eq:actual}
+ G_f\cdot d_h=\int f(x)h(x)\,d\xi(x)
+ \qquad(f\in\mathcal D).
+\end{equation}
+
+If replacing one cut by another increases the counts for two
+nonnegative tests supported on opposite sides of an interval, each support
+contains a point below the second line but not the first.
+The second line is therefore strictly higher throughout the
+interval. If the limiting gains are bounded below by a positive
+constant, \eqref{eq:counts} gives this comparison uniformly on
+bounded sets of spatial parameters for large fixed $R$ and then
+all sufficiently large $n$. Here and in Section~\ref{sec:affine},
+$R$ runs through the averaging sequence.
+
+\begin{lemma}\label{lem:bounded-cuts}
+For $z,z'$ in a fixed bounded region,
+$|C_n(z)\mathbin{\triangle}C_n(z')|$ is bounded as $n\to\infty$.
+Every subsequential limit of the abscissa and velocity of a
+label in this difference is endpoint data of a limiting pair
+mark. Its velocity is finite and its abscissa is a two-sided
+support point of $\xi$.
+
+For every converging sequence of pair marks in a bounded
+region, the limiting abscissas are distinct, and the original
+joining lines have slope and intercept tending to $c,a$.
+\end{lemma}
+
+\begin{proof}
+Join the prefix vertices of the two cuts by a segment. They
+are within $O_L(1)$ of $z,z'$ in scaled coordinates. For a
+label in their symmetric difference, assign each path vertex
+the indicator that its prefix contains this label, and
+interpolate affinely over the tiles. This continuous function changes by one along the
+segment. On a tile omitting the label, all vertex values
+agree. Hence the segment meets some tile whose defining pair
+contains that label. By \eqref{eq:disttile} all these marks lie in a fixed
+enlargement of the region. There are at most
+twice as many differing labels as marks there, and vague
+convergence bounds the count by a compactly supported test
+equal to one on that region.
+
+Compactness of the spatial and compactified mark coordinates
+lets every limiting label datum be obtained from a converging
+associated pair mark. Such a limit is a mark of $\mathsf M$,
+since each compact neighbourhood of it has limiting mass at
+least one by the closed-set inequality. Lemma~\ref{lem:noloss} gives finite
+velocities and distinct abscissas in the two-sided support of $\xi$.
+
+For a converging pair, the distinct limiting abscissas and
+unit-square coordinates bound its joining slope and intercept.
+If $p'$ is a subsequential limit of these parameters, then
+$q_{ij}=q_n+O(n^{-1})\to q$ and convergence of strict prefixes
+gives $\Phi(p')=q$. Lemma~\ref{lem:cutparameter} makes this
+preimage unique, so $p'=A^{-1}q=(a,c)^T$.
+\end{proof}
+
+\subsection{Choosing a finite restriction}
+
+Choose a closed interval $J\subset(0,1)$ with $\xi(J)>0$ and
+positive mass on each side. For large fixed averaging scale
+$R$, take
+\[
+ C_n^-=C_n(-Rd_1),\qquad C_n^0=C_n(0),\qquad
+ C_n^+=C_n(Rd_1),
+\]
+with respective heights $\ell_n^-,\ell_n^0,\ell_n^+$. The
+subscript in $d_1$ denotes the constant function $1$. Tests in the two outside
+margins of $J$, together with \eqref{eq:counts} and
+\eqref{eq:actual}, give $\ell_n^-<\ell_n^0<\ell_n^+$ on $J$
+for all sufficiently large $n$.
+
+Retain the convex restriction
+\[
+ S_n=\{p_i:X_i\in J,\quad
+               \ell_n^-(X_i)<Y_i<\ell_n^+(X_i)\}.
+\]
+Divide it into lower and upper subsets according as
+$Y_i<\ell_n^0(X_i)$ or $Y_i>\ell_n^0(X_i)$.
+The middle cut avoids all points, and
+Lemma~\ref{lem:bounded-cuts} bounds $|S_n|$ for fixed $R$.
+
+The number of distinct limiting abscissas can nevertheless
+be made arbitrarily large by choosing $R$ first. For any
+integer $m$, diffuseness supplies $m$ nonnegative tests in
+$\mathcal D$ with positive integrals and separated compact
+supports inside $J$. Equations \eqref{eq:counts} and
+\eqref{eq:actual} give a positive gain between the outer cuts
+on every support for large fixed $R$ and then large $n$.
+Each support therefore contains a retained point. Choose
+$m$ at least the threshold in Lemma~\ref{lem:lift}, at least
+two, and greater than $L$.
+
+Fix such an $R$. Pass to a subsequence with $|S_n|=m_R$
+constant and label points in increasing true abscissa order.
+There are finitely many incidences, blocker lists, deleted
+and surviving edges, and upper or lower memberships on $m_R$
+labels. Pass further so all these data are fixed. Lemma~\ref{lem:bounded-cuts} then
+allows a common subsequence with
+\[
+ X_i\longrightarrow x_i,\qquad w_i\longrightarrow w_i^*
+ \qquad(1\le i\le m_R).
+\]
+Write $I_R^-,I_R^+$ for the lower and upper index sets.
+The limiting abscissas may repeat. The disjoint compact
+supports chosen above ensure that at least $m$ distinct
+abscissas remain.
+
+\subsection{Keeping every blocker}
+
+Lemma~\ref{lem:bounded-cuts} places each label of $S_n$ on
+some pair whose mark stays in a bounded region. To control the
+blockers we need a bound on the position of the pair formed
+by two prescribed labels. Its joining line could in principle
+pass far outside the two cuts beyond the interval between
+the labels.
+
+\begin{lemma}\label{lem:bracket}
+For each pair of the restriction with $x_i<x_j$, the scaled
+position $z_{ij}$ remains bounded. The pair is eventually
+undeleted, and every original blocker has strictly intermediate
+limiting abscissa.
+\end{lemma}
+
+\begin{proof}
+Let $C_n^{ij}$ be the strict prefix of the line through $p_i,p_j$.
+On $[X_i,X_j]$ this line lies between $\ell_n^-,\ell_n^+$
+by affinity. Thus every label in
+$C_n^{ij}\mathbin{\triangle}C_n^0$ with abscissa in this interval
+belongs to $S_n$. There are at most $m_R$ such labels.
+
+Choose nonnegative tests $f,g\in\mathcal D$ of positive
+integral with separated ordered supports inside $(x_i,x_j)$.
+They exist because the endpoints are two-sided support points.
+The supports lie inside $(X_i,X_j)$ for all large $n$.
+Take an affine $h$ positive on the first support and negative
+on the second. Set
+\[
+ \delta=\min\left\{\int fh\,d\xi,\,-\int gh\,d\xi\right\}>0.
+\]
+Choose an auxiliary scale $S$ from the averaging sequence, after
+fixing $R$ and the labelled subsequence of size $m_R$. Take $S$
+so large that $S\delta/2>m_R\max\{\|f\|_\infty,\|g\|_\infty\}$
+and that the errors in \eqref{eq:counts} for $f,g$ at $\pm d_h$
+are less than $\delta/2$ for all sufficiently large $n$. Here
+\eqref{eq:counts} is used at scale $S$.
+
+Hold $S$ fixed from now on. By \eqref{eq:actual} the cut
+$C_n(Sd_h)$ gains more than $m_R\|f\|_\infty$ in $f$-weight
+and loses more than $m_R\|g\|_\infty$ in $g$-weight relative
+to $C_n^0$. The changes from $C_n^0$ to $C_n^{ij}$ are at most
+these bounds in absolute value, by the interior count. Thus
+$C_n(Sd_h)$ also gains in $f$ and loses in $g$ relative to
+$C_n^{ij}$. The cut $C_n(-Sd_h)$ gives the opposite comparisons.
+
+The weighted comparisons supply height witnesses in the two
+supports. An affine height difference with opposite signs
+has its only zero between these witnesses. The two comparison
+lines therefore strictly bracket the joining line on both
+exterior rays outside $[X_i,X_j]$ (Figure~\ref{fig:brackets}).
+Any exterior membership
+difference between $C_n^{ij}$ and $C_n^0$ is consequently a difference
+between $C_n^0$ and at least one comparison cut. This includes
+points on the joining line because the brackets are strict.
+Consequently
+\[
+ |C_n^{ij}\mathbin{\triangle}C_n^0|
+ \le m_R + |C_n(Sd_h)\mathbin{\triangle}C_n^0|
+       + |C_n(-Sd_h)\mathbin{\triangle}C_n^0|.
+\]
+The right side is bounded by Lemma~\ref{lem:bounded-cuts} for
+this fixed $S$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.95cm,font=\small]
+  \fill[black!8] (2.8,-1.2) rectangle (3.8,1.2);
+  \fill[black!8] (6.2,-1.2) rectangle (7.2,1.2);
+  \node[above] at (3.3,1.2) {$\spt f$};
+  \node[above] at (6.7,1.2) {$\spt g$};
+  \draw[thin,dotted] (1.45,-1.45)--(1.45,1.45);
+  \draw[thin,dotted] (8.55,-1.45)--(8.55,1.45);
+  \draw[thick] (0,0)--(10,0);
+  \draw[thick,dashed] (0,1.55) node[left] {$\ell_{+S}$} --(10,-1.85);
+  \draw[thick,dash dot] (0,-1.55) node[left] {$\ell_{-S}$} --(10,1.35);
+  \fill (1.45,0) circle (1.8pt) node[above right] {$p_i$};
+  \fill (8.55,0) circle (1.8pt) node[above right] {$p_j$};
+\end{tikzpicture}
+\caption{Subtract the joining height of $p_i,p_j$ from all heights.
+The lines $\ell_{\pm S}$ of $C_n(\pm Sd_h)$ have opposite signs at
+witnesses in the two shaded intervals. They bracket the joining
+line to the left of $p_i$ and to the right of $p_j$.}
+\label{fig:brackets}
+\end{figure}
+
+The scaled prefix difference is a signed sum of $(1,X_s)^T$
+over these labels, each of norm at most $\sqrt2$.
+The prefix of $C_n^0$ is within $O_L(1)$ of the centre, so
+$z_{ij}$ is bounded. Lemma~\ref{lem:noloss} then excludes
+deleted-edge marks.
+
+We now use the measure of \emph{all pairs} $\mathsf M_n$.
+Let $p_s$ be any original blocker of $p_i,p_j$, whether or not
+it was chosen for $\mathsf T_n$. It belongs to $S_n$ by convexity.
+The definition \eqref{eq:base} gives the exact identity
+\[
+ z_{is}=z_{ij}=z_{sj}.
+\]
+If its limiting abscissa coincided with an endpoint, a
+subpair would converge, after a subsequence, to a diagonal
+mark in a bounded region, contradicting
+Lemma~\ref{lem:noloss}. All these conclusions hold
+simultaneously, since the restriction has finitely many pairs
+and blockers.
+\end{proof}
+
+\subsection{Repeated abscissas and the finite lift}
+
+\begin{lemma}\label{lem:repeated-abscissas}
+Each limiting abscissa occurs fewer than $B_0$ times in the
+restriction.
+\end{lemma}
+
+\begin{proof}
+Labels with one limiting abscissa form a consecutive group.
+Every original blocker of a pair in the group belongs to
+$S_n$ by convexity and has intermediate true abscissa, so
+belongs to the same group. Its induced surviving graph is
+therefore the surviving visibility graph of that original
+subset.
+
+There is an adjacent group because at least two limiting
+abscissas occur. Every pair between the two groups is
+undeleted by Lemma~\ref{lem:bracket} and visible, since a blocker
+would belong to $S_n$ with strictly intermediate limiting
+abscissa. If the first group had at least $B_0$ labels,
+\eqref{eq:pred} would give a surviving $K_t$ there, and any
+label of the adjacent group would complete a $K_{t+1}$.
+\end{proof}
+
+Put $u_i=u_c(w_i^*)$. For an original blocker $s$ of endpoints
+with $x_i<x_j$, Lemmas~\ref{lem:bounded-cuts} and
+\ref{lem:bracket} give joining slope tending to $c$ and
+interpolation ratio tending to $(x_s-x_i)/(x_j-x_i)\in(0,1)$.
+Indeed, if $c_{ij,n}$ is the actual joining slope, division
+of \eqref{eq:flex} by $X_j-X_i$ gives
+\[
+ u_{c_{ij,n}}(w_s)=(1-\theta_n)u_{c_{ij,n}}(w_i)
+                     +\theta_n u_{c_{ij,n}}(w_j),
+ \qquad \theta_n=\frac{X_s-X_i}{X_j-X_i}.
+\]
+Passing to the limit gives
+\[
+ u_s=\frac{x_j-x_s}{x_j-x_i}u_i
+             +\frac{x_s-x_i}{x_j-x_i}u_j.
+\]
+To apply the finite lift, we also need a noncollinear projection.
+
+\begin{lemma}\label{lem:normalized-finite-lift}
+There are $H_1,\ldots,H_{m_R}\in\R$ such that the $(x_i,H_i)$
+are not all collinear and the labels $(x_i,H_i,u_i)$ satisfy
+Lemma~\ref{lem:lift}. Consequently, for some $a_R,b_R,c_R$,
+\begin{equation}\label{eq:plane}
+ u_i=a_R+b_Rx_i+c_RH_i\qquad(1\le i\le m_R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose two labels with distinct limiting abscissas, let
+$\ell_n$ be their joining height, and set
+\[
+ H_{i,n}=\frac{Y_i-\ell_n(X_i)}
+                 {\max_{1\le j\le m_R}|Y_j-\ell_n(X_j)|}.
+\]
+The denominator is positive since $m_R>L$. Pass to a common
+subsequence with $H_{i,n}\to H_i$. The two chosen heights
+are zero, while some limiting height has absolute value one.
+Thus the $(x_i,H_i)$ span the plane.
+
+This common affine change preserves every blocker ratio.
+For distinct limiting abscissas the limiting ratio lies in
+$(0,1)$, and both $H$ and $u$ interpolate with it, giving a
+blocker on the open lifted segment. For equal abscissas,
+pass further so that all the finitely many ratios converge
+in $[0,1]$. The projected blocker remains on the closed
+segment. Lemmas~\ref{lem:repeated-abscissas} and
+\ref{lem:bracket} give the multiplicity and deletion bounds.
+The choice of $m\le m_R$ meets the size threshold, so
+Lemma~\ref{lem:lift} gives \eqref{eq:plane}.
+\end{proof}
+
+\begin{lemma}\label{lem:affine-separator}
+There is an affine functional
+\begin{equation}\label{eq:separate}
+ \Psi_R(x,u)=s_R+t_Rx+v_Ru,
+ \qquad s_R^2+t_R^2+v_R^2=1,
+\end{equation}
+nonpositive at $(x_i,u_i)$ for $i\in I_R^-$ and nonnegative
+there for $i\in I_R^+$.
+\end{lemma}
+
+\begin{proof}
+Apply the same affine normalization to the middle cut
+$\ell_n^0$ in the $(x,H)$-plane. Normalize its coefficients
+to unit norm, keeping its negative and positive sides, and
+pass to a limit. The resulting nonzero functional has the
+required weak signs on $(x_i,H_i)$.
+
+If $c_R\ne0$, compose with the inverse of the affine map
+$(x,H)\mapsto(x,a_R+b_Rx+c_RH)$ and normalize again.
+If $c_R=0$, normalize $u-a_R-b_Rx$. It vanishes on every label
+by \eqref{eq:plane}, so both sign conditions hold.
+\end{proof}
+
+\section{An affine law for the transverse velocity}\label{sec:affine}
+
+\subsection{The endpoint measure}
+
+Let $\lambda$ be the sum of the endpoint marginals of
+$\widehat P$ on $(x,w)$. Thus each point is counted once
+per incident pair, as required by \eqref{eq:ave}.
+By Lemma~\ref{lem:invariant},
+\[
+ \lambda_x(dx)=
+ \frac{\int|y-x|\,d\xi(y)}{\det A}\,d\xi(x).
+\]
+The numerator is positive everywhere because $\xi$ is diffuse.
+Hence $\lambda_x$ and $\xi$ have the same null sets.
+By Lemma~\ref{lem:noloss} and conditional expectation,
+$\lambda$ gives no mass to infinite velocities.
+
+Choose open disks $E_+,E_-$ about $d_{1/2},d_{-1/2}$,
+sufficiently small that
+\[
+ \begin{aligned}
+ 1/4<h(x)<3/4&\quad(z=d_h\in\overline{E_+}),\\
+ -3/4<h(x)<-1/4&\quad(z=d_h\in\overline{E_-})
+ \end{aligned}
+ \qquad(0\le x\le1).
+\]
+This is possible because $A$ is invertible. The disks are
+in prefix coordinates.
+
+\begin{lemma}\label{lem:signs-on-disks}
+For every sufficiently large fixed averaging scale $R$,
+$\Psi_R$ can be chosen so that every endpoint with abscissa
+in the interior of $J$ of a limiting pair mark in $RE_+$
+satisfies $\Psi_R(x,u_c(w))\ge0$. For marks in $RE_-$, every
+endpoint with abscissa in the interior of $J$ satisfies the
+reverse inequality.
+\end{lemma}
+
+\begin{proof}
+For a mark in $RE_+$, compare the strict prefix of its
+original line with $C_n^0,C_n^+$ using the tests in the two
+outside margins of $J$. If $z_{ij}/R=d_h\in E_+$ and $f$ is either margin test,
+the main terms in the two comparisons, after division by $R$, are
+\[
+ \int fh\,d\xi \quad\text{and}\quad \int f(1-h)\,d\xi.
+\]
+Each exceeds $\tfrac14\int f\,d\xi>0$. By \eqref{eq:counts} and
+\eqref{eq:actual}, both count differences are strictly positive
+uniformly over these pairs.
+For large fixed $R$ and then large $n$, its line lies
+strictly between the middle and upper lines throughout $J$.
+For $RE_-$ it lies between the lower and middle lines.
+The comparison is valid even when several points lie on the
+original line. Its prefix is strict, the comparison cuts avoid
+all labels, and the weighted gains still supply points witnessing
+strict order on the two margins.
+
+Fix the subsequence used to obtain $\Psi_R$. Vague convergence
+approximates every limiting mark in an open disk by finite
+marks there. An endpoint with limiting abscissa interior to
+$J$ eventually belongs to the appropriate subset of $S_n$.
+There are only $m_R$ labels, so a further subsequence gives the
+endpoint one fixed index. Its weak sign follows from
+\eqref{eq:separate}.
+
+The subsequences and auxiliary scales $S$ may depend on
+fixed $R$, but all finite processes converge to the same
+coupled limit. Thus these signs hold in that limiting process
+before we let $R\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:affine-endpoint-law}
+For the fixed interval $J$, there are $\alpha_J,\beta_J\in\R$
+such that $u_c(w)=\alpha_J+\beta_Jx$ for
+$\lambda$-almost every $(x,w)$ with $x\in J$.
+\end{lemma}
+
+\begin{proof}
+Along a subsequence of averaging scales, the unit coefficient
+vectors of $\Psi_R$ converge to those of a nonzero functional
+$\Psi_*$. Equation \eqref{eq:ave} gives endpoint measures in
+$RE_+,RE_-$, divided by $R^2$, tending respectively to
+$|E_+|\lambda,|E_-|\lambda$. The disk indicators may be
+approximated by continuous tests because their boundaries
+have zero area. These are precisely the endpoint counts
+with pair multiplicities.
+
+We claim
+\begin{equation}\label{eq:support}
+ \Psi_*(x,u_c(w))=0
+ \quad\text{for }\lambda\text{-almost every }(x,w),\quad x\in J.
+\end{equation}
+If the value is negative on a positive-measure set with
+$x$ interior to $J$, finiteness of the velocities supplies
+a bounded neighbourhood of positive measure where it is
+bounded away from zero. Convergence of the coefficients
+makes $\Psi_R$ negative there for large $R$. A nonnegative
+continuous test supported in that neighbourhood and
+\eqref{eq:ave} force an endpoint from $RE_+$ into it,
+contrary to Lemma~\ref{lem:signs-on-disks}. Positive values
+are excluded using $RE_-$. The endpoints of $J$ are null.
+
+If the coefficient of $u$ in $\Psi_*$ were zero, a nonzero affine
+function of $x$ would vanish on a set of positive measure for the
+diffuse measure $\lambda_x$. This is impossible. Solving
+\eqref{eq:support} for $u$ proves the lemma.
+\end{proof}
+
+Take a countable nested family of closed intervals $J$
+exhausting the interval between the extremes of $\spt\xi$,
+each with positive mass inside and on both sides. Such a
+family exists by diffuseness, and the extremes are null.
+The affine functions agree on overlaps, which have positive
+diffuse abscissa measure. Thus, almost surely, for one pair
+$\alpha,\beta$ depending on the realization,
+\[
+ u_c(w)=\alpha+\beta x
+ \quad\text{for }\lambda\text{-almost every }(x,w).
+\]
+
+\subsection{Returning to the conditional velocity law}
+
+\begin{proof}[Proof of Proposition~\ref{prop:trans}]
+Project both endpoints of $\widehat P$ under
+$(x,w)\mapsto(x,u_c(w))$. Their transverse coordinates are
+now functions of their abscissas, so \eqref{eq:invariant}
+identifies the projected pair measure as
+\[
+ \ind_{x<y}\frac{y-x}{\det A}\,
+       \kappa(dx,du)\kappa(dy,du'),\qquad
+ \kappa(dx,du)=\xi(dx)\delta_{\alpha+\beta x}(du).
+\]
+This requires no independence of the original velocity marks.
+Although we obtained the coefficients by subsequences, the
+probability $\kappa$ is $\Inv$-measurable. To recover it, divide
+the projected pair measure by $(y-x)/\det A$ on $x<y$, add its
+transpose and take the first marginal. Its abscissa law is diffuse,
+so the diagonal has zero product mass.
+
+Let $\lambda_p^u$ be the same projection of $\Lambda_p$.
+Define this projection arbitrarily at infinite velocities, which
+have zero intensity. Since $c$ is a function of $q$,
+\eqref{eq:meancomponent} identifies the conditional mean of the
+projected $\widehat P$ given $q$ with the projection of $\mathcal P_q$. Divide on
+$y-x\ge\varepsilon$, exhaust $x<y$, and add the transpose,
+as in \eqref{eq:squares}. Both abscissa marginals are $\xi$,
+so no diagonal mass remains, and
+\[
+ \E[\kappa\otimes\kappa\mid q]
+       =\lambda_p^u\otimes\lambda_p^u.
+\]
+For bounded continuous $f$, testing first with $f$ in one
+variable and then in both shows
+\[
+ \E\left[\left.\int f\,d\kappa\right|q\right]
+       =\int f\,d\lambda_p^u,\qquad
+ \E\left[\left.\left(\int f\,d\kappa\right)^2\right|q\right]
+       =\left(\int f\,d\lambda_p^u\right)^2.
+\]
+Thus the conditional variance is zero. A countable determining
+family gives $\kappa=\lambda_p^u$ almost surely.
+
+Consequently $\lambda_p^u$ is concentrated on an affine
+graph for almost every $q\in Q$. This is measurable, for
+example by testing whether three independent samples are collinear
+with probability one. Indeed, conditional on almost any first
+two samples, their abscissas are distinct and the third sample then
+lies almost surely on their line. Cover
+$A\mathcal O$ by countably many contained closed squares
+and use the invertible change $q=Ap$ to obtain
+\eqref{eq:trans}.
+\end{proof}
+
+\section{Identifying the projective field}\label{sec:identify}
+
+\subsection{From conditional measures to a field}
+
+\begin{lemma}\label{lem:velocityfield}
+Let $\xi$ be a diffuse probability measure on $[0,1]$, and
+$\nu_{x,Y}$ a measurable probability kernel on $\R^2$.
+Suppose
+\[
+ \Lambda_p(dx,dw)=\xi(dx)\nu_{x,a+cx}(dw),
+ \qquad p=(a,c)^T\in\mathcal O,
+\]
+satisfies \eqref{eq:trans} for almost every $p$.
+Then $\nu_{x,Y}$ is a point mass for $\xi(dx)dY$-almost
+every $(x,Y)\in[0,1]\times(0,1)$. Its value defines a finite
+measurable field $w=(u,v)$, and there are measurable
+$\alpha,\beta$ such that, for almost every $(a,c)\in\mathcal O$,
+\begin{equation}\label{eq:affineline}
+ v(x,a+cx)-c\,u(x,a+cx)=\alpha(a,c)+\beta(a,c)x
+ \qquad\text{for }\xi\text{-almost every }x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficients in \eqref{eq:trans} can be chosen measurably.
+Interpolate the transverse coordinates of two independent
+$\Lambda_p$ samples, assigning arbitrary coefficients when the
+two abscissas coincide, an event of probability zero. For almost
+every $p$, the resulting coefficients are almost surely constant. Applying $\arctan$, averaging and applying
+$\tan$ gives measurable versions.
+
+The change $a=Y-cx$ has Jacobian one in $(Y,c)$.
+Fubini's theorem therefore implies that, for almost every
+$(x,Y)$ and almost every admissible $c$, $\nu_{x,Y}$ is
+concentrated on
+\[
+ w^{(2)}-cw^{(1)}
+       =\alpha(Y-cx,c)+\beta(Y-cx,c)x.
+\]
+For $0<Y<1$, the admissible slopes contain an interval about
+zero. Two distinct such slopes give lines in the velocity
+plane meeting in one point, on which the kernel is concentrated.
+Its coordinates are measurable, for instance by integrating
+$\arctan w^{(j)}$ and taking tangents. Another application
+of Fubini gives \eqref{eq:affineline}.
+\end{proof}
+
+\subsection{Boundedness on an interior strip}
+
+\begin{lemma}\label{lem:interiorbounded}
+Let $\xi$ be a diffuse probability measure on $[0,1]$.
+Every measurable field that is finite almost everywhere and satisfies
+\eqref{eq:affineline} is essentially bounded with respect to
+$\xi(dx)\,dY$ on $[0,1]\times K$ for each compact interval
+$K\subset(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Choose
+\[
+ 0<c_0<\operatorname{dist}(K,\{0,1\}),\qquad
+ C_-=[-c_0,-c_0/2],\quad C_+=[c_0/2,c_0],
+\]
+each of length $\ell=c_0/2$. For $Y\in K$, $x,x'\in[0,1]$
+and $c\in C_-\cup C_+$, the height $Y+c(x'-x)$ lies in
+$(0,1)$, so $(Y-cx,c)\in\mathcal O$.
+
+Choose three compact abscissa intervals of positive mass
+separated by more than $3d$, and let $b>0$ be their least
+mass. For every $x$, at least two intervals have distance
+at least $d$ from $x$. Since the field is finite almost
+everywhere, choose $V_0\ge1$ with
+\[
+ (\xi\otimes dY)\{|w|>V_0\}<db\ell/4.
+\]
+For either slope interval $C$ and any chosen abscissa
+interval $I$ at distance at least $d$ from $x$,
+\[
+ \int_C\int_I
+ \ind_{\{|w(x',Y+c(x'-x))|>V_0\}}\,d\xi(x')\,dc
+ \le d^{-1}(\xi\otimes dY)\{|w|>V_0\}<b\ell/4.
+\]
+This follows by changing from $c$ to height, with Jacobian
+of absolute value at least $d$.
+The slopes in $C$ for which the velocity exceeds $V_0$ in norm
+at $\xi$-almost every $x'\in I$ form a set of measure less
+than $\ell/4$. For a set of slopes of measure greater than
+$\ell/2$, both intervals thus contain a positive $\xi$-measure
+set of points with velocity bounded by $V_0$.
+
+For almost every $(x,Y)$, Fubini also makes
+\eqref{eq:affineline} valid at that point and almost everywhere
+along the line, for almost every slope. Choose one eligible
+slope in each of $C_-,C_+$. For either chosen slope define
+\[
+ F_c(x')=v(x',Y+c(x'-x))-c\,u(x',Y+c(x'-x)).
+\]
+In the two intervals choose $x_1<x_2$ where the field has norm
+at most $V_0$ and \eqref{eq:affineline} holds. Thus
+\[
+ F_c(x)=\frac{x_2-x}{x_2-x_1}F_c(x_1)
+        +\frac{x-x_1}{x_2-x_1}F_c(x_2).
+\]
+This identity also applies if $x$ lies outside $[x_1,x_2]$.
+Since $x_2-x_1>3d$ and each numerator has absolute value at
+most one,
+\[
+ |v(x,Y)-c\,u(x,Y)|\le V_1,
+ \qquad V_1=2(1+c_0)V_0/(3d).
+\]
+The two slopes differ by at least $c_0$, hence
+\[
+ |u(x,Y)|\le2V_1/c_0,\qquad |v(x,Y)|\le3V_1.
+\]
+These constants are independent of $(x,Y)$.
+\end{proof}
+
+\subsection{Classification of the field}
+
+\begin{proposition}\label{prop:projectiveclassification}
+Let $\xi$ be a diffuse probability measure on $[0,1]$.
+Every measurable field that is finite almost everywhere and satisfies
+\eqref{eq:affineline} agrees $\xi(dx)dY$-almost everywhere with a field of the
+form \eqref{eq:pgl}.
+\end{proposition}
+
+\begin{proof}
+Fix an open interval $J$ and a compact interval $K\subset(0,1)$
+with $\overline J\subset\operatorname{int}K$.
+By Lemma~\ref{lem:interiorbounded}, we may take a bounded
+representative on $[0,1]\times K$. Changing the field on a null
+set preserves \eqref{eq:affineline} by Fubini and $Y=a+cx$.
+Restrict the field to this strip, extend by zero, and convolve in
+$Y$ with a smooth approximate identity $\varphi_\epsilon$
+supported on $[-\epsilon,\epsilon]$. Take $\epsilon$ and $|c|$
+less than half the distance from $\overline J$ to the complement
+of $K$, so that all heights used with $a\in J$ stay in $K$.
+
+Put $E=\operatorname{span}\{1,x\}\subset L^2(\xi)$.
+Convolving \eqref{eq:affineline} in $a$ gives
+\[
+ T_\epsilon(a,c)(x)
+       =v_\epsilon(x,a+cx)-c\,u_\epsilon(x,a+cx)\in E.
+\]
+Indeed for almost every $c$ the function of $x$ in
+\eqref{eq:affineline} belongs to $E$ for almost every intercept
+used in the convolution. Testing the left side against $E^\perp$
+and using Fubini shows that its convolution still lies in $E$.
+Boundedness on the strip suffices for this argument. For each
+fixed $\epsilon$ the smoothed vertical derivatives are uniformly
+bounded, so
+$T_\epsilon$ is smooth as an $L^2(\xi)$-valued function.
+Its inclusion in the closed subspace $E$ extends from almost
+every parameter to every parameter by continuity.
+
+Suppress $\epsilon$ and use primes for $Y$ derivatives.
+Differentiation at $c=0$ gives
+\[
+ x^jv^{(j)}-j x^{j-1}u^{(j-1)}\in E,
+ \qquad j=0,1,2,3,
+\]
+with the second term absent at $j=0$. The first two cases give
+\[
+ v=P(Y)+xQ(Y),\qquad
+ u=R(Y)+xS(Y)+x^2Q'(Y).
+\]
+To see the second formula, use $xv'-u\in E$ and absorb its
+affine terms into $R+xS$. All coefficients are smooth, since the
+Gram matrix of $1,x$ in $L^2(\xi)$ is $A$ and is invertible.
+For $j=2$,
+\[
+ -2xR'+x^2(P''-2S')-x^3Q''\in E,
+\]
+so $P''=2S'$ and $Q''=0$. Here coefficient comparison is
+valid because a polynomial vanishing on a diffuse measure
+has infinitely many roots and is identically zero.
+Using $Q''=0$ in the case $j=3$ gives
+\[
+ -3x^2R''+x^3(P'''-3S'')\in E,
+\]
+whence $R''=0$ and $P'''=3S''$. Differentiating $P''=2S'$
+also gives $P'''=2S''$, so $S''=P'''=0$. Integration yields
+\begin{align*}
+ v(x,Y)&=p_0+p_1Y+p_2Y^2+q_0x+q_1xY,\\
+ u(x,Y)&=r_0+r_1Y+s_0x+p_2xY+q_1x^2.
+\end{align*}
+This is \eqref{eq:pgl}, with
+\[
+ d=\begin{pmatrix}r_0\\p_0\end{pmatrix},\qquad
+ M=\begin{pmatrix}s_0&r_1\\q_0&p_1\end{pmatrix},\qquad
+ e=\begin{pmatrix}q_1\\p_2\end{pmatrix}.
+\]
+
+Projective fields form a finite-dimensional closed subspace
+of $L^2(\xi\otimes dY;\R^2)$ on $[0,1]\times J$.
+The smoothed fields converge there to the original field,
+which is therefore projective on this strip. Exhaust $(0,1)$
+by nested open intervals $J$. The coefficients agree on overlaps
+because the difference vanishes almost everywhere, first forcing its
+polynomial coefficients in $x$ to vanish by diffuseness,
+and then forcing their polynomial dependence on $Y$ to
+vanish identically. One projective field represents $w$
+throughout the square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Starting from a first failure at clique size $t+1$, we obtained
+the probability measure $\mu$ in \eqref{eq:joint}.
+Proposition~\ref{prop:trans} and Lemma~\ref{lem:velocityfield}
+show that $\mu$ is carried by a field satisfying
+\eqref{eq:affineline}. By Proposition~\ref{prop:projectiveclassification}
+there is one projective field $W$ with
+$\mu\{(x,Y,w):w=W(x,Y)\}=1$. This contradicts
+Lemma~\ref{lem:nonprojectivelimit}.
+\end{proof}
+
+\section*{Acknowledgements}
+The author used GPT-6.1 Sol and GPT-6 Astra as aids in developing
+and checking parts of the argument and in revising the exposition.
+The assistance included checks of the finite-field reduction
+(Section~\ref{sec:rigid}), the sweep construction
+(Section~\ref{sec:sweep}), the local limit
+(Section~\ref{sec:local}), and the field classification
+(Section~\ref{sec:identify}). The author directed the work and
+is responsible for the mathematical content and the final manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Abel}
+Z.~Abel, B.~Ballinger, P.~Bose, S.~Collette, V.~Dujmovi\'c,
+F.~Hurtado, S.~D.~Kominers, S.~Langerman, A.~P\'or and D.~R.~Wood,
+\emph{Every large point set contains many collinear points or an empty pentagon},
+Graphs Combin. \textbf{27} (2011), 47--60.
+\doi{10.1007/s00373-010-0957-2}.
+
+\bibitem{Addario}
+L.~Addario-Berry, C.~Fernandes, Y.~Kohayakawa, J.~C.~de Pina and
+Y.~Wakabayashi, \emph{On a geometric Ramsey-style problem},
+\href{https://www.cs.mcgill.ca/~rsanti8/DMO/fall2007/berry.html}{seminar
+announcement}, McGill University, 31 August 2007.
+
+\bibitem{BCO}
+J.~M.~Ball, J.~C.~Currie and P.~J.~Olver,
+\emph{Null Lagrangians, weak continuity, and variational problems of arbitrary order},
+J. Funct. Anal. \textbf{41} (1981), 135--174.
+\doi{10.1016/0022-1236(81)90085-9}.
+
+\bibitem{Barat}
+J.~Bar\'at, V.~Dujmovi\'c, G.~Joret, M.~S.~Payne, L.~Scharf,
+D.~Schymura, P.~Valtr and D.~R.~Wood,
+\emph{Empty pentagons in point sets with collinearities},
+SIAM J. Discrete Math. \textbf{29} (2015), 198--209.
+\doi{10.1137/130950422}.
+
+\bibitem{BermanRigidity}
+L.~W.~Berman, S.~Lundqvist, B.~Schulze, B.~Servatius, H.~Servatius,
+K.~Stokes and W.~Whiteley,
+\emph{Projective rigidity of point-line configurations in the plane},
+\preprint{2407.17836} (2024).
+
+\bibitem{Berman}
+L.~W.~Berman, S.~Lundqvist, B.~Schulze, B.~Servatius, H.~Servatius,
+K.~Stokes and W.~Whiteley,
+\emph{Counting for rigidity under projective transformations in the plane},
+\preprint{2503.07228} (2025).
+
+\bibitem{Bhattacharya}
+B.~B.~Bhattacharya, S.~Das, Sk~S.~Islam, A.~Mohapatra and S.~Sen,
+\emph{Large planar point sets contain 4 collinear points or almost
+7-cliques, and related results}, \preprint{2609.25727} (2026).
+
+\bibitem{Billingsley}
+P.~Billingsley,
+\emph{Convergence of Probability Measures}, second edition,
+Wiley Series in Probability and Statistics, John Wiley \& Sons,
+New York, 1999.
+
+\bibitem{Bonnet}
+\'E.~Bonnet,
+\emph{Large finite point sets have 4 collinear points or a 6-clique},
+\preprint{2608.19468} (2026).
+
+\bibitem{Cambie}
+S.~Cambie, \emph{Four collinear points or six visible points},
+\preprint{2609.21035v2} (2026).
+
+\bibitem{EvansGariepy}
+L.~C.~Evans and R.~F.~Gariepy,
+\emph{Measure Theory and Fine Properties of Functions}, revised edition,
+Textbooks in Mathematics, CRC Press, Boca Raton, 2015.
+
+\bibitem{FW}
+S.~Felsner and H.~Weil,
+\emph{Sweeps, arrangements and signotopes},
+Discrete Appl. Math. \textbf{109} (2001), 67--94.
+\doi{10.1016/S0166-218X(00)00232-8}.
+
+\bibitem{GP}
+J.~E.~Goodman and R.~Pollack,
+\emph{On the combinatorial classification of nondegenerate configurations
+in the plane}, J. Combin. Theory Ser. A \textbf{29} (1980), 220--235.
+\doi{10.1016/0097-3165(80)90011-4}.
+
+\bibitem{Green}
+B.~Green, \emph{100 open problems}, December 2025,
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{Problems~69 and~70}.
+
+\bibitem{GT}
+B.~Green and T.~Tao,
+\emph{On sets defining few ordinary lines},
+Discrete Comput. Geom. \textbf{50} (2013), 409--468.
+\doi{10.1007/s00454-013-9518-9}.
+
+\bibitem{HujterKisfaludiBak}
+B.~Hujter and S.~Kisfaludi-Bak,
+\emph{5-colorable visibility graphs have bounded size or 4 collinear points},
+\preprint{1410.7273} (2014).
+
+\bibitem{Kallenberg}
+O.~Kallenberg,
+\emph{Foundations of Modern Probability}, second edition,
+Probability and Its Applications, Springer-Verlag, New York, 2002.
+
+\bibitem{KPW}
+J.~K\'ara, A.~P\'or and D.~R.~Wood,
+\emph{On the chromatic number of the visibility graph of a set of points
+in the plane},
+Discrete Comput. Geom. \textbf{34} (2005), 497--506.
+\doi{10.1007/s00454-005-1177-z}.
+
+\bibitem{PWBlockers}
+A.~P\'or and D.~R.~Wood,
+\emph{On visibility and blockers},
+J. Comput. Geom. \textbf{1} (2010), 29--40.
+\doi{10.20382/jocg.v1i1a3}.
+
+\bibitem{PWInfinite}
+A.~P\'or and D.~R.~Wood,
+\emph{The big-line-big-clique conjecture is false for infinite point sets},
+\preprint{1008.2988} (2010).
+
+\bibitem{Sarkar}
+S.~Sarkar,
+\emph{Visibility cliques, cubic containers, and dense orchard cores},
+\preprint{2605.00918} (2026).
+
+\bibitem{Walters}
+P.~Walters,
+\emph{An Introduction to Ergodic Theory},
+Graduate Texts in Mathematics, vol.~79,
+Springer-Verlag, New York, 1982.
+
+\end{thebibliography}
+
+\end{document}

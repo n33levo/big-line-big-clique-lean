@@ -24,3 +24,14 @@ jobs:
           build: true
           leanchecker: true
           leanchecker-args: "--fresh --verbose BLBC"
+
+  paper:
+    name: Compiling paper
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
+        with:
+          root_file: BLBC_projective_rigidity.tex
+          working_directory: paper

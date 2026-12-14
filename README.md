@@ -8,11 +8,14 @@ The library also proves the strengthened theorem allowing deletion of visibility
 
 ## Reading
 
+- [Paper](paper/view.pdf) and [LaTeX source](paper/BLBC_projective_rigidity.tex).
 - [Main results](Lean/BLBC.lean).
 - [Theorem statements](Lean/Manuscript/Targets.lean).
 - [Final proof](Lean/Proof/Final.lean).
 
 ## Building
+
+The PDF is the submitted copy. Compiling the source reproduces its pages without the arXiv submission stamp.
 
 Install [Lean and Elan](https://lean-lang.org/install/), then run
 
@@ -21,7 +24,14 @@ lake exe cache get
 lake build
 ```
 
-Lean and Mathlib are pinned to `v4.36.0`. The build checks the proofs and their axiom dependencies. GitHub Actions also runs a fresh kernel replay. The only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+Lean and Mathlib are pinned to `v4.36.0`. The build checks the proofs and their axiom dependencies. GitHub Actions also runs a fresh kernel replay and compiles the paper. The only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+
+To compile the paper, run
+
+```sh
+cd paper
+latexmk -pdf BLBC_projective_rigidity.tex
+```
 
 ## Using
 
@@ -34,4 +44,4 @@ import BLBC
 #check BLBC.finite_threshold
 ```
 
-All Lean sources are in `Lean/`.
+All Lean sources are in `Lean/`. The manuscript and its source are in `paper/`.
