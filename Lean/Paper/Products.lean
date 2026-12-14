@@ -1,4 +1,5 @@
 import Paper.WeakStar
+
 /-! Distributional and weak-star convergence for the Lipschitz prefixes.
 The divergence test has one uniformly convergent and one weak-star
 convergent factor, in each of the two terms. -/

@@ -92,4 +92,3 @@ theorem stairs_limit (hw : validLists ω) (hp : properMarks ξ ω) (hφ : Strict
 
 end
 end BLBC.Sweep.Local
-

@@ -1,5 +1,6 @@
 import Paper.Products
 import BLBC.Section5.Lemma51
+
 /-! Lemma 6.1, first assertion. Integrate each linear gradient component
 on the tiles and use distributional convergence, independently of the
 weak Jacobian theorem. The alternating numerator is the wedge with x

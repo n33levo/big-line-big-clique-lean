@@ -21,21 +21,12 @@ def Slice (f w : Pt → Pt) (x c : ℝ) :=
   ∀ᵐ a ∂(volume : Measure ℝ), (a,c) ∈ domain →
     transverse c (w (x,a+c*x)) = lineHeight (f (a,c)) x
 
-lemma Column.slice (hx : Column f w x) : ∀ᵐ c ∂(volume : Measure ℝ), Slice f w x c := by
-  have h := hx.2
-  rw [Measure.volume_eq_prod] at h
-  exact Measure.ae_ae_of_ae_prod (Measure.measurePreserving_swap.quasiMeasurePreserving.ae h)
 
 def moving (w : Pt → Pt) (n : ℕ) (x a c : ℝ) :=
   transverse c (smooth w n x (a+c*x))
 def testing (w : Pt → Pt) (n : ℕ) (x a c t : ℝ) :=
   transverse c (term w n x (a+c*x) t)
 
-lemma Ready.moving_cont (hx : Ready f w x) (n : ℕ) (a : ℝ) :
-    Continuous (moving w n x a) := by
-  have h := (hx.smooth n).continuous
-  unfold moving transverse
-  fun_prop
 
 lemma Ready.testing_int (hx : Ready f w x) (n : ℕ) (a c : ℝ) :
     Integrable (testing w n x a c) := by
@@ -76,4 +67,3 @@ lemma test_eq (hx : x ∈ Icc (0:ℝ) 1) (ha : a ∈ inner n) (hc : c ∈ slopes
 
 end
 end BLBC.Sweep.Fields
-

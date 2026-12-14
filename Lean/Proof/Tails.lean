@@ -1,6 +1,6 @@
 import Manuscript.Integrability
 import Manuscript.WindowTails
-import BLBC.Section8.Conditional
+import BLBC.Section8.Support
 import BLBC.Section8.Vague
 
 /-! Sections 10.2–10.3. Apply the split into small and large edge gaps

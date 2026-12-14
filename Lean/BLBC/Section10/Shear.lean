@@ -1,4 +1,4 @@
-import BLBC.Section9.Main
+import BLBC.Section9.Domain
 
 /-!
 # The height change of variables and the conditional transverse equations
@@ -86,4 +86,3 @@ lemma height_ae (x : ℝ) {P : Pt → Prop} (h : ∀ᵐ p ∂(volume : Measure P
 
 end
 end BLBC.Sweep.Fields
-

@@ -1,5 +1,6 @@
 import Manuscript.Tightness
 import BLBC.Section8.Packing
+
 /-! §10.2. Count pairs of small horizontal gap in an arbitrary bounded
 spatial window. The normalized ordered product count tends to zero as
 the gap goes to zero, by (8.3) and diffuseness. -/

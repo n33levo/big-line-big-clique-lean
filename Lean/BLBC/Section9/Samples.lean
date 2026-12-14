@@ -54,17 +54,6 @@ lemma sample_limit (ha : OnPlane ω φ ν) {f : C(Pt,ℝ)} (hf : HasCompactSuppo
   rw [← integral_prod_mul]
   exact ha _ (productTest_cont f g) (productTest_compact hf g)
 
-theorem layer_distributions (ha : OnPlane ω φ ν) {E : Bool → Set Pt}
-    (ho : ∀ b, IsOpen (E b)) (hne : ∀ b, (E b).Nonempty) :
-    ∃ f : Bool → C(Pt,ℝ), (∀ b, tsupport (⇑(f b)) ⊆ E b ∧ 0 < ∫ x, f b x) ∧
-      ∀ b (g : C(Details,ℝ)),
-        Tendsto (fun k => (∫ z, productTest (f b) g z ∂scaled ω (φ k).factorial) /
-          (∫ x, f b x)) atTop (𝓝 (∫ d, g d ∂ν)) := by
-  choose f hf hs hp using fun b => spatial_bump (ho b) (hne b)
-  refine ⟨f,fun b => ⟨hs b,hp b⟩,fun b g => ?_⟩
-  have ht := (sample_limit ha (hf b) g).div_const (∫ x, f b x)
-  rwa [mul_div_cancel_left₀ _ (hp b).ne'] at ht
 
 end
 end BLBC.Sweep.Layers
-

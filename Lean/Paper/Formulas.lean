@@ -1,5 +1,6 @@
 import Paper.LocalMoment
 import Paper.Atoms
+
 /-! The second limit of the linear terms and the gradient and
 Jacobian equations together. -/
 namespace BLBC.Sweep.Local.Paper

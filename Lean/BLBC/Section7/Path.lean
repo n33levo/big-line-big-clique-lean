@@ -1,4 +1,4 @@
-import BLBC.Section7.Lipschitz
+import BLBC.Section7.Potentials
 import BLBC.Section7.MeanLaw
 
 /-!
@@ -61,11 +61,6 @@ lemma cut_tile (hn : 2 ≤ P.card) (p : Pt) : ∃ i j, OnTile P i j (cutVector p
   obtain ⟨k,hk,hc⟩ := cut_exists (card_pos.mp (by omega)) (cut_box P p) (cut_greedy hx p)
   exact hc.to_tile hn hk (cut_box P p)
 
-theorem vertex_path (hs : ∀ p ∈ P, p ∈ square) (hn : 2 ≤ P.card) (p : Pt) :
-    vertex P p ∈ polygon P ∧ ∀ f : ℝ →ᵇ ℝ, potential P f (vertex P p) = prefixSum P p f := by
-  obtain ⟨i,j,h⟩ := cut_tile hx hn p
-  refine ⟨⟨_,cut_box _ _,cut_point hs p⟩,fun f => ?_⟩
-  rw [← cut_point hs,potential_eq hx h,cut_weight]
 
 lemma join_cut (i j : Pt) :
     origin P i j = point P (cutVector (joinLine i j)) := by

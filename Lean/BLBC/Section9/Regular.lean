@@ -50,4 +50,3 @@ lemma component_nonzero [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
 
 end
 end BLBC.Sweep.Layers
-

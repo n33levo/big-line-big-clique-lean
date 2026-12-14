@@ -90,4 +90,3 @@ theorem factorization (hc : ColumnRanks P x z y) (ho : comparesAt l P x z y)
 
 end
 end BLBC.Sweep.Local
-

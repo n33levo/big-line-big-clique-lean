@@ -1,4 +1,5 @@
 import Manuscript.Positive
+
 /-! First take the limit at fixed R by truncation. Apply Fatou a second
 time on the stationary probability space. -/
 namespace BLBC.Sweep.Local.Manuscript
@@ -48,25 +49,6 @@ lemma second_fatou {u : ℕ → Process → ℝ} {c : ℕ → ℝ≥0∞} (hu : 
   filter_upwards [(lintegral_eq_zero_iff (Measurable.liminf hv)).mp h] with ω hw a ha
   exact ENNReal.ofReal_eq_zero.mp ((ENNReal.tendsto_ofReal ha).liminf_eq.symm.trans hw)
 
-theorem fixed_radius (hm : (m : Measure Pt) = centers Q) (hv : 0 < volume Q)
-    (hx : ∀ n, InjOn Prod.fst (A n : Set Pt)) (hs : ∀ n, ∀ x ∈ A n, x ∈ square)
-    (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (hB : ThmBound L t Δ B) (hb : 0 < B) (ha : ∀ n, Admissible L t Δ (A n) (D n))
-    (hl : Tendsto (fun n => law m (A n) (D n) (v n)) atTop (𝓝 π))
-    (hp : 0 < p) (hf : ∀ x, 0 ≤ f x) (hf' : ∀ x, f x ≤ 1) (ho : oscillates f p ε)
-    (hr : 0 < R) :
-    value (π : Measure Process) (fun ω => max (deficitAt (diff f B ε) hr ω) 0) ≤
-      ENNReal.ofReal (factor Q p B Δ * (2 * Real.sqrt 2 / R)) := by
-  have ha' : Tendsto (fun n => 1/((A n).card:ℝ)) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.comp hn)
-  have h := ENNReal.tendsto_ofReal ((ha'.add_const (2 * Real.sqrt 2 / R)).const_mul
-    (factor Q p B Δ))
-  rw [zero_add] at h
-  refine first_fatou hl ((deficit_measurable _ _).max measurable_const)
-    (fun _ => le_max_right _ _) ((finite_ae hm hv hn hl).mono fun _ hω =>
-      (deficit_continuous _ _ hω).max continuousAt_const) h ?_
-  filter_upwards [hn.eventually (eventually_gt_atTop 0)] with n h
-  exact positive_part hm hv (hx n) (hs n) hB hb (ha n) hp hf hf' ho h hr (v n)
 
 end
 end BLBC.Sweep.Local.Manuscript

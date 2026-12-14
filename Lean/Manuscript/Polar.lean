@@ -1,4 +1,5 @@
 import BLBC.Section6.Directions
+
 /-! §6.3. Write any two finite signed coordinates as a Euclidean unit
 direction against a common finite positive measure. The initial density
 uses the sum of the two coordinate variations. -/

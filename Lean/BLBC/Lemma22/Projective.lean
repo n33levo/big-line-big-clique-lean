@@ -36,14 +36,6 @@ lemma det3_smul (x y z : ℝ) (a b c : V3) :
     det3 (x • a) (y • b) (z • c) = x * y * z * det3 a b c := by
   simp [det3]; ring
 
-lemma det3_add_left (a a' b c : V3) : det3 (a + a') b c = det3 a b c + det3 a' b c := by
-  simp [det3]; ring
-
-lemma det3_self_left (a c : V3) : det3 a a c = 0 := by simp [det3]; ring
-
-lemma det3_swap12 (a b c : V3) : det3 b a c = - det3 a b c := by simp [det3]; ring
-
-lemma det3_swap23 (a b c : V3) : det3 a c b = - det3 a b c := by simp [det3]; ring
 
 lemma hom_ne_zero (p : Pt) : hom p ≠ 0 := fun h => by
   have := congrFun h 2; simp [hom] at this
@@ -56,8 +48,6 @@ def IsFrame (v : Fin 4 → V3) : Prop :=
   det3 (v 0) (v 1) (v 2) ≠ 0 ∧ det3 (v 0) (v 1) (v 3) ≠ 0 ∧
     det3 (v 0) (v 2) (v 3) ≠ 0 ∧ det3 (v 1) (v 2) (v 3) ≠ 0
 
-lemma isFrame_E : IsFrame E := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [det3, E]
 
 /-! ### The normalizing matrix -/
 

@@ -57,4 +57,3 @@ theorem sample_hit (ha : OnPlane ω φ ν) (hE : IsOpen E) (hne : E.Nonempty)
 
 end
 end BLBC.Sweep.Layers
-

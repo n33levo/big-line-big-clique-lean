@@ -61,19 +61,6 @@ theorem scaled_vague (hw : validLists ω) (hp : properMarks ξ ω) (hφ : Strict
   filter_upwards [scaled_upper hw hp hφ ha hf.neg hs.neg he] with k hk
   simpa only [Pi.neg_apply,integral_neg,neg_lt_neg_iff] using hk
 
-theorem spatial_averaging {π : ProbabilityMeasure Process} [IsFiniteMeasure (average π)]
-    (ht : ∀ g, MeasurePreserving (shift g) (π : Measure Process) (π : Measure Process))
-    (hw : ∀ᵐ ω ∂(π : Measure Process), validLists ω ∧ properMarks ξ ω) :
-    ∃ (G : Test → Process → Pt) (φ : ℕ → ℕ), StrictMono φ ∧ (∀ i, Measurable (G i)) ∧
-      ∀ᵐ ω ∂(π : Measure Process), IsFiniteMeasure (component π ω) ∧
-        OnSquares ω φ (component π ω) ∧ OnPlane ω φ (component π ω) ∧
-        OnCompacts ω φ (fun i => G i ω) := by
-  obtain ⟨G,φ,hφ,hG,ha⟩ := joint_averages ht
-  refine ⟨G,φ,hφ,hG,?_⟩
-  filter_upwards [hw,ha] with ω hv h
-  have := h.1
-  exact ⟨h.1,h.2.1,scaled_vague hv.1 hv.2 hφ h.2.1,h.2.2⟩
 
 end
 end BLBC.Sweep.Local
-

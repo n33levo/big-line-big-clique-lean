@@ -1,4 +1,5 @@
 import Manuscript.Intervals
+
 /-! §14.2. Use three compact intervals of positive mass. Select slopes
 first and the witnesses within the intervals second. -/
 namespace BLBC.Sweep.Fields.Manuscript

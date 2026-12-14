@@ -59,4 +59,3 @@ lemma diagonal (h : ∀ i, TendstoInMeasure μ (f i) atTop (g i)) :
 
 end
 end BLBC.Sweep.Spatial
-

@@ -1,4 +1,4 @@
-import BLBC.Section8.Scale
+import BLBC.Section8.Determination
 
 /-!
 # Integrating out velocities in the mean pair measure
@@ -42,22 +42,6 @@ lemma mean_positions (hξ : ∀ᵐ x ∂ξ, x ∈ Set.Icc (0:ℝ) 1)
     mul_assoc]
   rfl
 
-lemma position_lintegral (hm : (m : Measure Pt) = centers Q) (hQ : MeasurableSet Q)
-    (hξ : ∀ᵐ x ∂ξ, x ∈ Set.Icc (0:ℝ) 1) (ha : average π = target Q (pairLaw ξ κ))
-    {g : Pt → ℝ≥0∞} (hg : Measurable g) :
-    (∫⁻ z, g (abscissasOf z) ∂average π) =
-      ∫⁻ x, g x ∂gapProduct ξ (intensityScale ξ) := by
-  have he (d : PairData) : (∫⁻ z, (g ∘ abscissasOf) (assemble (d,z)) ∂(uniform : Measure Pt)) =
-      (g ∘ positionsOf) d := by
-    change (∫⁻ _z, (g ∘ positionsOf) d ∂(uniform : Measure Pt)) = _
-    simp
-  change (∫⁻ z, (g ∘ abscissasOf) z ∂average π) = _
-  rw [ha,target_integral (hg.comp abscissasOf_meas)]
-  simp_rw [he]
-  rw [mean_over (hg.comp positionsOf_meas) hQ,← hm]
-  simp_rw [mean_positions hξ κ hg]
-  simp
 
 end
 end BLBC.Sweep.Local
-

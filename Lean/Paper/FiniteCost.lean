@@ -1,4 +1,5 @@
 import Paper.UnitMass
+
 /-! Page 22. Bound the positive part of the normalized finite sum itself. -/
 namespace BLBC.Sweep.Local.Paper
 open Classical MeasureTheory Filter Topology Set Metric Finset BLBC.Sweep.Local.Manuscript

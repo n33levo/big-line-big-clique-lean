@@ -1,3 +1,10 @@
+import Manuscript.Reduction
+import Manuscript.Exclusion
+import Manuscript.CompactColumns
+import Manuscript.Rotation
+import Paper.Inputs
+import Paper.Groups
+import Paper.Overlap
 import Proof.Squares
 import Proof.Ergodic
 import Proof.Area
@@ -421,7 +428,6 @@ run_cmd do
     todo := todo.push (a,true)
     for d in c.getUsedConstantsAsSet do
       if localNames.contains d then todo := todo.push (d,false)
-  let mut count : Nat := 0
   for a in sorted do
     let n := (replace.find? a).getD a
     let some c := env.find? n | throwError "Missing {n}"
@@ -435,8 +441,5 @@ run_cmd do
     let info := { t with name := dest, value := value, all := [dest] }
     Elab.Command.liftCoreM <| addDecl (.thmDecl info)
     replace := replace.insert a dest
-    count := count + 1
-  logInfo m!"Kernel submitted {count} changed proof terms"
-  for (n,b) in updates do
+  for (n,_) in updates do
     if !seen.contains n then throwError "Unreached replacement at {n}"
-    logInfo m!"{n} now uses {b}"

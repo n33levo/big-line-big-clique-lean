@@ -1,4 +1,5 @@
-import Manuscript.LocalLimit
+import Manuscript.Deletions
+import Manuscript.Stationary
 
 /-! §10.2. The evaluation σ-algebra on marked measures, jointly with the
 centre and all potentials. Every measurable event factors through countably

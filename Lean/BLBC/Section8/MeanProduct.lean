@@ -43,15 +43,6 @@ lemma componentPairs_mean (π : ProbabilityMeasure Process) :
   rw [list_lintegral]
   rfl
 
-theorem mean_pair_law (hm : (m : Measure Pt) = centers Q) (hQ : MeasurableSet Q)
-    (hξ : ∀ᵐ x ∂ξ, x ∈ Set.Icc (0:ℝ) 1) (ha : average π = target Q (pairLaw ξ κ)) :
-    (π : Measure Process).bind (componentPairs π) = gapProduct ξ (intensityScale ξ) := by
-  rw [componentPairs_mean]
-  ext S hs
-  rw [← lintegral_indicator_one hs,← lintegral_indicator_one hs,
-    lintegral_map (f := S.indicator 1) (measurable_const.indicator hs) abscissasOf_meas]
-  exact position_lintegral hm hQ hξ ha (measurable_const.indicator hs)
 
 end
 end BLBC.Sweep.Local
-

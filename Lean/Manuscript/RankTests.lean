@@ -1,5 +1,6 @@
 import Manuscript.Weighted
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+
 /-! Rank intervals and Lipschitz tests for the first sweep. -/
 namespace BLBC.Sweep.Manuscript.First
 open Classical Finset MeasureTheory Filter Topology BoundedContinuousFunction
@@ -115,11 +116,6 @@ lemma rank_closed (P : Finset Pt) (m : ℕ) (i : Pt) (r : ℕ) :
   exact mem_filter.mpr ⟨mem_filter.mpr ⟨hl,hx'⟩,
     (mono_mid (bin_mono m) hr (ej.trans ek.symm)).trans ej⟩
 
-lemma sum_groups (P : Finset Pt) (m : ℕ) (i : Pt) (f : Pt → ℝ) :
-    (∑ r ∈ range (m+1), ∑ j ∈ rankGroup P m i r, f j) = ∑ j ∈ Sweep.partners P i, f j := by
-  apply sum_fiberwise_of_maps_to (g := fun j => bin m (R P j)) _ f
-  intro j hj
-  exact mem_range.mpr (Nat.lt_succ_of_le (bin_le _ (R_le (mem_filter.mp hj).1)))
 
 end
 end BLBC.Sweep.Manuscript.First

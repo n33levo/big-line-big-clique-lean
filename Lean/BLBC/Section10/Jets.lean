@@ -68,25 +68,6 @@ def RowDeriv (S : Set ℝ) (G H : Row) :=
 def LinearRows (S : Set ℝ) (n : ℕ) (G : Row) :=
   ∀ u ∈ S, ∀ v ∈ S, ∀ x ∈ S, ∀ c ∈ slopes n, Balance u v x G c
 
-lemma LinearRows.diff (h : LinearRows S n G) (hd : RowDeriv S G H) :
-    LinearRows S n H := by
-  intro u hu v hv x hx c hc
-  have h₁ := (hd x hx c).const_mul (v-u)
-  have h₂ := ((hd u hu c).const_mul (v-x)).add ((hd v hv c).const_mul (x-u))
-  apply h₁.unique
-  apply h₂.congr_of_eventuallyEq
-  filter_upwards [isOpen_Ioo.mem_nhds hc] with t ht
-  exact h u hu v hv x hx t ht
-
-theorem Respects.jets (h : Respects S n U V) (ha : a ∈ inner n) :
-    LinearRows S n (J0 U V a) ∧ LinearRows S n (J1 U V a) ∧
-    LinearRows S n (J2 U V a) ∧ LinearRows S n (J3 U V a) := by
-  have h₀ : LinearRows S n (J0 U V a) :=
-    fun u hu v hv x hx => h.2 u hu v hv x hx a ha
-  have h₁ := h₀.diff (H := J1 U V a) (fun x hx => first_d (h.1 x hx).1 (h.1 x hx).2 _)
-  have h₂ := h₁.diff (H := J2 U V a) (fun x hx => second_d (h.1 x hx).1 (h.1 x hx).2 _)
-  exact ⟨h₀,h₁,h₂,h₂.diff (fun x hx => third_d (h.1 x hx).1 (h.1 x hx).2 _)⟩
 
 end
 end BLBC.Sweep.Fields
-

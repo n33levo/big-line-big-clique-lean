@@ -46,4 +46,3 @@ lemma rectangular (h₁ : Tendsto (fun n => avg T n x) atTop (𝓝 y))
 
 end
 end BLBC.Sweep.Spatial
-

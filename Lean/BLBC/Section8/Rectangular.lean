@@ -61,16 +61,6 @@ theorem rect_in_measure [IsProbabilityMeasure μ] {f : Ω → ℝ} (hf : Integra
   exact (tendstoInMeasure_of_tendsto_Lp (hl a b g ha' hb')).congr
     (fun n => block_ae ht hz ha _ _ _ hf.coeFn_toL1) (he.trans (condExp_congr_ae hf.coeFn_toL1))
 
-include ht hz ha in
-theorem averaging [IsProbabilityMeasure μ] {ι : Type} [Countable ι]
-    (f : ι → Ω → ℝ) (hf : ∀ i, Integrable (f i) μ)
-    (a b : ι → ℕ → ℕ) (g : ι → ℕ → Site)
-    (ha' : ∀ i, Tendsto (a i) atTop atTop) (hb' : ∀ i, Tendsto (b i) atTop atTop) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ᵐ x ∂μ, ∀ i,
-      Tendsto (fun n => rect τ (a i (φ n)) (b i (φ n)) (g i (φ n)) (f i) x)
-        atTop (𝓝 (μ[f i | invariant τ] x)) :=
-  diagonal fun i => rect_in_measure ht hz ha (hf i) (g i) (ha' i) (hb' i)
 
 end
 end BLBC.Sweep.Spatial
-

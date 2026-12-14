@@ -82,4 +82,3 @@ theorem bracket_cover (P : Finset Pt) (c : Pt) (hij : i.1 < j.1)
 
 end
 end BLBC.Sweep.Layers
-

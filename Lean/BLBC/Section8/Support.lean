@@ -89,11 +89,6 @@ theorem target_legal [IsProbabilityMeasure ξ] (hj : (μ : Measure Label).fst = 
   simp only [assemble,compactify,unitCoord,clip_eq hd.1.1,clip_eq hd.2.1.1]
   exact ⟨hd.1.2,hd.2.1.2,hd.2.2⟩
 
-lemma target_gap [IsProbabilityMeasure ξ] (hj : (μ : Measure Label).fst = ξ.prod unitVolume)
-    (hξ : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (Q : Set Pt) :
-    ∀ᵐ z ∂target Q (fullLimit ξ μ), 0 < gap z :=
-  (target_legal hj hξ (ae_of_all ξ (fun x => Set.mem_univ x)) MeasurableSet.univ Q).mono
-    fun _ h => lt_max_of_lt_left (sub_pos.mpr h.2.2.2.2.2)
 
 lemma target_finite (hv : 0 < volume Q) (ν : FiniteMeasure PairData) :
     IsFiniteMeasure (target Q ν) := by
@@ -103,4 +98,3 @@ lemma target_finite (hv : 0 < volume Q) (ν : FiniteMeasure PairData) :
 
 end
 end BLBC.Sweep.Local
-

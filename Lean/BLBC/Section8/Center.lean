@@ -1,4 +1,5 @@
-import BLBC.Section7.Main
+import BLBC.Section7.Containment
+import BLBC.Section7.Area
 
 /-!
 # Uniform centers and the change of scale for Section 8
@@ -30,8 +31,6 @@ lemma unzoom_cont (n : ℕ) (p : Pt) : Continuous (unzoom n p) := by unfold unzo
 lemma unzoom_zoom (hn : 0 < n) (p q : Pt) : unzoom n p (zoom n p q) = q := by
   rw [unzoom,zoom,inv_smul_smul₀ (by positivity : (n:ℝ) ≠ 0),sub_sub_cancel]
 
-lemma zoom_unzoom (hn : 0 < n) (p z : Pt) : zoom n p (unzoom n p z) = z := by
-  rw [zoom,unzoom,sub_sub_cancel,smul_inv_smul₀ (by positivity : (n:ℝ) ≠ 0)]
 
 lemma zoom_offset (hn : 0 < n) (q z : Pt) : zoom n (atOffset n q z) q = z := by
   rw [zoom,atOffset,add_sub_cancel_left,smul_inv_smul₀ (by positivity : (n:ℝ) ≠ 0)]

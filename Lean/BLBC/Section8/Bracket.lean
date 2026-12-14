@@ -61,4 +61,3 @@ theorem local_bracket (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
 
 end
 end BLBC.Sweep.Local
-

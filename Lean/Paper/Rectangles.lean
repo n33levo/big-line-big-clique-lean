@@ -1,4 +1,4 @@
-import Manuscript.Lower
+import Manuscript.RankTests
 import BLBC.Section4.Triangle
 import BLBC.Section7.Restriction
 import BLBC.Section8.MeanProduct

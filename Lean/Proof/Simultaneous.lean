@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 3600
 set_option maxHeartbeats 1700000
 
 
-
 open BLBC.Sweep.Local.Paper
 
 theorem lemma_11_1 {π : ProbabilityMeasure Process} [IsFiniteMeasure (average π)] {ξ : Measure ℝ}
@@ -25,7 +24,6 @@ theorem lemma_11_1 {π : ProbabilityMeasure Process} [IsFiniteMeasure (average �
   filter_upwards [h] with ω hω
   exact ⟨hω.1,hω.2.1,hω.2.2.2⟩
 
-#print axioms lemma_11_1
 
 end
 end BLBC.Sweep.Local.AsWritten

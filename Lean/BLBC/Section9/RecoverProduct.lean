@@ -60,4 +60,3 @@ lemma recover_product (hξ : ∀ᵐ t ∂ξ, t ∈ Icc (0:ℝ) 1)
 
 end
 end BLBC.Sweep.Layers
-

@@ -1,5 +1,6 @@
 import Manuscript.Realization
-import BLBC.Section8.Limit
+import BLBC.Section8.Physical
+
 /-! Page 21. A deterministic refinement with summable expected deletion
 counts on increasing squares, for any realization of the centres. -/
 namespace BLBC.Sweep.Local.Manuscript

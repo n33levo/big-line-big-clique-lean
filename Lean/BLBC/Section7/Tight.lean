@@ -55,23 +55,6 @@ theorem tight_of_tail {E : Type} [MetricSpace E] [CompleteSpace E] [SecondCounta
   obtain ⟨hp',hout⟩ := hp
   exact Finset.mem_filter.mpr ⟨hp',lt_of_not_ge fun hle => hout (hv n p hp' hle)⟩
 
-theorem lemma_7_1 (hB : ThmBound L t Δ B) (hb : 0 < B)
-    (ha : ∀ n, Admissible L t Δ (A n) (D n))
-    (hw : ∀ n, IsMotion (A n) (w n) ∧ Quantile (A n) (w n) (cutoff B L (A n).card))
-    (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (hq : ∀ n, ∀ p ∈ A n, p ∈ square) (he : (ν : Measure Pt) = ξ.prod unitVolume)
-    (ht : Tendsto (fun n => empirical (A n) id) atTop (𝓝 ν)) :
-    IsTightMeasureSet (range (fun n => (empirical (A n) (w n) : Measure Pt))) ∧
-    IsTightMeasureSet (range (fun n => (joint (A n) (w n) : Measure (Pt × Pt)))) := by
-  have htail : TailBound A w := tail_count hB hb ha hw hn hq he ht
-  constructor
-  · apply tight_of_tail hn htail
-    exact fun K => ⟨closedBall 0 K,isCompact_closedBall _ _,fun _ _ _ h => by
-      simpa [mem_closedBall] using h⟩
-  · unfold joint
-    apply tight_of_tail hn htail
-    exact fun K => ⟨square ×ˢ closedBall 0 K,square_compact.prod (isCompact_closedBall _ _),
-      fun n p hp h => ⟨hq n p hp,show w n p ∈ closedBall (0:Pt) K by simpa [mem_closedBall] using h⟩⟩
 
 theorem joint_subsequence
     (h : IsTightMeasureSet (range (fun n => (joint (A n) (w n) : Measure (Pt × Pt))))) :

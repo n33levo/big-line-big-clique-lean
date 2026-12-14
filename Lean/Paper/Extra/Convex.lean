@@ -1,4 +1,5 @@
-import BLBC.Section7.Main
+import BLBC.Section7.Containment
+import BLBC.Section7.Area
 
 /-! Page 10. A segment in the zonogon stays in finitely many closed
 tiles. Near any point of the segment one can use tiles containing the

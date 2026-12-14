@@ -37,40 +37,6 @@ lemma far_away (h : 2*d ≤ |u-v|) (hx : ¬ d ≤ |u-x|) : d ≤ |v-x| := by
   rw [abs_sub_comm x v] at ht
   linarith
 
-lemma BoundedAt.mono {N : ℝ} (h : BoundedAt w r M x) (he : M ≤ N) : BoundedAt w r N x :=
-  Filter.Eventually.mono h (fun _ hy h' => (hy h').trans he)
-
-theorem strip_bound [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
-    (hw : Measurable w) (hc : ∀ᵐ x ∂ξ, Column f w x) (hr : 0 < r) (hr' : 2*r ≤ 1) :
-    ∃ M : ℝ, ∀ x, Column f w x → BoundedAt w r M x := by
-  obtain ⟨u,v,t,d,hu,hv,ht,hd,huv,hut,hvt⟩ := witnesses hc
-  obtain ⟨A,hA⟩ := bound_from_pair hw hu hv hd (by linarith) hr hr'
-  obtain ⟨B,hB⟩ := bound_from_pair hw hu ht hd (by linarith) hr hr'
-  obtain ⟨C,hC⟩ := bound_from_pair hw hv ht hd (by linarith) hr hr'
-  refine ⟨max A (max B C),?_⟩
-  intro x hx
-  by_cases h₁ : d ≤ |u-x|
-  · by_cases h₂ : d ≤ |v-x|
-    · exact (hA x hx h₁ h₂).mono (le_max_left _ _)
-    exact (hB x hx h₁ (far_away hvt h₂)).mono ((le_max_left _ _).trans (le_max_right _ _))
-  exact (hC x hx (far_away huv h₁) (far_away hut h₁)).mono
-    ((le_max_right _ _).trans (le_max_right _ _))
-
-lemma strip_ae [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
-    (hw : Measurable w) (hc : ∀ᵐ x ∂ξ, Column f w x) (hr : 0 < r) (hr' : 2*r ≤ 1) :
-    ∃ M : ℝ, ∀ᵐ z ∂ξ.prod (volume.restrict (Strip r)), ‖w z‖ ≤ M := by
-  obtain ⟨M,hM⟩ := strip_bound hw hc hr hr'
-  refine ⟨M,(Measure.ae_prod_iff_ae_ae (measurableSet_le hw.norm measurable_const)).mpr ?_⟩
-  filter_upwards [hc] with x hx
-  exact (ae_restrict_iff' measurableSet_Icc).mpr (hM x hx)
-
-lemma interior_radius (hy : y ∈ Ioo (0:ℝ) 1) :
-    ∃ r : ℝ, 0 < r ∧ 2*r ≤ 1 ∧ 5*r < y ∧ y < 1-5*r := by
-  have hh := lt_min hy.1 (sub_pos.mpr hy.2)
-  have hl := min_le_left y (1-y)
-  have hr := min_le_right y (1-y)
-  exact ⟨min y (1-y)/6,by linarith,by linarith,by linarith,by linarith⟩
 
 end
 end BLBC.Sweep.Fields
-

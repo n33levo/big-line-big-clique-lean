@@ -48,4 +48,3 @@ lemma affine_displacement (hξ : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (hf : Cont
 
 end
 end BLBC.Sweep.Local
-

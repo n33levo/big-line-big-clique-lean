@@ -1,4 +1,4 @@
-import BLBC.Section8.Realization
+import BLBC.Section8.Process
 
 /-!
 # Recovering the exact pairs carried by a finite record
@@ -22,8 +22,6 @@ lemma slot_cont (h : Grid) (k : ℕ) : Continuous (fun ω : Process => ω.2.1 h 
 lemma occupied_open (h : Grid) (k : ℕ) : IsOpen (occupied h k) :=
   (isOpen_discrete ({true} : Set Bool)).preimage (slot_cont h k).fst
 
-lemma removed_open (h : Grid) (k : ℕ) : IsOpen (removed h k) :=
-  (isOpen_discrete ({true} : Set Bool)).preimage (deleted_cont.comp (slot_cont h k))
 
 lemma occupied_iff :
     raw P D w q ∈ occupied h k ↔ k < (cluster P h q).card := by

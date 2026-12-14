@@ -1,5 +1,6 @@
 import Paper.Shortfall
-import Paper.Intensities
+import Paper.Paid
+import Paper.LocalLimit
 import Proof.Separated
 
 /-! Lemma 11.2. Use a unit integral in the second limit.

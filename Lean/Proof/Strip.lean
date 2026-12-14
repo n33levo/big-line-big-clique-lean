@@ -1,5 +1,5 @@
-import Paper.Assemble
-import Paper.Field
+import Submission.Field
+import Paper.Coefficients
 
 /-! Page 31. Choose one measurable representative for the countable
 exhaustion. Outside the good sets we use zero. Fubini and the shear
@@ -21,7 +21,7 @@ theorem representative (hx : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1)
     ∃ W : Pt → Pt, Measurable W ∧ OnStrips W ∧
       (∀ᵐ x ∂ξ, Column f W x) ∧ w =ᵐ[ξ.prod unitVolume] W := by
   have h (n : ℕ) : ∃ M : ℝ, ∀ᵐ z ∂ξ.prod (volume.restrict (Strip (radius n))), ‖w z‖ ≤ M := by
-    apply PaperMatched.BLBC.Submission.lemma_14_2 hx hw he _ isCompact_Icc
+    apply BLBC.Submission.lemma_14_2 hx hw he _ isCompact_Icc
     intro y hy
     exact ⟨by linarith [hy.1,radius_pos n],by linarith [hy.2,radius_pos n]⟩
   choose M hM using h

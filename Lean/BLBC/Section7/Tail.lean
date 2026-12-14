@@ -28,19 +28,6 @@ lemma narrow_card (hn : Tendsto (fun n => (A n).card) atTop atTop)
     linarith only [h',Nat.cast_nonneg (α := ℝ) (narrow (A n) p v δ).card]
   exact_mod_cast h''
 
-theorem tail_count (hB : ThmBound L t Δ B) (hb : 0 < B)
-    (ha : ∀ n, Admissible L t Δ (A n) (D n))
-    (hw : ∀ n, IsMotion (A n) (w n) ∧ Quantile (A n) (w n) (cutoff B L (A n).card))
-    (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (hq : ∀ n, ∀ p ∈ A n, p ∈ square) (he : (ν : Measure Pt) = ξ.prod unitVolume)
-    (ht : Tendsto (fun n => empirical (A n) id) atTop (𝓝 ν)) (C : ℕ) :
-    ∃ K : ℝ, 0 < K ∧ ∀ᶠ n in atTop, C * (fast (A n) (w n) K).card ≤ (A n).card := by
-  obtain ⟨δ,hd,hs⟩ := narrow_card hn hq he ht (4*B)
-  obtain ⟨γ,hg,hu⟩ := narrow_card hn hq he ht (C*(2*B*L))
-  refine ⟨4/(γ*δ),by positivity,?_⟩
-  filter_upwards [hs,hu,hn.eventually (eventually_ge_atTop (8*(B*(2*Δ+2)+1)))] with n hs' hu' hn'
-  exact fast_card hB hb (ha n) hn' (hq n) (hw n).1 (hw n).2 hd hg hs'
-    (fun j hj => hu' j hj (1,0) (by simp [Prod.norm_def]))
 
 lemma fraction_bound {m n C : ℕ} (hn : 0 < n) (hC : 0 < C) (h : C*m ≤ n) :
     ENNReal.ofReal ((m:ℝ)/n) ≤ (C:ℝ≥0∞)⁻¹ := by

@@ -1,4 +1,5 @@
 import Paper.Canonical
+
 /-! §10.2. The translation action on the canonical observation space. -/
 namespace BLBC.Sweep.Local.Paper
 open Classical MeasureTheory Filter Topology Set Metric Finset BLBC.Sweep.Local.Manuscript

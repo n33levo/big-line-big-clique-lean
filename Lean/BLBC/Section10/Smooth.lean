@@ -60,15 +60,6 @@ lemma weight_radius {t : ℝ} (ht : weight n t ≠ 0) : |t| < radius n := by
 def Ready (f w : Pt → Pt) (x : ℝ) :=
   Column f w x ∧ ∀ n, Integrable (trunc w n x)
 
-theorem ready_ae [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
-    (hw : Measurable w) (hc : ∀ᵐ x ∂ξ, Column f w x) : ∀ᵐ x ∂ξ, Ready f w x := by
-  filter_upwards [hc] with x hx
-  refine ⟨hx,fun n => ?_⟩
-  obtain ⟨M,hM⟩ := strip_bound hw hc (radius_pos n) (by linarith [radius_small n])
-  apply (integrable_indicator_iff (s := Strip (radius n)) measurableSet_Icc).mpr
-  exact IntegrableOn.of_bound isCompact_Icc.measure_lt_top
-    (hw.comp measurable_prodMk_left).aestronglyMeasurable M
-    ((ae_restrict_iff' measurableSet_Icc).mpr (hM x hx))
 
 lemma Ready.smooth (hx : Ready f w x) (n : ℕ) : ContDiff ℝ ∞ (smooth w n x) :=
   (bump n).hasCompactSupport_normed.contDiff_convolution_left _ (bump n).contDiff_normed
@@ -84,4 +75,3 @@ lemma smooth_eq (w : Pt → Pt) (n : ℕ) (x y : ℝ) :
 
 end
 end BLBC.Sweep.Fields
-

@@ -62,4 +62,3 @@ theorem block_condExp [IsProbabilityMeasure μ] (f : Lp ℝ 1 μ) :
 
 end
 end BLBC.Sweep.Spatial
-

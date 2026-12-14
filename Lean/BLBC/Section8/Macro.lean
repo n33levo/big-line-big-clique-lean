@@ -71,4 +71,3 @@ theorem scaled_limit (hn : Tendsto N atTop atTop) (ht : Tendsto ρ atTop (𝓝 �
 
 end
 end BLBC.Sweep.Local
-

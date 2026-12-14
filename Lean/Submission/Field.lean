@@ -1,4 +1,4 @@
-import BLBC.Section10.Closure
+import Manuscript.Strip
 
 /-! # Pages 30 to 32. From the line-by-line equation to one projective field. -/
 noncomputable section
@@ -51,7 +51,7 @@ theorem lemma_14_2 (hx : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (hw : Measurable w
   have hp : 0 < d a := lt_min (hi ha).1 (sub_pos.mpr (hi ha).2)
   have hl : d a ≤ a := min_le_left _ _
   have hr : d a ≤ 1-a := min_le_right _ _
-  obtain ⟨M,hM⟩ := strip_bound hw hc (show 0 < d a/3 by positivity) (by linarith)
+  obtain ⟨M,hM⟩ := BLBC.Sweep.Fields.Manuscript.strip_bound hw hc (show 0 < d a/3 by positivity) (by linarith)
   refine ⟨M, (Measure.ae_prod_iff_ae_ae (measurableSet_le hw.norm measurable_const)).mpr ?_⟩
   filter_upwards [hc] with x he
   apply (ae_restrict_iff' hk.measurableSet).mpr
@@ -61,18 +61,5 @@ theorem lemma_14_2 (hx : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (hw : Measurable w
   obtain ⟨h₁,h₂⟩ := le_min_iff.mp hh
   exact hb ⟨by linarith,by linarith⟩
 
-/-- Proposition 14.3, with one global set of the eight coefficients in (3.2). -/
-theorem proposition_14_3 (hx : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (hw : Measurable w)
-    (h : eq_14_1 ξ w) :
-    ∃ d₁ d₂ a₁₁ a₁₂ a₂₁ a₂₂ e₁ e₂ : ℝ,
-      ∀ᵐ z ∂ξ.prod (volume.restrict (Icc (0:ℝ) 1)),
-        w z = projField d₁ d₂ a₁₁ a₁₂ a₂₁ a₂₂ e₁ e₂ z := by
-  obtain ⟨f,hc⟩ := columns hx hw h
-  obtain ⟨B,hB⟩ := global_field hw hc
-  refine ⟨B 0 2,B 1 2,B 0 0-B 2 2,B 0 1,B 1 0,B 1 1-B 2 2,-B 2 0,-B 2 1,?_⟩
-  filter_upwards [hB] with z hz
-  rw [hz]
-  change affineVelocity z (B.mulVec (hom z)) = _
-  ext <;> simp [affineVelocity,projField,hom,Matrix.mulVec,dotProduct,Fin.sum_univ_three] <;> ring
 
 end BLBC.Submission

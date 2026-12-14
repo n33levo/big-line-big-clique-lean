@@ -1,6 +1,6 @@
 import Proof.Equality
 import BLBC.Section9.Domain
-import Manuscript.Endgame
+import Manuscript.AffineLaw
 
 /-! Page 30. Recognize support on an affine graph by testing the
 collinearity of three independent samples. Choose a graph only after

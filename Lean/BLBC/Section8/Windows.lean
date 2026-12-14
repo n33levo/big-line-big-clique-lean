@@ -1,4 +1,4 @@
-import BLBC.Section8.Conditional
+import BLBC.Section8.Support
 
 /-!
 # Reassembling the mean measure on the plane from translated cells
@@ -68,4 +68,3 @@ theorem target_windows (hf : Measurable F) (Q : Set Pt) (ν : Measure PairData) 
 
 end
 end BLBC.Sweep.Local
-

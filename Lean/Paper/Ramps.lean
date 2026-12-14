@@ -1,4 +1,5 @@
 import Paper.Boundaries
+
 /-! Approximate the rectangle indicator from above and below. The two
 approximations are interchanged in the subtracted term. -/
 namespace BLBC.Sweep.Local.Paper

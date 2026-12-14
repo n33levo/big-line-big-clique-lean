@@ -80,4 +80,3 @@ lemma weighted_meas (ξ : Measure ℝ) {F : PairTest} (hf : Measurable F) :
 
 end
 end BLBC.Sweep.Layers
-

@@ -1,5 +1,6 @@
 import Paper.Step
-import Manuscript.Blocked
+import Manuscript.Fatou
+import BLBC.Section8.LocalFormulas
 
 /-! Page 22. Apply (5.5) at each centre before taking any expectations.
 Control the terminal value and the sum of absolute increments separately. -/

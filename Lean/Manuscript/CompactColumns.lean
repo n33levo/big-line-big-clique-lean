@@ -1,6 +1,7 @@
 import Manuscript.LeftLimits
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
+
 /-! The comparison bounds and simultaneous extraction on page 14. -/
 namespace BLBC.Manuscript.Columns
 open Filter Topology

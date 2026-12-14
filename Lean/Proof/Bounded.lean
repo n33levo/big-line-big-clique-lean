@@ -1,4 +1,4 @@
-import Manuscript.Endgame
+import Manuscript.AffineLaw
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Arctan
 
 /-! Page 30, Lemma 14.1. Use the two bounded coordinates for both

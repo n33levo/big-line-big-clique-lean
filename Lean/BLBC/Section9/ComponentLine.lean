@@ -43,4 +43,3 @@ theorem component_line [IsProbabilityMeasure ξ] [NullSingletonClass ξ] [IsFini
 
 end
 end BLBC.Sweep.Layers
-

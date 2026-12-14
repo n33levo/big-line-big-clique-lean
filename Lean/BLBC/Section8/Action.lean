@@ -91,4 +91,3 @@ theorem block_limit [IsProbabilityMeasure μ] (f : Lp ℝ 1 μ) :
 
 end
 end BLBC.Sweep.Spatial
-

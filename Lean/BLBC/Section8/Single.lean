@@ -68,4 +68,3 @@ lemma sample_lintegral {E ι : Type} [MeasurableSpace E] [MetricSpace E] [BorelS
 
 end
 end BLBC.Sweep.Local
-

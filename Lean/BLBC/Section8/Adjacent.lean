@@ -1,4 +1,4 @@
-import BLBC.Section8.Lemma82
+import BLBC.Section8.Scores
 
 /-!
 # Multiplicities of the adjacent pairs of a hidden pair
@@ -58,10 +58,6 @@ def mainTest (g : Pt →ᵇ ℝ) : C(Details,ℝ) :=
 variable {P : Finset Pt} {D : SimpleGraph Pt} {v : Pt → Pt} {q : Pt} {h : Grid}
   {L : ℕ} {l : Index}
 
-lemma readCell_raw (hs : ∀ x ∈ P, x ∈ square) (D : SimpleGraph Pt) (v : Pt → Pt)
-    (q : Pt) (f : C(Details,ℝ)) :
-    readCell f (raw P D v q) = ∑ i ∈ cluster P 0 q, f (physical P D v q i).2 :=
-  cell_sum hs D v q 0 (fun z => f z.2)
 
 lemma side_site (b : Bool) (hl : l ∈ hidden P) (q : Pt) :
     site P q (side P b l) = site P q l := by
@@ -73,30 +69,6 @@ lemma side_cluster (b : Bool) (hl : l ∈ cluster P h q ∩ hidden P) :
   obtain ⟨hl,hp⟩ := Finset.mem_inter.mp hl
   exact cluster_iff.mpr ⟨side_mem b hp,(congrArg grid (side_site b hp q)).trans (cluster_iff.mp hl).2⟩
 
-lemma side_value (b : Bool) (g : Pt →ᵇ ℝ) (l : Index) :
-    sideTest b g (physical P D v q l).2 =
-      if l ∈ hidden P then mainTest g (physical P D v q (side P b l)).2 else 0 := by
-  by_cases he : l ∈ hidden P <;> cases b <;>
-    simp [sideTest,markedHidden,Set.indicator,flags,mainTest,tripleAbscissas,branch,leftRanks,
-      rightRanks,physical,side,he,pairAbscissas,xy,ends,pack]
-
-lemma side_read (hs : ∀ x ∈ P, x ∈ square) (hL : LineBound P L) (D : SimpleGraph Pt)
-    (v : Pt → Pt) (q : Pt) (b : Bool) (g : Pt →ᵇ ℝ) (hg : ∀ x, 0 ≤ g x) :
-    readCell (sideTest b g) (raw P D v q) ≤ (L:ℝ) * readCell (mainTest g) (raw P D v q) := by
-  rw [readCell_raw hs,readCell_raw hs]
-  simp_rw [side_value]
-  let S := cluster P 0 q ∩ hidden P
-  have he : (cluster P 0 q).filter (fun l => l ∈ hidden P) = S := by ext; simp [S]
-  rw [← Finset.sum_filter,he]
-  let F := fun j => mainTest g (physical P D v q j).2
-  rw [← sum_fiberwise_of_maps_to' (s := S) (t := cluster P 0 q) (g := side P b)
-    (fun _ h => side_cluster b h) F,Finset.mul_sum]
-  refine sum_le_sum fun j _ => ?_
-  rw [sum_const,nsmul_eq_mul]
-  have hc : (S.filter fun p => side P b p = j).card ≤ L :=
-    le_trans (card_le_card (filter_subset_filter _ (Finset.inter_subset_right))) (side_card hL b j)
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hc) (hg _)
 
 end
 end BLBC.Sweep.Local
-

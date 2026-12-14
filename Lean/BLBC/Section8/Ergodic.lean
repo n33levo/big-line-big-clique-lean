@@ -102,4 +102,3 @@ theorem avg_converges (ht : MeasurePreserving t μ μ) (x : Lp ℝ 1 μ) :
 
 end
 end BLBC.Sweep.Spatial
-

@@ -85,18 +85,6 @@ lemma moll_supp (φ : Pt → ℝ) (n) : tsupport (moll n φ) ⊆ inside φ := by
   apply closure_minimal _ isClosed_cthickening
   exact fun _ h => by_contra fun e => h (moll_zero _ _ e)
 
-lemma moll_bound {a : ℝ} (hb : ∀ x ∈ neighborhood φ, |f x| ≤ a)
-    (n) (x) (hx : x ∈ inside φ) : |moll n f x| ≤ a := by
-  rw [moll_eq]
-  apply k_bound
-  intro y hy
-  apply hb
-  have h : x-y ∈ cthickening (1/2) (cthickening (1/2) (tsupport φ)) := by
-    apply mem_cthickening_of_dist_le _ _ _ _ hx
-    rw [dist_eq_norm,sub_right_comm,sub_self,zero_sub,norm_neg]
-    linarith [k_rad hy]
-  rw [cthickening_cthickening (by norm_num) (by norm_num),show (1:ℝ)/2 + 1/2 = 1 by norm_num] at h
-  exact h
 
 end
 end BLBC.Sweep.Jacobian.Manuscript

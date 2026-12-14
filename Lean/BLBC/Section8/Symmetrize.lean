@@ -53,9 +53,6 @@ lemma symmetric_gap (μ : Measure ℝ) [IsFiniteMeasure μ] [NullSingletonClass 
   rw [symmetric,divide_gap,Measure.restrict_smul,Measure.map_smul _ measurable_swap.aemeasurable,
     hm,← smul_add,Measure.restrict_add_restrict_compl increasing_meas]
 
-lemma restore_gap (μ : Measure ℝ) [IsFiniteMeasure μ] [NullSingletonClass μ] (c : ℝ≥0∞) :
-    (symmetric (gapProduct μ c)).withDensity positiveGap = gapProduct μ c := by
-  rw [symmetric_gap,gapProduct]
 
 lemma symmetric_apply (P : Measure Pt) {S : Set Pt} (hs : MeasurableSet S) :
     symmetric P S = (∫⁻ p in S, (positiveGap p)⁻¹ ∂P) +
@@ -65,4 +62,3 @@ lemma symmetric_apply (P : Measure Pt) {S : Set Pt} (hs : MeasurableSet S) :
 
 end
 end BLBC.Sweep.Local
-

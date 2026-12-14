@@ -104,4 +104,3 @@ lemma oriented_forms {a b c d t u v : ℝ}
 
 end
 end BLBC.Sweep.Local
-

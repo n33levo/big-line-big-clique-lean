@@ -23,12 +23,6 @@ theorem tileGrad_spec {x y fx fy : ℝ} (hxy : x < y) :
   simp only [tileGrad]
   constructor <;> field_simp <;> ring
 
-/-- (5.2) is the unique solution. -/
-theorem tileGrad_unique {x y fx fy a b : ℝ} (hxy : x < y) (h1 : a + x * b = fx)
-    (h2 : a + y * b = fy) : (a, b) = tileGrad x y fx fy := by
-  have h : y - x ≠ 0 := sub_ne_zero.2 hxy.ne'
-  simp only [tileGrad, Prod.mk.injEq]
-  constructor <;> field_simp <;> [linear_combination (-x) * h2 + y * h1; linear_combination h2 - h1]
 
 /-- The determinant of two tile gradients. -/
 theorem det2_tileGrad {x y fx fy gx gy : ℝ} (hxy : x < y) :

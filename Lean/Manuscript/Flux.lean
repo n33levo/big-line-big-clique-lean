@@ -1,4 +1,5 @@
-import BLBC.Section8.Linear
+import BLBC.Section8.Scales
+
 /-! Integrated gradient components of the potentials. Use the two
 opposite face integrals as the weak derivative on a cell. -/
 namespace BLBC.Sweep.Local.Manuscript
@@ -70,15 +71,6 @@ lemma flux_int (π : ProbabilityMeasure Process) (i : Test) (b : Bool) :
     Integrable (flux i b) (π : Measure Process) :=
   (face_integrable π i b _).sub (face_integrable π i b _)
 
-lemma face_shift (i : Test) (b : Bool) (g h : Grid) (ω : Process) :
-    face i b g (shift h ω) = face i b (g+h) ω - U i ω (vector h) := by
-  simp only [face,U_shift,vector_add,add_assoc]
-  rw [← vector_add,integral_sub (face_int i b (g+h) ω) (integrable_const _),face_const]
-
-lemma flux_shift (i : Test) (b : Bool) (g : Grid) (ω : Process) :
-    flux i b (shift g ω) = face i b (g + axisDir b) ω - face i b g ω := by
-  rw [flux,face_shift,face_shift,zero_add,add_comm (axisDir b)]
-  ring
 
 end
 end BLBC.Sweep.Local.Manuscript

@@ -1,4 +1,5 @@
 import Manuscript.Tails
+
 /-! §10.2. Uniform control of the high-count tails and passage to
 expectations. All the high-count estimates hold under any realization
 of the finite laws. -/
@@ -20,20 +21,6 @@ def SmallTails (ρ : ℕ → ProbabilityMeasure Process) :=
   ∀ ε : ℝ≥0∞, 0 < ε → ∃ K : ℝ, 0 ≤ K ∧
     ∀ᶠ n in atTop, ∀ r ≥ K, value (ρ n : Measure Process) (tail r) ≤ ε
 
-lemma small_tails
-    (hi : ∀ F : View →ᵇ ℝ, (∀ z, 0 ≤ F z) →
-      Tendsto (fun n => value (ρ n : Measure Process) (observe F)) atTop (𝓝 (value τ F)))
-    (hs : ∀ᵐ z ∂τ, 0 < gap z)
-    (hb : ∀ᶠ n in atTop, ∀ᵐ ω ∂(ρ n : Measure Process), observe gap ω ≤ capacity L 1) :
-    SmallTails ρ := by
-  intro ε he
-  have h₀ := (short_lim hs).add (short_lim hs)
-  rw [add_zero] at h₀
-  obtain ⟨k,hk⟩ := (h₀.eventually_lt_const he).exists
-  have h := hi (short k) (short_pos k)
-  refine ⟨2*k*capacity L 1,mul_nonneg (by positivity) measureReal_nonneg,?_⟩
-  filter_upwards [hb,(h.add h).eventually_lt_const hk] with n hn hn' r hr
-  exact (tail_bound k hr hn).trans hn'.le
 
 omit [IsFiniteMeasure τ] in
 lemma ui_passage (ht : Tendsto ρ atTop (𝓝 π))
@@ -54,21 +41,6 @@ lemma ui_passage (ht : Tendsto ρ atTop (𝓝 π))
   rw [ENNReal.ofReal_zero,add_zero] at lim
   exact ge_of_tendsto lim (.of_forall fun n => hh (ENNReal.ofReal (1/((n:ℝ)+1))) (ENNReal.ofReal_pos.mpr (one_div_pos.mpr (by positivity : (0:ℝ) < n + 1))))
 
-theorem no_loss (ht : Tendsto ρ atTop (𝓝 π))
-    (hf : ∀ᵐ ω ∂(π : Measure Process), finiteLists ω)
-    (hi : ∀ F : View →ᵇ ℝ, (∀ z, 0 ≤ F z) →
-      Tendsto (fun n => value (ρ n : Measure Process) (observe F)) atTop (𝓝 (value τ F)))
-    (hs : ∀ᵐ z ∂τ, 0 < gap z)
-    (hb : ∀ᶠ n in atTop, ∀ᵐ ω ∂(ρ n : Measure Process), observe gap ω ≤ capacity L 1) :
-    average π = τ := by
-  have hd : average π ≤ τ := dominated fun F hp => expectation_le ht hf hp (hi F hp)
-  let : IsFiniteMeasure (average π) := ⟨(hd _).trans_lt (measure_lt_top _ _)⟩
-  refine Measure.eq_of_le_of_measure_univ_eq hd (le_antisymm (hd _) ?_)
-  have h := hi 1 (fun _ => zero_le_one)
-  rw [value_one] at h
-  rw [← value_one (average π),average_value π (1 : View →ᵇ ℝ).continuous.measurable
-    (fun _ => zero_le_one)]
-  exact ui_passage ht hf h (small_tails hi hs hb)
 
 end
 end BLBC.Sweep.Local.Manuscript

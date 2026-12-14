@@ -53,6 +53,5 @@ lemma test_limit {A : ℕ → Finset Pt} (hL : ∀ n, LineBound (A n) L)
     (fun x hx y hy he => (hf x hx y hy (he.trans_lt hδ')).le)).trans_lt (half_lt_self hε)
 
 
-
 end
 end BLBC.Sweep.AsWritten

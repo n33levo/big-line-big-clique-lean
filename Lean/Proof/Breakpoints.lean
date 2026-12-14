@@ -211,8 +211,6 @@ lemma test_lines (s : Code) : FiniteLines (test s) := by
   simp only [shift,val,Rat.cast_add]
   ring
 
-theorem test_breakpoints (s : Code) : PaperTest (test s) :=
-  paper_of_finite (test s).continuous (test_lines s)
 
 lemma clip_lines {f : ℝ → ℝ} (h : FiniteLines f) : FiniteLines (fun x => clip (f x)) := by
   obtain ⟨L,hL⟩ := h
@@ -282,7 +280,6 @@ theorem family_exact (f : ℝ → ℝ) :
   rw [hi hx',he a ha,he b hb]
   exact hl _ ha _ hb hab hc _ hx
 
-#print axioms family_exact
 
 end
 end BLBC.Sweep.RationalPL

@@ -25,17 +25,6 @@ lemma separated_late {z : Pt} (hz : z ∈ square) (ho : z.1 < z.2) :
   rw [← add_div,div_lt_div_iff_of_pos_right (by positivity : (0:ℝ)<p)] at h
   exact mem_filter.mpr ⟨label_mem hz p,by exact_mod_cast h⟩
 
-lemma intervals_separated {p : ℕ} (hp : 0 < p) {r : ℕ × ℕ} (hr : r ∈ separated p)
-    {x y : ℝ} (hy : 0 ≤ y) (hx' : bin p x = r.1) (hy' : bin p y = r.2) :
-    x < ((r.1:ℝ)+1)/p ∧ ((r.1:ℝ)+1)/p < (r.2:ℝ)/p ∧ (r.2:ℝ)/p ≤ y := by
-  have h : 0 < (p:ℝ) := by positivity
-  refine ⟨?_,?_,?_⟩
-  · rw [lt_div_iff₀ h,mul_comm,← hx']
-    exact Nat.lt_floor_add_one _
-  · rw [div_lt_div_iff_of_pos_right h]
-    exact_mod_cast (mem_filter.mp hr).2
-  · rw [div_le_iff₀ h,mul_comm,← hy']
-    exact Nat.floor_le (by positivity)
 
 variable {E : Type} [MeasurableSpace E] {σ τ : Measure E}
   [IsFiniteMeasure σ] [IsFiniteMeasure τ] {u : E → Pt} {G : Pt → E → ℝ}

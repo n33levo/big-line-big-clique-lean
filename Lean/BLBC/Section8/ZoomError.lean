@@ -107,4 +107,3 @@ lemma per_tile (hl : LineBound P L) (hR : 0 < R) (hL : L ≤ R) (hp : p ∈ pair
 
 end
 end BLBC.Sweep.Local
-

@@ -1,5 +1,5 @@
 import Paper.Display.Conditional
-import BLBC.Section8.Scale
+import BLBC.Section8.Determination
 
 /-! Page 24. Remove the gap first on y − x ≥ ε. Increase those sets
 to x < y before adding the transpose. -/

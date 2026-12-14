@@ -14,7 +14,6 @@ set_option synthInstance.maxSize 3600
 set_option maxHeartbeats 1700000
 
 
-
 variable {X : Type} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
   [MeasurableSpace X] [BorelSpace X]
 

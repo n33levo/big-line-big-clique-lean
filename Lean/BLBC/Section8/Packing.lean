@@ -1,4 +1,4 @@
-import BLBC.Section8.Limit
+import BLBC.Section8.Physical
 
 /-!
 # Deterministic packing bound for separated endpoints
@@ -69,14 +69,6 @@ lemma unit_norm {z : Pt} (hz : z ∈ unitCell) : ‖z‖ ≤ 1 := by
     abs_of_nonneg hz.2.1]
   exact max_le hz.1.2.le hz.2.2.le
 
-lemma unit_packing (hn : 0 < P.card) (hx : InjOn Prod.fst (P : Set Pt))
-    (hs : ∀ p ∈ P, p ∈ square) (hl : LineBound P L) (q : Pt) :
-    (∑ i ∈ cluster P 0 q, spread i) ≤ capacity L 1 := by
-  apply packing hn hx hs hl (q := q) (filter_subset _ _)
-  intro i hi
-  have h := (cluster_mem.mp hi).2
-  rw [vector_zero,sub_zero] at h
-  exact unit_norm h
 
 end
 end BLBC.Sweep.Local

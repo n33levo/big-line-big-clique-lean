@@ -47,16 +47,6 @@ lemma Valid.horiz_strict (hs : s.Valid) : StrictMonoOn s.horiz (Icc s.a s.c) := 
   unfold denom
   linarith only [hp]
 
-lemma Valid.columns (hs : s.Valid) :
-    s.horiz s.a = 0 ∧ s.horiz s.b = 1/2 ∧ s.horiz s.c = 1 := by
-  refine ⟨by simp [horiz],?_,?_⟩
-  · have hp := hs.denom_pos ⟨hs.1.le,hs.2.1.le⟩
-    rw [horiz,div_eq_div_iff hp.ne' (by norm_num)]
-    unfold denom
-    ring
-  · have hp := hs.denom_pos ⟨(hs.1.trans hs.2.1).le,le_rfl⟩
-    rw [horiz,div_eq_one_iff_eq hp.ne']
-    simp [denom]
 
 @[simp] lemma plot_zero (s : Stage) (u : ℝ) : s.plot u 0 = 0 := by simp [plot,vert]
 

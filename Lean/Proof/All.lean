@@ -1,4 +1,6 @@
-import Proof.Check
+import Proof.Simultaneous
+import Manuscript.Circle
+import Paper.Calculations
 import Proof.Breakpoints
 
 /-! The common test index represents precisely the functions D of §6.1.
@@ -72,8 +74,6 @@ theorem all_paper_tests {π : ProbabilityMeasure Process} [IsFiniteMeasure (aver
   obtain ⟨i,hi,h₁,h₂,_⟩ := same_prefixes hf
   exact ⟨i,hi,h₁,h₂,hω.2.2 i⟩
 
-#print axioms all_paper_tests
-#print axioms same_prefixes
 
 end
 end BLBC.Sweep.Local.AsWritten

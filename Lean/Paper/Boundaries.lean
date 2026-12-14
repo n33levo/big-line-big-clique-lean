@@ -1,5 +1,6 @@
-import Paper.Fatou
+import Paper.Positive
 import BLBC.Section8.Lemma83
+
 /-! The boundaries in Lemma 11.2 are null both in the actual process
 and in its conditional intensity. Use the first moment, before any
 identification of the conditional law. -/

@@ -56,4 +56,3 @@ theorem batch_lintegral (ω : Process) (g : Grid) {k : ℕ} (hk : 0 < k)
 
 end
 end BLBC.Sweep.Local
-

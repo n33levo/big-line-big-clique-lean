@@ -71,4 +71,3 @@ theorem component_condExp [IsFiniteMeasure (average π)] (f : C(Details,ℝ)) :
 
 end
 end BLBC.Sweep.Local
-

@@ -65,4 +65,3 @@ theorem component_product (h : Rectangles P) (ho : ∀ᵐ p ∂P, orderedEnds p)
 
 end
 end BLBC.Sweep.Local
-

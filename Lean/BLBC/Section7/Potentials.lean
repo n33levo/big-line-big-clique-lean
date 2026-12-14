@@ -39,11 +39,6 @@ lemma potential_eq (hc : OnTile P i j c) (f : ℝ → ℝ) :
   exact congrArg (· / (P.card:ℝ)) (sum_congr rfl fun k hk =>
     congrArg (· * (f ∘ Prod.fst) k) (represents.unique hx₀ h.choose h hk))
 
-lemma potential_coordinates (hn : 2 ≤ P.card) (hx : x ∈ polygon P) :
-    potential P (fun _ => 1) x = x.1 ∧ potential P id x = x.2 := by
-  obtain ⟨i,j,c,hc,rfl⟩ := (tiling hx₀ hn x).mp hx
-  rw [potential_eq hx₀ hc,potential_eq hx₀ hc]
-  simp [weighted,point]
 
 theorem potential_mark (hs : ∀ p ∈ P, p ∈ square) {L : ℕ} (hL : LineBound P L) (hx : x ∈ cell P i j)
     (f : ℝ → ℝ) {C : ℝ} (hC : 0 ≤ C) (hf : ∀ r ∈ Set.Icc (0:ℝ) 1, |f r| ≤ C) :
@@ -74,28 +69,6 @@ theorem potential_affine (hx : x ∈ cell P i j) (hy : y ∈ cell P i j) (f : �
   unfold gradient
   linear_combination -(c i - d i) / (P.card:ℝ) * h₁ - (c j - d j) / (P.card:ℝ) * h₂
 
-theorem potential_deriv (hx : x ∈ interior (cell P i j)) (f : ℝ → ℝ) :
-    HasFDerivAt (potential P f) (evalGrad (gradient f i j)) x := by
-  let g := evalGrad (gradient f i j)
-  have h : HasFDerivAt (fun y => g y + (potential P f x - g x)) g x :=
-    g.hasFDerivAt.add_const _
-  apply h.congr_of_eventuallyEq
-  filter_upwards [mem_interior_iff_mem_nhds.mp hx] with y hy
-  have he := potential_affine hx₀ hy (interior_subset hx) f
-  rw [map_sub] at he
-  unfold g
-  linarith
-
-lemma partials_eq (hx : x ∈ interior (cell P i j)) (f : ℝ → ℝ) :
-    partials (potential P f) x = gradient f i j := by
-  simp [partials,(potential_deriv hx₀ hx f).fderiv,evalGrad_apply]
-
-theorem potential_det (hx : x ∈ interior (cell P i j)) (f g : ℝ → ℝ) :
-    det2 (partials (potential P f) x) (partials (potential P g) x) =
-      (f (Prod.fst i) * g (Prod.fst j) - f (Prod.fst j) * g (Prod.fst i)) / (Prod.fst j - Prod.fst i) := by
-  obtain ⟨_,hc,_⟩ := (show x ∈ cell P i j from interior_subset hx)
-  rw [partials_eq hx₀ hx,partials_eq hx₀ hx]
-  exact det2_tileGrad (increasing hx₀ _ (mem_pairs.mp hc.1).1 _ (mem_pairs.mp hc.1).2.1 (mem_pairs.mp hc.1).2.2)
 
 end
 end BLBC.Sweep.Second

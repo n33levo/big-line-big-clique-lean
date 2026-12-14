@@ -23,7 +23,6 @@ lemma indicator_def (l i : Pt) :
   simp [indicatorAt,cutVector,line,lineHeight,add_comm]
   rfl
 
-lemma join_def (i j : Pt) : indicatorAt (joinLine i j).swap = cutVector (joinLine i j) := rfl
 
 lemma foot_repr (hx : InjOn Prod.fst (P : Set Pt)) (hn : 2 ≤ P.card) (l : Pt) :
     Second.represents P (foot P l) (indicatorAt l) := ⟨Second.cut_tile hx hn _,rfl⟩
@@ -61,4 +60,3 @@ lemma cut_bound (hx : InjOn Prod.fst (P : Set Pt)) (hn : 2 ≤ P.card)
 
 end
 end BLBC.Sweep.Layers
-

@@ -1,4 +1,5 @@
 import Manuscript.Products
+
 /-! The Lipschitz divergence formula on any compact neighbourhood
 containing the smooth supports. In expanded form the second pairing
 is the difference of the two terms with derivatives on the test. -/
@@ -59,17 +60,6 @@ theorem lipschitz_divergence (hφ : LipschitzWith K φ) (hs : HasCompactSupport 
   exact (smooth_swap (moll_smooth hφ.continuous n) (hsm n)
     (moll_smooth hf.continuous n) (moll_smooth hg.continuous n)).symm
 
-theorem pairing_bound (hφ : LipschitzWith K φ) (hs : HasCompactSupport φ)
-    (hf : LipschitzWith C f) (hg : LipschitzWith D g)
-    {a : ℝ} (ha : 0 ≤ a) (hb : ∀ x ∈ neighborhood φ, |f x| ≤ a) :
-    |pairing φ f g| ≤ 2 * (K * (a * D) * volume.real (neighborhood φ)) := by
-  have hc : IsCompact (neighborhood φ) := IsCompact.cthickening hs
-  have hu : tsupport φ ⊆ neighborhood φ := self_subset_cthickening _
-  rw [lipschitz_divergence hφ hs hf hg,abs_neg,← form_middle hu,← Real.norm_eq_abs]
-  unfold form
-  refine (norm_setIntegral_le_of_norm_le_const hc.measure_lt_top
-    (fun x hx => test_norm hφ hg (hb x hx))).trans_eq ?_
-  ring
 
 end
 end BLBC.Sweep.Jacobian.Manuscript

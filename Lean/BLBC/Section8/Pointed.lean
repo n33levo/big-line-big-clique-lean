@@ -15,21 +15,6 @@ noncomputable section
 variable {Q : Set Pt} {P : Finset Pt} {A : ℕ → Finset Pt} {n : ℕ}
   {K C : ℝ≥0} {f : ℝ → ℝ} {g : C(Pt,ℝ)}
 
-lemma extend_potential (hx : InjOn Prod.fst (P : Set Pt)) (hs : ∀ i ∈ P, i ∈ square)
-    (hf : LipschitzOnWith K f (Icc 0 1)) (hb : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ C) :
-    ∃ g : C(Pt,ℝ), LipschitzWith (C+2*K) g ∧
-      (2 ≤ P.card → EqOn (Second.potential P f) g (Second.polygon P)) := by
-  by_cases hn : 2 ≤ P.card
-  · have hl : LipschitzOnWith (C+2*K) (Second.potential P f) (Second.polygon P) := by
-      rw [lipschitzOnWith_iff_dist_le_mul] at hf ⊢
-      simp only [Real.dist_eq] at hf
-      intro x h y h'
-      rw [Real.dist_eq]
-      push_cast
-      exact Second.potential_lipschitz hx hs hn f K.coe_nonneg hf hb h h'
-    obtain ⟨g,hg,he⟩ := hl.extend_real
-    exact ⟨⟨g,hg.continuous⟩,hg,fun _ => he⟩
-  · exact ⟨0,by simp [lipschitzWith_iff_dist_le_mul]; intros; positivity,fun h => (hn h).elim⟩
 
 def pointed (n : ℕ) (g : C(Pt,ℝ)) (q : Pt) : C(Pt,ℝ) :=
   ⟨fun z => n * (g (atOffset n q z)-g q),by unfold atOffset; fun_prop⟩

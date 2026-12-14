@@ -48,15 +48,6 @@ variable {P : Finset Pt} {L : ℕ} {D : SimpleGraph Pt} {w : Pt → Pt} {q : Pt}
   {m : ProbabilityMeasure Pt} {π : ProbabilityMeasure Process}
   {ρ : ℕ → ProbabilityMeasure Process} {F : View →ᵇ ℝ} {I : ℝ≥0∞}
 
-theorem gap_raw (hn : 0 < P.card) (hx : InjOn Prod.fst (P : Set Pt))
-    (hs : ∀ p ∈ P, p ∈ square) (hl : LineBound P L) :
-    observe gap (raw P D w q) ≤ capacity L 1 := by
-  rw [observe_raw hs]
-  refine le_trans (sum_le_sum fun i hi => ?_) (unit_packing hn hx hs hl q)
-  obtain ⟨hi,hj,he⟩ := mem_pairs.mp (cluster_mem.mp hi).1
-  simp only [gap,pack,unitCoord,clip_eq (hs _ hi).1,clip_eq (hs _ hj).1,spread]
-  rw [X_true hx,X_true hx] at he
-  exact max_le le_rfl (sub_nonneg.mpr he.le)
 
 lemma expectation_le (ht : Tendsto ρ atTop (𝓝 π))
     (hf : ∀ᵐ ω ∂(π : Measure Process), finiteLists ω) (hp : ∀ z, 0 ≤ F z)
@@ -67,17 +58,6 @@ lemma expectation_le (ht : Tendsto ρ atTop (𝓝 π))
   exact value_le ht (observe_meas F.continuous.measurable)
     (fun ω => sum_nonneg fun _ _ => hp _) (hf.mono fun _ h => observe_cont h F.continuous) hi
 
-theorem expectation_gap (ht : Tendsto ρ atTop (𝓝 π))
-    (hf : ∀ᵐ ω ∂(π : Measure Process), finiteLists ω)
-    (hi : Tendsto (fun n => value (ρ n : Measure Process) (observe gap)) atTop (𝓝 I))
-    (hb : ∀ᶠ n in atTop, ∀ᵐ ω ∂(ρ n : Measure Process), observe gap ω ≤ capacity L 1) :
-    value (average π) gap = I := by
-  let _ := TopologicalSpace.metrizableSpaceMetric Process
-  rw [average_value π gap_cont.measurable gap_nonneg]
-  exact value_eq ht (observe_meas gap_cont.measurable)
-    (fun ω => sum_nonneg fun _ _ => gap_nonneg _) (hf.mono fun _ h => observe_cont h gap_cont)
-    hi measureReal_nonneg hb
 
 end
 end BLBC.Sweep.Local
-

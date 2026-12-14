@@ -75,4 +75,3 @@ lemma in_domain (hx : x ∈ Icc (0:ℝ) 1) (hy : y ∈ Strip r) (hr : 0 < r)
 
 end
 end BLBC.Sweep.Fields
-

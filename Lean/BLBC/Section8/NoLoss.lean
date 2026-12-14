@@ -35,36 +35,6 @@ lemma dominated (h : ∀ F : View →ᵇ ℝ, (∀ z, 0 ≤ F z) → value σ F 
     ENNReal.ofReal_le_ofReal_iff (integral_nonneg hp)] at he
   exact he
 
-lemma gap_identifies (hd : σ ≤ τ) (hs : ∀ᵐ z ∂τ, 0 < gap z)
-    (he : value σ gap = value τ gap) : σ = τ := by
-  let _ : IsFiniteMeasure σ := ⟨lt_of_le_of_lt (hd _) (measure_lt_top _ _)⟩
-  have hf : value σ gap ≠ ∞ := by
-    rw [value_integral _ (show Integrable gap σ from gapTest.integrable σ) gap_nonneg]
-    exact ENNReal.ofReal_ne_top
-  have hz : value (τ-σ) gap = 0 := by
-    apply (ENNReal.add_left_inj hf).mp
-    rw [zero_add]
-    change (∫⁻ z, ENNReal.ofReal (gap z) ∂(τ-σ)) + (∫⁻ z, ENNReal.ofReal (gap z) ∂σ) = _
-    rw [← lintegral_add_measure,Measure.sub_add_cancel_of_le hd]
-    exact he.symm
-  have ha := (lintegral_eq_zero_iff gap_cont.measurable.ennreal_ofReal).mp hz
-  have h₀ : τ-σ = 0 := by
-    apply ae_eq_bot.mp
-    apply empty_mem_iff_bot.mp
-    filter_upwards [ha,hs.filter_mono (ae_mono (show τ-σ ≤ τ from Measure.sub_le))] with z h h'
-    exact ((ENNReal.ofReal_pos.mpr h').ne' h).elim
-  simpa [h₀] using Measure.sub_add_cancel_of_le hd
-
-theorem no_loss (ht : Tendsto ρ atTop (𝓝 π))
-    (hf : ∀ᵐ ω ∂(π : Measure Process), finiteLists ω)
-    (hi : ∀ F : View →ᵇ ℝ, (∀ z, 0 ≤ F z) →
-      Tendsto (fun n => value (ρ n : Measure Process) (observe F)) atTop (𝓝 (value τ F)))
-    (hs : ∀ᵐ z ∂τ, 0 < gap z)
-    (hb : ∀ᶠ n in atTop, ∀ᵐ ω ∂(ρ n : Measure Process), observe gap ω ≤ capacity L 1) :
-    average π = τ :=
-  gap_identifies (dominated fun F hp => expectation_le ht hf hp (hi F hp)) hs
-    (expectation_gap ht hf (hi gapTest gap_nonneg) hb)
 
 end
 end BLBC.Sweep.Local
-

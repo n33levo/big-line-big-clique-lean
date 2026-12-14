@@ -59,17 +59,6 @@ theorem value_le (ht : Tendsto ρ atTop (𝓝 π)) (hm : Measurable f) (hp : ∀
       (Eventually.of_forall fun n => lintegral_mono fun x =>
         ENNReal.ofReal_le_ofReal (min_le_left _ _)))
 
-theorem value_eq (ht : Tendsto ρ atTop (𝓝 π)) (hm : Measurable f) (hp : ∀ x, 0 ≤ f x)
-    (hc : ∀ᵐ x ∂(π : Measure E), ContinuousAt f x)
-    (hi : Tendsto (fun n => value (ρ n : Measure E) f) atTop (𝓝 I))
-    {r : ℝ} (hr : 0 ≤ r) (hb : ∀ᶠ n in atTop, ∀ᵐ x ∂(ρ n : Measure E), f x ≤ r) :
-    value (π : Measure E) f = I := by
-  refine le_antisymm (value_le ht hm hp hc hi) ?_
-  refine (le_of_tendsto_of_tendsto hi (truncated_limit ht hm hp hc hr) ?_).trans ?_
-  · filter_upwards [hb] with n hn
-    exact lintegral_mono_ae (hn.mono fun x hx => by simp only [min_eq_left hx,le_refl])
-  · exact lintegral_mono fun x => ENNReal.ofReal_le_ofReal (min_le_left _ _)
 
 end
 end BLBC.Sweep.Local
-

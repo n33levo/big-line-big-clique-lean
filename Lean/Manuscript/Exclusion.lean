@@ -1,4 +1,5 @@
 import Manuscript.Witness
+
 /-! §6.3. Integrate the pointwise Plücker bound at the fixed witness.
 Using (s,r) removes the null portion below s. Partners of zero density
 contribute zero and do not have to be removed from this interval. -/

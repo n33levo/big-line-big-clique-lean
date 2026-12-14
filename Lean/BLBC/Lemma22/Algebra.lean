@@ -114,22 +114,5 @@ noncomputable def evalAug (f : n → MvPolynomial n ℚ) (x : n → ℝ) (hx : �
       · simp [augRel, aeval_rename, inv_mul_cancel₀ hdet]
     exact hle ha
 
-lemma evalAug_X (f : n → MvPolynomial n ℚ) (x : n → ℝ) (hx : ∀ i, aeval x (f i) = 0)
-    (hdet : aeval x (jac f).det ≠ 0) (j : n) :
-    evalAug f x hx hdet (Ideal.Quotient.mk _ (X (Sum.inl j))) = x j := by
-  change (aeval (Sum.elim x fun _ => (aeval x (jac f).det)⁻¹)) (X (Sum.inl j)) = x j
-  simp
-
-/-- **Finiteness of nonsingular real solutions of a square system over `ℚ`.** -/
-theorem finite_nonsingular_solutions (f : n → MvPolynomial n ℚ) :
-    {x : n → ℝ | (∀ i, aeval x (f i) = 0) ∧ aeval x (jac f).det ≠ 0}.Finite := by
-  let z : n → AugAlg f := fun j => Ideal.Quotient.mk _ (X (Sum.inl j))
-  have hint : ∀ j, IsIntegral ℚ (z j) := fun j => Algebra.IsIntegral.isIntegral _
-  refine Set.Finite.subset (Set.Finite.pi (t := fun j => (minpoly ℚ (z j)).rootSet ℝ)
-    fun j => Polynomial.rootSet_finite _ _) ?_
-  rintro x ⟨hx, hdet⟩ j -
-  rw [Polynomial.mem_rootSet]
-  refine ⟨minpoly.ne_zero (hint j), ?_⟩
-  rw [← evalAug_X f x hx hdet j, Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]
 
 end BLBC.Alg

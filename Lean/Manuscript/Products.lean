@@ -1,4 +1,5 @@
 import Manuscript.Divergence
+
 /-! Strong local L² convergence implies convergence in measure. On
 compact sets the determinant is uniformly bounded, so subsequences
 and dominated convergence give convergence of the tested products. -/

@@ -64,11 +64,6 @@ def diff (f : C(Ends,ℝ)) (B : ℕ) (ε : ℝ) := allTest f - paid f B ε
 def deficitAt (g : C(Details,ℝ)) (hR : 0 < R) (ω : Process) :=
   evaluate (spatialTest g hR) ω / (R:ℝ)^2
 
-lemma deficit_measurable (g : C(Details,ℝ)) (hR : 0 < R) :
-    Measurable (deficitAt g hR) := (evaluate_meas _).div_const _
-
-lemma deficit_continuous (g : C(Details,ℝ)) (hR : 0 < R) {ω : Process} (hw : finiteLists ω) :
-    ContinuousAt (deficitAt g hR) ω := (evaluate_cont _ hw).div_const _
 
 lemma deficit_eq (g : C(Details,ℝ)) (hR : 0 < R) {ω : Process} (hw : validLists ω) :
     deficitAt g hR ω = ∫ z, joint g z ∂scaled ω R := by
@@ -80,16 +75,6 @@ lemma deficit_eq (g : C(Details,ℝ)) (hR : 0 < R) {ω : Process} (hw : validLis
 def total (P : Finset Pt) (R B : ℕ) (f : C(Ends,ℝ)) (ε : ℝ) (q : Pt) :=
   ∑ l ∈ pairs P, weight P.card R (Second.origin P l.1 l.2) q * coeff P f B ε l
 
-lemma deficit_finite (hs : ∀ x ∈ P, x ∈ square) (hR : 0 < R)
-    (D : SimpleGraph Pt) (v : Pt → Pt) (q : Pt) (B : ℕ) (f : C(Ends,ℝ)) (ε : ℝ) :
-    deficitAt (diff f B ε) hR (raw P D v q) = total P R B f ε q / (R:ℝ)^2 := by
-  rw [deficitAt,evaluate_eq _ (valid_raw _ _ _ _),physical_sum hs _ _ _
-    (spatialTest _ hR).cont (spatialTest _ hR).compact]
-  apply congrArg (· / (R:ℝ)^2)
-  refine sum_congr rfl fun l hl => ?_
-  simp only [spatialTest,Function.comp_apply,joint,shrink,diff,ContinuousMap.sub_apply,
-    hidden_paid v q f B ε hl]
-  rfl
 
 theorem deficit_limit {φ : ℕ → ℕ} {ω : Process} {ν : Measure Details} [IsFiniteMeasure ν]
     (hw : validLists ω) (ha : OnPlane ω φ ν) (g : C(Details,ℝ)) :

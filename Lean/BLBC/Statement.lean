@@ -1,24 +1,13 @@
 import BLBC.Basic
 
 /-!
-# Frozen statements (Stage 1)
+# Theorem statements
 
-* `BigLineBigCliqueConjecture` — the unrestricted conjecture of Kára, Pór and Wood, written
-  **without any project-specific definitions**, so that it can be audited directly against
-  the literature.
-* `MainTheorem` — Theorem 1.1 of the manuscript (the strengthened statement with a bounded
-  number of deleted visibility edges per vertex), and `MainTheoremUnfolded`, the same
-  statement with every auxiliary definition unfolded (`mainTheorem_iff_unfolded`).
-* `conjecture_of_mainTheorem` — Corollary 1.2: Theorem 1.1 implies the conjecture.
-
-Faithfulness notes (see also `AUDIT.md`):
-
-* Visibility of `p, q` is relative to the **whole** set `P`: no `r ∈ P` lies on the open
-  segment `(p, q)`.  This is the definition of Kára–Pór–Wood.
-* "`ℓ` collinear points" means a subset of `P` with exactly `ℓ` elements that is collinear;
-  "`k` pairwise visible points" means a subset of `P` with exactly `k` elements, any two
-  distinct members of which are visible.
-* The plane is `ℝ × ℝ`; only affine notions (open segments, collinearity) are used.
+The conjecture uses open segments in the whole input set. The strengthened
+Theorem 1.1 also permits a bounded number of deleted visibility edges at
+each vertex. `MainTheoremUnfolded` spells out its auxiliary definitions.
+The plane is `ℝ × ℝ`, and collinear subsets and cliques have exactly the
+specified cardinalities.
 -/
 
 namespace BLBC
@@ -45,6 +34,7 @@ def MainTheoremUnfolded : Prop :=
     (∀ p ∈ P, ∀ T ⊆ P, (∀ q ∈ T, Del.Adj p q) → T.card ≤ Δ) →
     ∃ S ⊆ P, S.card = k ∧
       ∀ p ∈ S, ∀ q ∈ S, p ≠ q → (∀ r ∈ P, r ∉ openSegment ℝ p q) ∧ ¬ Del.Adj p q
+
 
 theorem mainTheorem_iff_unfolded : MainTheorem ↔ MainTheoremUnfolded := by
   unfold MainTheorem MainTheoremUnfolded ThmBound HasClique IsSurvivingClique LineBound

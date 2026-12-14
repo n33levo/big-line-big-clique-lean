@@ -1,4 +1,5 @@
 import Paper.Step
+
 /-! Page 9. Use the weighted prefix inequality on one rank interval
 at each anchor. The test depends only on the spatial mark. -/
 namespace BLBC.Sweep.Paper

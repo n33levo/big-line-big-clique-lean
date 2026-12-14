@@ -42,10 +42,6 @@ lemma unpack_pack {p : Pt} (hp : p ∈ square) (v : Pt) : unpack (pack p v) = (p
 
 lemma unitCoord_cont : Continuous unitCoord := clip.continuous.subtype_mk _
 lemma offset_cont : Continuous offset := by unfold offset; fun_prop
-lemma first_cont : Continuous first := by unfold first; fun_prop
-lemma last_cont : Continuous last := by unfold last; fun_prop
-lemma blocked_cont : Continuous blocked := by unfold blocked; fun_prop
-lemma blockerX_cont : Continuous blockerX := by unfold blockerX; fun_prop
 lemma deleted_cont : Continuous deleted := by unfold deleted; fun_prop
 
 abbrev Test := Augment Probe
@@ -73,11 +69,6 @@ instance (i : Test) : BorelSpace (Signal i) := ⟨rfl⟩
 
 abbrev Process := Pt × Records × Signals
 
-lemma records_compact : CompactSpace Records := by infer_instance
-lemma signals_compact : CompactSpace Signals := by infer_instance
-lemma process_metrizable : TopologicalSpace.MetrizableSpace Process := by infer_instance
-lemma process_second_countable : SecondCountableTopology Process := by infer_instance
-lemma process_borel : BorelSpace Process := by infer_instance
 
 def allowed (Q : Set Pt) : Set Process := Q ×ˢ univ
 

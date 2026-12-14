@@ -31,7 +31,6 @@ lemma rational_dense : DenseRange rationalTests.subtype :=
     obtain ⟨n,hn⟩ := hx
     exact ⟨rationalCheck n,hn⟩)
 
-lemma rational_one : (1 : C(Details,ℝ)) ∈ rationalTests := (rationalCheck 0).property
 
 variable (π : ProbabilityMeasure Process)
 
@@ -176,7 +175,6 @@ theorem component_is_riesz :
   obtain ⟨ν,hν,hu⟩ := h
   exact ⟨ν,(hu _ ⟨hc,he⟩).symm,hν.1,hν.2,fun μ hμ hh => hu μ ⟨hμ,hh⟩⟩
 
-#print axioms component_is_riesz
 
 end
 end BLBC.Sweep.Local.AsWritten

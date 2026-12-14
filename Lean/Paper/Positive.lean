@@ -1,4 +1,5 @@
 import Paper.Variation
+
 /-! Fix a rational rectangle of the abscissas. Restrict each anchor's
 partners before the weighted count. Bracketing continuous functions
 permit passage to a discontinuous rectangle test under weak convergence. -/
@@ -63,40 +64,6 @@ def sandwich (p : ℕ) (r : ℕ × ℕ) (f g : C(Ends,ℝ)) :=
 
 def probe (f g : C(Ends,ℝ)) (B : ℕ) := allTest f - paid g B 0
 
-lemma sample_bound (hx : InjOn Prod.fst (P : Set Pt)) (hs : ∀ x ∈ P, x ∈ square)
-    (hf : sandwich p r f g) (hr : 0 < R) (B : ℕ)
-    (Del : SimpleGraph Pt) (v : Pt → Pt) (q : Pt) :
-    max (deficitAt (probe f g B) hr (raw P Del v q)) 0 ≤ err P p r B R q / (R:ℝ)^2 := by
-  refine max_le ?_ (div_nonneg (sum_nonneg fun i _ => le_max_right _ _) (sq_nonneg _))
-  rw [deficitAt,evaluate_eq _ (valid_raw _ _ _ _),physical_sum hs _ _ _
-    (spatialTest _ hr).cont (spatialTest _ hr).compact]
-  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
-  rw [sum_pairs]
-  refine sum_le_sum fun i hi => le_trans ?_ (le_max_left (deficit P (bucket P i p r) i B R q) 0)
-  unfold deficit
-  dsimp only
-  rw [bucket,sum_filter,sum_filter,mul_sum,← sum_sub_distrib]
-  apply sum_le_sum
-  intro j hj
-  have hj' := (mem_filter.mp hj).1
-  have hl : (i,j) ∈ pairs P := mem_filter.mpr ⟨mem_product.mpr ⟨hi,hj'⟩,(mem_filter.mp hj).2⟩
-  have he : xy (abscissas (i,j)) = (X P i,X P j) := by
-    simp [xy,abscissas,unitCoord,X_true hx,clip_eq (hs i hi).1,clip_eq (hs j hj').1]
-  have hu := hf (abscissas (i,j))
-  rw [he] at hu
-  let W := Manuscript.weight P.card R (Second.origin P i j) q
-  have hw : 0 ≤ W := tent_nn _
-  simp only [spatialTest,Function.comp_apply,Manuscript.joint,shrink,probe,
-    ContinuousMap.sub_apply,hidden_paid v q g B 0 hl,owed,add_zero]
-  change W * (f (abscissas (i,j)) - B * (if ¬ Visible P i j then g (abscissas (i,j)) else 0)) ≤ _
-  let b := (rankBox p r).indicator (fun _ => (1:ℝ)) (X P i,X P j)
-  have hh : (if ¬ Visible P i j then b else 0) ≤
-      (if ¬ Visible P i j then g (abscissas (i,j)) else 0) :=
-    by split <;> first | exact hu.2 | exact le_rfl
-  apply le_trans (mul_le_mul_of_nonneg_left
-    (sub_le_sub hu.1 (mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg B))) hw)
-  by_cases h : (X P i,X P j) ∈ rankBox p r <;> by_cases h' : Visible P i j <;>
-    simp [h,h',b,W]; ring_nf; exact le_rfl
 
 end
 end BLBC.Sweep.Local.Paper

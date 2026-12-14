@@ -44,4 +44,3 @@ lemma middle_eq (a c : Pt) {d : ℝ} (hd : 0 < d) (p : Pt) :
 
 end
 end BLBC.Sweep.Layers
-

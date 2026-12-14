@@ -62,6 +62,3 @@ theorem equation_11_5 {A : ℕ → Finset Pt} {D : ℕ → SimpleGraph Pt} {v : 
 end Local
 end
 end BLBC.Sweep
-
-#print axioms BLBC.Sweep.equation_5_2
-#print axioms BLBC.Sweep.Local.equation_11_5

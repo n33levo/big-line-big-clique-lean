@@ -49,14 +49,6 @@ theorem continuous_tests {ν : ℕ → Measure Details} [∀ n, IsFiniteMeasure 
   have hc := (integral_lip μ (C := ⟨μ.real Set.univ,measureReal_nonneg⟩) le_rfl).continuous
   exact fun f => checks_dense.induction_on f (he.equicontinuous.isClosed_setOfPred_tendsto hc) h
 
-theorem weak_tests {ν : ℕ → FiniteMeasure Details} {μ : FiniteMeasure Details}
-    (h : ∀ j, Tendsto (fun n => ∫ x, checks j x ∂(ν n : Measure Details)) atTop
-      (𝓝 (∫ x, checks j x ∂(μ : Measure Details)))) :
-    Tendsto ν atTop (𝓝 μ) :=
-  FiniteMeasure.tendsto_iff_forall_integral_tendsto.mpr fun f =>
-    continuous_tests (ν := fun n => (ν n : Measure Details)) (μ := (μ : Measure Details))
-      h f.toContinuousMap
 
 end
 end BLBC.Sweep.Local
-

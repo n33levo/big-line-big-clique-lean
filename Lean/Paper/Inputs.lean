@@ -1,6 +1,13 @@
-import Paper.Foundation
+import Manuscript.Targets
+import Paper.First
+import Paper.Linear
+import Paper.Euclidean
+import Paper.Coefficients
+import Submission.Field
 import Paper.Jacobian
-import Paper.Intensities
+import Paper.Paid
+import Paper.LocalLimit
+
 /-! Put the implicit parameters in the order used by the original callers. -/
 namespace BLBC.Sweep.Paper
 open Classical MeasureTheory Filter Topology Set Metric Finset

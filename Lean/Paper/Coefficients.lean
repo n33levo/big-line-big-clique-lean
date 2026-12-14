@@ -1,4 +1,5 @@
 import Paper.Equations
+
 /-! Polynomial comparison and integration, supplied with the four
 L² identities at zero from the preceding file. -/
 namespace BLBC.Sweep.Fields.Paper
@@ -107,16 +108,6 @@ theorem coefficient_identities (hr : ∀ x ∈ S, Smooth (U x) ∧ Smooth (V x))
     linarith
   exact ⟨(hh hy).1,(hh hy).2,by linarith [hc.1],by linarith [hc.2],by linarith [hc.2]⟩
 
-theorem smoothed_projective (hf : Measurable f) (hw : Measurable w)
-    (hc : ∀ᵐ x ∂ξ, Column f w x) (n : ℕ) :
-    ∃ M, ∀ᵐ x ∂ξ, ∀ y ∈ inner n, smooth w n x y = asField M (x,y) := by
-  obtain ⟨S,hS,hr,hj⟩ := simultaneous hf hw hc n
-  obtain ⟨v,hv⟩ := hS.exists
-  obtain ⟨u,hu,hne⟩ := (hS.and (other v)).exists
-  obtain ⟨P,Q,R,T,h⟩ := shape hr hj hu hv hne
-  obtain ⟨M,hM⟩ := projective_on_inner h
-    (Paper.coefficient_identities hr hj (typical_infinite hS) hu hv hne h)
-  exact ⟨M,hS.mono fun x hx => hM x hx⟩
 
 end
 end BLBC.Sweep.Fields.Paper

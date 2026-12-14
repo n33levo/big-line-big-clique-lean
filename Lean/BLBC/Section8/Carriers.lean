@@ -91,4 +91,3 @@ lemma strict_gain (hx : InjOn Prod.fst (P : Set Pt)) {q a b : Pt} {i : Probe}
 
 end
 end BLBC.Sweep.Local
-

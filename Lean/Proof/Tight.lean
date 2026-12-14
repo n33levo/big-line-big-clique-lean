@@ -59,35 +59,6 @@ theorem compact_counts (hm : (m : Measure Pt) = centers Q) (hc : IsCompact Q)
   exact (measure_iUnion_le _).trans ((tsum_le_tsum fun h =>
     (count_error hm P D v h (hN h).1).trans (hN h).2.le).trans hsmall.le)
 
-theorem prokhorov (hm : (m : Measure Pt) = centers Q) (hc : IsCompact Q)
-    (hq : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q) (hv : 0 < volume Q)
-    (A : ℕ → Finset Pt) (D : ℕ → SimpleGraph Pt) (v : ℕ → Pt → Pt) :
-    ∃ (π : ProbabilityMeasure Process) (φ : ℕ → ℕ), StrictMono φ ∧
-      Tendsto (fun n => law m (A (φ n)) (D (φ n)) (v (φ n))) atTop (𝓝 π) ∧
-      π.map Prod.fst = m ∧ ∀ᵐ ω ∂(π : Measure Process), finiteLists ω := by
-  let _ := TopologicalSpace.metrizableSpaceMetric Process
-  let u := fun n : ℕ => 1 / ((n:ℝ≥0)+1)
-  have hu : Tendsto u atTop (𝓝 0) := by
-    apply NNReal.tendsto_coe.mp
-    simpa [u] using (show Tendsto (fun n : ℕ => 1 / ((n:ℝ)+1)) atTop (𝓝 0) from
-      tendsto_one_div_add_atTop_nhds_zero_nat)
-  choose N hN using fun i => compact_counts hm hc hq hv (show 0 < u i by unfold u; positivity)
-  have hk := isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
-    (K := fun i => boundedCounts Q (N i)) hu (fun _ => counts_compact hc _) (.inl inferInstance)
-  obtain ⟨π,hπ,φ,hφ,ht⟩ := hk.tendsto_subseq (x := fun n => law m (A n) (D n) (v n))
-    (fun n i => hN i _ _ _)
-  have hpr := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ ht continuous_fst
-  simp only [Function.comp_apply,law_center] at hpr
-  refine ⟨π,φ,hφ,ht,tendsto_nhds_unique hpr tendsto_const_nhds,?_⟩
-  change (π : Measure Process) {ω | finiteLists ω}ᶜ = 0
-  apply le_bot_iff.mp
-  have hu' := ENNReal.tendsto_coe.mpr hu
-  rw [ENNReal.coe_zero] at hu'
-  apply ge_of_tendsto' hu'
-  intro i
-  refine (measure_mono (compl_subset_compl.mpr (finite_counts Q (N i)))).trans ?_
-  rw [← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure]
-  exact ENNReal.coe_le_coe.mpr (hπ i)
 
 end
 end BLBC.Sweep.Local.AsWritten

@@ -54,44 +54,6 @@ theorem compact_inside {K : Set Pt} (hk : IsCompact K) (hs : K ⊆ Ω)
     unfold upper
     linarith [lower_estimate hn' (sub_nonneg.mpr hx₂.le) (sub_le_self _ hx₁.le)]
 
-/-- Section 4 in one statement. All finite labels, graphs, measures and limits
-are outputs. The only inputs are unbounded admissibility and the preceding
-clique threshold. Lemma 2.2 supplies the nonprojective motions. -/
-theorem first_sweep {L t Δ B : ℕ} (hB : ThmBound L t Δ B) (hb : 0 < B)
-    (hu : UnboundedAdmissible L t Δ) :
-    ∃ (A : ℕ → Finset Pt) (D : ℕ → SimpleGraph Pt) (w : ℕ → Pt → Pt)
-      (μ η : FiniteMeasure PairMark) (τ : FiniteMeasure TripleMark),
-      (∀ n, Admissible L t Δ (A n) (D n)) ∧
-      (∀ n, IsMotion (A n) (w n) ∧ ¬ IsProjectiveOn (A n) (w n)) ∧
-      Tendsto (fun n => (A n).card) atTop atTop ∧
-      Tendsto (fun n => M (A n)) atTop (𝓝 μ) ∧
-      Tendsto (fun n => H (A n)) atTop (𝓝 η) ∧
-      Tendsto (fun n => T (A n)) atTop (𝓝 τ) ∧
-      τ.map ends = η ∧ (η : Measure PairMark) ≤ μ ∧
-      (μ : Measure PairMark) ≤ (B:ℝ≥0) • (η : Measure PairMark) ∧
-      (∀ b, (τ.map (adj b) : Measure PairMark) ≤ (L:ℝ≥0) • (μ : Measure PairMark)) ∧
-      (μ.map ranks : Measure Pt) = volume.restrict triangle ∧
-      (∀ᵐ p ∂(τ : Measure TripleMark), 0 < p.2.1 ∧ p.2.1 < p.2.2.1 ∧
-        p.2.2.1 < p.2.2.2 ∧ p.2.2.2 < 1) ∧
-      ((μ : Measure PairMark).withDensity gapDensity).map Prod.fst = volume.restrict Ω ∧
-      (μ : Measure PairMark).map Prod.fst ≪ volume.restrict Ω ∧
-      (η : Measure PairMark).map Prod.fst ≪ volume.restrict Ω ∧
-      (τ : Measure TripleMark).map Prod.fst ≪ volume.restrict Ω := by
-  have hnr := lemma_2_2 t L Δ hu
-  unfold UnboundedNonrigid Rigid at hnr
-  push Not at hnr
-  choose A D ha hw hc using hnr
-  choose w hw using hw
-  obtain ⟨φ,μ,τ,hφ,hμ,hη,hτ⟩ := extract A
-  have hn : Tendsto (fun n => (A (φ n)).card) atTop atTop :=
-    tendsto_atTop_mono (fun n => hc (φ n)) hφ.tendsto_atTop
-  have hl : ∀ n, LineBound (A (φ n)) L := fun n => (ha (φ n)).1
-  obtain ⟨hle,hadj⟩ := limit_projections hl hμ hτ
-  have hr := rank_marginal hn hμ
-  have harea := area_identity hl hn hμ
-  exact ⟨A ∘ φ,D ∘ φ,w ∘ φ,μ,τ.map ends,τ,fun n => ha (φ n),fun n => hw (φ n),
-    hn,hμ,hη,hτ,rfl,hle,lemma_4_1 hB hb (D := D ∘ φ) (fun n => ha (φ n)) hn hμ hη,
-    hadj,hr,strict_ae hr hadj,harea,spatial_ac hr harea rfl hle⟩
 
 end
 end BLBC.Sweep

@@ -1,5 +1,6 @@
 import BLBC.Section10.Closure
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+
 /-! Strong local L² convergence for bounded approximations. -/
 namespace BLBC.Sweep.Fields.Manuscript
 open Classical MeasureTheory Filter Topology Set Metric

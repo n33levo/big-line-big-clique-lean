@@ -13,16 +13,6 @@ variable {P : Measure Pt} [IsFiniteMeasure P] {T : Measure Triple} [IsFiniteMeas
 
 def row (ρ : Measure ℝ) (b : ℝ → Pt) (a y : ℝ) := det2 (V ρ b {a}) (b y)
 
-lemma row_eq (ρ : Measure ℝ) (b : ℝ → Pt) (a y : ℝ) :
-    row ρ b a y = ρ.real {a} * det2 (b a) (b y) := by
-  have e : V ρ b {a} = ρ.real {a} • b a := by
-    unfold V
-    rw [← setIntegral_const]
-    exact setIntegral_congr_fun (measurableSet_singleton _) fun x hx =>
-      congrArg b (mem_singleton_iff.mp hx)
-  rw [row,e]
-  simp only [det2,Prod.smul_fst,Prod.smul_snd,smul_eq_mul]
-  ring
 
 lemma row_int (h : Polar P ρ b) (a) : Integrable (row ρ b a) ρ :=
   (h.integrable.snd.const_mul _).sub (h.integrable.fst.const_mul _)

@@ -50,4 +50,3 @@ theorem bind_integral (hi : Integrable population ν) (f : C(Details,ℝ)) :
 
 end
 end BLBC.Sweep.Local
-

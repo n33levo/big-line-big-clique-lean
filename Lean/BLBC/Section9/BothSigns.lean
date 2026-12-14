@@ -69,4 +69,3 @@ theorem both_signs [IsProbabilityMeasure ξ] [NullSingletonClass ξ] (ha : OnPla
 
 end
 end BLBC.Sweep.Layers
-

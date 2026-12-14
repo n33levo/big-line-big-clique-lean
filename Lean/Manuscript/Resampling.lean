@@ -1,4 +1,5 @@
 import BLBC.Section6.Columns
+
 /-! Page 12. Sample the middle rank a second time, conditional on the
 old left pair. Multiplying the finite first law by a positive normalizing
 constant does not change its almost everywhere statements. -/
@@ -50,26 +51,6 @@ lemma inner_square_ae [IsFiniteMeasure T] (ht : ∀ᵐ t ∂T, TripleOrder t)
   exact (isOpen_Ioo.prod isOpen_Ioo).mem_nhds
     ⟨⟨hz,lt_trans hz' ho.2.2.1⟩,⟨ho.2.1,ho.2.2.1⟩⟩
 
-theorem choose_columns [IsFiniteMeasure P] [NullSingletonClass (rho P)]
-    (hr : Rectangles P) (ho : ∀ᵐ p ∂P, 0 < p.1 ∧ p.1 < p.2 ∧ p.2 < 1)
-    (hgap : (∫ p, p.2 - p.1 ∂P) = 1) (ht : ∀ᵐ t ∂T, TripleOrder t)
-    (hle : T.map outerRanks ≤ P) (h0 : P ≤ B • T.map outerRanks)
-    (h1 : T.map leftRanks ≤ L • P) (h2 : T.map rightRanks ≤ L • P) :
-    ∃ x z y, ColumnRanks P x z y := by
-  have : IsFiniteMeasure T := by
-    constructor
-    have h := hle Set.univ
-    rw [Measure.map_apply outer_meas MeasurableSet.univ, Set.preimage_univ] at h
-    exact h.trans_lt (measure_lt_top _ _)
-  have hn := triple_ne_zero hgap h0
-  have hp := typical_pairs hr ho
-  have hxy := ae_of_ae_map outer_meas.aemeasurable
-    ((Measure.absolutelyContinuous_of_le hle).ae_le hp)
-  have hxz := lift_null left_meas h1 hp
-  have hzy := lift_null right_meas h2 hp
-  obtain ⟨t,ho',hxy',hxz',hzy',hm⟩ :=
-    (ht.and (hxy.and (hxz.and (hzy.and (inner_square_ae ht h0 h1 h2))))).exists
-  exact ⟨t.1,t.2.1,t.2.2,ho',hxy'.1,hxz'.2.1,hxy'.2.1,hxy'.2.2,hxz'.2.2,hzy'.2.2,hm⟩
 
 end
 end BLBC.Sweep.Manuscript

@@ -76,39 +76,6 @@ lemma smoothed_meas (hw : Measurable w) (n : ℕ) (a c : ℝ) :
     (hh.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
   exact h.snd.sub (measurable_const.mul h.fst)
 
-theorem smoothed_L2 (hw : Measurable w) (hc : ∀ᵐ x ∂ξ, Column f w x) (n : ℕ) (a c : ℝ) :
-    MemLp (fun x => moving w n x a c) 2 ξ := by
-  obtain ⟨M,hM⟩ := Manuscript.strip_bound hw hc (radius_pos n) (by linarith [radius_small n])
-  let B := max M 0
-  have hp : 0 ≤ B := le_max_right _ _
-  refine MemLp.of_bound (smoothed_meas hw n a c).aestronglyMeasurable (B+‖c‖*B) ?_
-  filter_upwards [hc] with x hx
-  let y := a+c*x
-  have hb : ‖smooth w n x y‖ ≤ B := by
-    rw [smooth_eq]
-    refine (norm_integral_le_of_norm_le ((bump n).integrable_normed.mul_const B) ?_).trans ?_
-    · filter_upwards [(volume.measurePreserving_sub_left y).quasiMeasurePreserving.ae (hM x hx)]
-        with t ht
-      have h : ‖trunc w n x (y-t)‖ ≤ B := by
-        by_cases h : y-t ∈ Strip (radius n)
-        · rw [trunc,indicator_of_mem h]
-          exact (ht h).trans (le_max_left M _)
-        · rw [trunc,indicator_of_notMem h,norm_zero]; exact hp
-      have hw' : 0 ≤ weight n t := (bump n).nonneg_normed t
-      rw [term,norm_smul,Real.norm_eq_abs,abs_of_nonneg hw']
-      exact mul_le_mul_of_nonneg_left h hw'
-    · rw [integral_mul_const,ContDiffBump.integral_normed,one_mul]
-  rw [Prod.norm_def,max_le_iff] at hb
-  apply (norm_sub_le _ _).trans
-  rw [norm_mul]
-  exact add_le_add hb.2 (mul_le_mul_of_nonneg_left hb.1 (norm_nonneg _))
-
-theorem ae_span (hf : Measurable f) (hw : Measurable w)
-    (hc : ∀ᵐ x ∂ξ, Column f w x) (ha : a ∈ inner n) :
-    ∀ᵐ c ∂(volume : Measure ℝ), c ∈ slopes n →
-      ∃ p, ∀ᵐ x ∂ξ, moving w n x a c = line p x := by
-  filter_upwards [orthogonal_convolution hf hw hc ha] with c h hd
-  exact project (hc.mono fun _ h => h.1) (smoothed_L2 hw hc n a c) (h hd)
 
 end
 end BLBC.Sweep.Fields.Paper

@@ -1,4 +1,4 @@
-import BLBC.Section8.Conditional
+import BLBC.Section8.Support
 
 /-!
 # From the expected measure to every pair in every integer cell
@@ -73,4 +73,3 @@ lemma proper_endpoints {ω : Process} (hw : properMarks ξ ω) {h : Grid} {k : �
 
 end
 end BLBC.Sweep.Local
-

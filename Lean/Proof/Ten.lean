@@ -1,6 +1,7 @@
 import Proof.Joint
 import Proof.Limit
 import Proof.Tails
+
 /-! Page 20, Lemma 10.1. The actual microscopic potentials use nearest
 projection. Recover the compact representation for the ergodic estimates. -/
 namespace BLBC.Sweep.Local.AsWritten

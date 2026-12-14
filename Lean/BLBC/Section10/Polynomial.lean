@@ -38,30 +38,6 @@ lemma cubic (hs : S.Infinite) {a b c d : ℝ}
     simpa [p,q,mul_comm x d] using congrArg (eval x) hp
   constructor <;> linarith [he 0,he 1,he (-1),he 2]
 
-lemma LinearRows.at_zero (h : LinearRows S n G) (hu : u ∈ S) (hv : v ∈ S) (hne : u ≠ v) :
-    ∃ c d, ∀ x ∈ S, G x 0 = c+x*d :=
-  ⟨_,_,fun x hx => interpolate hne (h u hu v hv x hx 0 (in_slopes n))⟩
-
-lemma second_coefficients (hr : Respects S n U V) (hs : S.Infinite)
-    (hu : u ∈ S) (hv : v ∈ S) (hne : u ≠ v) (h : Shape S n U V P Q R T)
-    (hy : y ∈ inner n) :
-    deriv (deriv P) y = 2 * deriv T y ∧ deriv (deriv Q) y = 0 := by
-  have h₁ := h.diff hr.1
-  have h₂ := h₁.diff (fun x hx =>
-    ⟨smooth_deriv (hr.1 x hx).1,smooth_deriv (hr.1 x hx).2⟩)
-  obtain ⟨c,d,he⟩ := (hr.jets hy).2.2.1.at_zero hu hv hne
-  have hc : deriv (deriv P) y - 2 * deriv T y = 0 ∧ -deriv (deriv Q) y = 0 := by
-    apply cubic hs (c := c) (d := d + 2 * deriv R y)
-    intro x hx
-    have hh := he x hx
-    simp only [J2,zero_mul,add_zero,sub_zero] at hh
-    have hv' := (h₂.2 x hx y hy).1
-    have hu' := (h₁.2 x hx y hy).2
-    unfold D at hv' hu'
-    rw [hv',hu'] at hh
-    linarith
-  exact ⟨sub_eq_zero.mp hc.1,neg_eq_zero.mp hc.2⟩
 
 end
 end BLBC.Sweep.Fields
-

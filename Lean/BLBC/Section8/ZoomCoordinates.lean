@@ -83,4 +83,3 @@ lemma gap_moment (ho : ∀ᵐ p ∂pairCount ν, orderedEnds p)
 
 end
 end BLBC.Sweep.Local
-

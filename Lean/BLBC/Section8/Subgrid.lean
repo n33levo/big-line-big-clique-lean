@@ -84,4 +84,3 @@ lemma scaled_cell {d n : ℕ} (h : denom d ≤ n) (g : Grid) (z : Marked) :
 
 end
 end BLBC.Sweep.Local
-

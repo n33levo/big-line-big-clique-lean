@@ -66,4 +66,3 @@ lemma height_witness (hx : InjOn Prod.fst (P : Set Pt)) {f : Probe}
 
 end
 end BLBC.Sweep.Layers
-

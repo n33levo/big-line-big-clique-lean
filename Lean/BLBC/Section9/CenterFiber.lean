@@ -74,4 +74,3 @@ lemma localMean_integral (π : ProbabilityMeasure Process) (hf : Measurable F) :
 
 end
 end BLBC.Sweep.Layers
-

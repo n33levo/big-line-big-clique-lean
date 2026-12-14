@@ -68,4 +68,3 @@ theorem lift_of_segments {L t Δ B : ℕ} {P S : Finset Pt} {D : SimpleGraph Pt}
 
 end
 end BLBC.Sweep.Layers
-

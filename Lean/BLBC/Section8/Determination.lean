@@ -34,31 +34,6 @@ lemma determined {μ : Measure ℝ} [IsFiniteMeasure μ]
     mul_comm] at he
   exact he
 
-theorem same_base (hp : Measurable P) (hb : b ≠ ∞)
-    (he : π.bind P = gapProduct ξ b) (hf : ∀ᵐ ω ∂π, GapForm (P ω)) :
-    ∀ᵐ ω ∂π, ∃ c, P ω = gapProduct ξ c := by
-  have hs : π.bind (fun ω => symmetric (P ω)) = b • ξ.prod ξ := by
-    rw [symmetric_bind hp,he,symmetric_gap]
-  have hm : Measurable (fun ω => symmetric (P ω)) := symmetric_meas.comp hp
-  have hy : ∀ᵐ ω ∂π, ProductForm (symmetric (P ω)) := by
-    filter_upwards [hf] with ω h
-    obtain ⟨μ,c,hμ,hd,_,ec⟩ := h
-    exact ⟨μ,ENNReal.ofReal c,hμ,by rw [ec,symmetric_gap]⟩
-  have hz := ae_all_iff.mpr fun q : ℚ =>
-    squareTest_zero hm hb hs hy (measurableSet_Iic (a := (q:ℝ)))
-  filter_upwards [hf,hz] with ω h hω
-  obtain ⟨μ,c,hμ,hd,hc,ec⟩ := h
-  have hdet : μ = μ Set.univ • ξ := by
-    apply determined
-    intro q
-    have hh := hω q
-    rw [ec,symmetric_gap,squareTest_eq,ENNReal.toReal_ofReal hc.le] at hh
-    exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp hh).resolve_left hc.ne'))
-  refine ⟨ENNReal.ofReal c * (μ Set.univ * μ Set.univ),?_⟩
-  rw [ec,gapProduct,gapProduct,show μ.prod μ = (μ Set.univ • ξ).prod (μ Set.univ • ξ) from
-    congrArg (fun ν : Measure ℝ => ν.prod ν) hdet,Measure.prod_smul_right,
-    Measure.prod_smul_left,smul_smul,smul_smul,mul_assoc]
 
 end
 end BLBC.Sweep.Local
-

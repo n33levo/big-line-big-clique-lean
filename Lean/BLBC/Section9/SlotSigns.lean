@@ -65,4 +65,3 @@ lemma sign_on_slot {E : Set Pt} (hE : IsOpen E) {k : ℕ} {z : Pt3} {b : Bool}
 
 end
 end BLBC.Sweep.Layers
-

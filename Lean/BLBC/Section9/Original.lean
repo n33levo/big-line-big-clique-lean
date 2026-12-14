@@ -40,23 +40,6 @@ lemma original_mean (hξ : ∀ᵐ t ∂ξ, t ∈ Icc (0:ℝ) 1)
   simp only [pairDensity,onData,weighted,projected,h₁,h₂]
   rfl
 
-lemma original_average (hξ : ∀ᵐ t ∂ξ, t ∈ Icc (0:ℝ) 1)
-    (hc : (π : Measure Process).map Prod.fst = Local.centers Q) (hQ : MeasurableSet Q)
-    (ha : Local.average π = target Q (pairLaw ξ κ)) {F : PairTest} (hf : Measurable F) :
-    (∫⁻ ω, localMean π (weighted ξ F) ω ∂(π : Measure Process)) =
-      ∫⁻ ω, iid F ω.1 (original ξ κ (inverse ξ ω.1)) ∂(π : Measure Process) := by
-  have hw := weighted_meas ξ hf
-  have he (d : PairData) :
-      (∫⁻ z, onView (weighted ξ F) (assemble (d,z)) ∂(uniform : Measure Pt)) =
-        onData (weighted ξ F) d := by
-    change (∫⁻ _z, onData (weighted ξ F) d ∂(uniform : Measure Pt)) = _
-    simp
-  rw [localMean_integral π hw,ha,target_integral (onView_meas hw)]
-  simp_rw [he]
-  rw [mean_over (onData_meas hw) hQ,← hc,
-    lintegral_map (mean_meas κ (onData_meas hw)) measurable_fst]
-  exact lintegral_congr (fun ω => original_mean hξ κ hf ω.1)
 
 end
 end BLBC.Sweep.Layers
-

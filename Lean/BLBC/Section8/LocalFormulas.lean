@@ -51,40 +51,6 @@ theorem local_formulas (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
 variable {m : ProbabilityMeasure Pt} {π : ProbabilityMeasure Process}
   [IsFiniteMeasure (average π)] {ξ : Measure ℝ} {t Δ : ℕ} {ψ : ℕ → ℕ}
 
-theorem component_columns (hm : (m : Measure Pt) = centers Q) (hv : 0 < volume Q)
-    (hx : ∀ n, InjOn Prod.fst (A n : Set Pt)) (hs : ∀ n, ∀ x ∈ A n, x ∈ square)
-    (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (hB : ThmBound L t Δ B) (hb : 0 < B) (ha : ∀ n, Admissible L t Δ (A n) (D n))
-    (hd : 0 < δ) (hin : ∀ᶠ n in atTop, cthickening δ Q ⊆ Second.polygon (A n))
-    (hξ : ∀ᵐ y ∂ξ, y ∈ Set.Icc (0:ℝ) 1) (hψ : StrictMono ψ)
-    (hl : Tendsto (fun n => law m (A (ψ n)) (D (ψ n)) (v (ψ n))) atTop (𝓝 π))
-    (ht : ∀ g, MeasurePreserving (shift g) (π : Measure Process) (π : Measure Process))
-    (hw : ∀ᵐ ω ∂(π : Measure Process), validLists ω ∧ properMarks ξ ω ∧ Realized Q A D v ω) :
-    ∃ (G : Test → Process → Pt) (φ : ℕ → ℕ), StrictMono φ ∧ (∀ i, Measurable (G i)) ∧
-      ∀ᵐ ω ∂(π : Measure Process),
-        let P := pairCount (component π ω)
-        IsFiniteMeasure (component π ω) ∧ OnPlane ω φ (component π ω) ∧
-        OnCompacts ω φ (fun i => G i ω) ∧ (∀ᵐ p ∂P, orderedEnds p) ∧
-        (∀ i, G i ω = vectorIntegral (derivative P) (test i)) ∧
-        (∀ i j, bracket P (test i) (test j) = det2 (G i ω) (G j ω)) ∧
-        (∀ b, G (axis b) ω = if b then (0,1) else (1,0)) ∧
-        (∫ p, p.2 - p.1 ∂P) = 1 ∧ Rectangles P ∧
-        NullSingletonClass (rho P) ∧ (∀ᵐ x ∂rho P, Typical P x) ∧
-        ∃ x z y, ColumnRanks P x z y := by
-  have hw' := hw.mono fun _ h => And.intro h.1 h.2.1
-  have ha' := hw.mono fun _ h => And.intro h.1 h.2.2
-  obtain ⟨G,φ,hφ,hG,hc⟩ := spatial_averaging ht hw'
-  have hh := lemma_8_2 (A := A ∘ ψ) (D := D ∘ ψ) (v := v ∘ ψ)
-    hm hv (fun _ => hx _) (fun _ => hs _) (hn.comp hψ.tendsto_atTop)
-    hB hb (fun _ => ha _) hl ht (hw.mono fun _ h => h.1)
-  have hL : ∀ n, LineBound (A n) L := fun n => (ha n).1
-  refine ⟨G,φ,hφ,hG,?_⟩
-  filter_upwards [hc,hh,ha',pairCount_order hξ hw',side_limit hs hL ha'] with ω hc' hh' hr hp hadj
-  obtain ⟨hf,_,hplane,hcomp⟩ := hc'
-  obtain ⟨h₁,h₂,h₃,h₄,h₅,_,_,_,h₆,_,h₇,h₈⟩ :=
-    local_formulas hx hs hL hn hd hin hr.1 hr.2 hφ hcomp hplane hp hh' hadj
-  exact ⟨hf,hplane,hcomp,hp,h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈⟩
 
 end
 end BLBC.Sweep.Local
-

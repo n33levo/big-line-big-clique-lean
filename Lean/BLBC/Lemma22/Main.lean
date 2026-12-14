@@ -1,7 +1,7 @@
 import BLBC.Lemma22.Normalize
 import BLBC.Lemma22.Windows
 import BLBC.Lemma22.FiniteField
-import BLBC.Skeleton
+import BLBC.Counterexamples
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
 
 /-!
@@ -119,31 +119,6 @@ def Gens : Set ℝ :=
   {x | ∃ N ∈ Nset k, ∃ N' ∈ Nset k, ∃ g g' : Fin 4 → Lab k,
     x = (trans (N ∘ g) (N' ∘ g')).det⁻¹}
 
-lemma Gens_finite : (Gens k).Finite := by
-  have hN : (Nset k).Finite := finite_normalized k
-  have h1 : {x | ∃ N ∈ Nset k, ∃ l i, x = N l i}.Finite := by
-    refine Set.Finite.subset ((hN.prod (Set.finite_univ (α := Lab k × Fin 3))).image
-      fun x => x.1 x.2.1 x.2.2) ?_
-    rintro x ⟨N, hN, l, i, rfl⟩; exact ⟨(N, l, i), ⟨hN, trivial⟩, rfl⟩
-  have h2 : {x | ∃ N ∈ Nset k, ∃ l l' i j, x = (minor (N l) (N l') i j)⁻¹}.Finite := by
-    refine Set.Finite.subset ((hN.prod (Set.finite_univ (α := Lab k × Lab k × Fin 3 × Fin 3))).image
-      fun x => (minor (x.1 x.2.1) (x.1 x.2.2.1) x.2.2.2.1 x.2.2.2.2)⁻¹) ?_
-    rintro x ⟨N, hN, l, l', i, j, rfl⟩; exact ⟨(N, l, l', i, j), ⟨hN, trivial⟩, rfl⟩
-  have h3 : {x | ∃ N ∈ Nset k, ∃ N' ∈ Nset k, ∃ g g' : Fin 4 → Lab k, ∃ i j,
-      x = trans (N ∘ g) (N' ∘ g') i j}.Finite := by
-    refine Set.Finite.subset (((hN.prod hN).prod
-      (Set.finite_univ (α := (Fin 4 → Lab k) × (Fin 4 → Lab k) × Fin 3 × Fin 3))).image
-      fun x => trans (x.1.1 ∘ x.2.1) (x.1.2 ∘ x.2.2.1) x.2.2.2.1 x.2.2.2.2) ?_
-    rintro x ⟨N, hN, N', hN', g, g', i, j, rfl⟩
-    exact ⟨((N, N'), g, g', i, j), ⟨⟨hN, hN'⟩, trivial⟩, rfl⟩
-  have h4 : {x | ∃ N ∈ Nset k, ∃ N' ∈ Nset k, ∃ g g' : Fin 4 → Lab k,
-      x = (trans (N ∘ g) (N' ∘ g')).det⁻¹}.Finite := by
-    refine Set.Finite.subset (((hN.prod hN).prod
-      (Set.finite_univ (α := (Fin 4 → Lab k) × (Fin 4 → Lab k)))).image
-      fun x => (trans (x.1.1 ∘ x.2.1) (x.1.2 ∘ x.2.2)).det⁻¹) ?_
-    rintro x ⟨N, hN, N', hN', g, g', rfl⟩
-    exact ⟨((N, N'), g, g'), ⟨⟨hN, hN'⟩, trivial⟩, rfl⟩
-  exact ((h1.union h2).union h3).union h4
 
 /-- The ring `ℤ[T] ⊆ ℝ`. -/
 abbrev RR : Subalgebra ℤ ℝ := Algebra.adjoin ℤ (Gens k)
@@ -153,7 +128,6 @@ def ιR : RR k →+* ℝ := (RR k).val.toRingHom
 
 lemma ιR_injective : Function.Injective (ιR k) := Subtype.val_injective
 
-@[simp] lemma ιR_apply (x : RR k) : ιR k x = (x : ℝ) := rfl
 
 variable {k}
 
@@ -399,94 +373,6 @@ end Reduction
 
 /-! ### The bound -/
 
-/-- **The size of a configuration all of whose `(k+4)`-windows are rigid is bounded.** -/
-theorem bounded_of_rigid_windows (L k : ℕ) (hk : 5 * L + 2 ≤ k + 4) :
-    ∃ B : ℕ, ∀ P : Finset Pt, LineBound P L →
-      (∀ W, ConvexRestriction P W → W.card = k + 4 → Rigid W) → P.card ≤ B := by
-  obtain ⟨F, _, _, ⟨φ⟩⟩ := Alg.exists_hom_finiteField (Gens k) (Gens_finite k)
-  refine ⟨max (k + 4) (Nat.card (Projectivization F (Fin 3 → F))), fun P hL hrig => ?_⟩
-  by_contra hbig
-  rw [not_le, max_lt_iff] at hbig
-  obtain ⟨hmn, hbig⟩ := hbig
-  have h3 : 3 * L < k + 4 := by omega
-  have hwin : ∀ s j, j + (k + 4) ≤ P.card → ∀ c : LabCfg k, c.img = win P s (k + 4) j →
-      Rigid c.img := by
-    intro s j hj c hc
-    rw [hc]
-    exact hrig _ (win_convexRestriction hj (by omega)) (card_win hj)
-  set s₀ : ℝ := if h : (events P).Nonempty then (events P).min' h - 1 else 0 with hs₀def
-  have hs₀ : ∀ e ∈ events P, s₀ < e := by
-    intro e he
-    rw [hs₀def, dite_eq_left_of_eq_true (eq_true ⟨e, he⟩)]
-    have := Finset.min'_le _ e he
-    linarith
-  obtain ⟨c₀, hc₀⟩ := exists_labCfg (k := k) (W := win P s₀ (k + 4) 0) hL
-    (Finset.filter_subset _ _) (card_win (by omega)) h3
-  set G : Finset Pt → Prop := fun W => ∀ c : LabCfg k, c.img = W → GoodL c₀ c
-  have hG0 : G (win P s₀ (k + 4) 0) := by
-    intro c hc
-    refine goodL_trans hL (hwin s₀ 0 (by omega) c₀ hc₀) (hwin s₀ 0 (by omega) c hc)
-      (by rw [hc₀]; exact Finset.filter_subset _ _) ?_ (goodL_self c₀)
-    rw [hc₀, hc, Finset.inter_self, card_win (by omega)]
-    exact h3
-  have hGstep : ∀ s j s' j', j + (k + 4) ≤ P.card → j' + (k + 4) ≤ P.card →
-      G (win P s (k + 4) j) → 3 * L < (win P s (k + 4) j ∩ win P s' (k + 4) j').card →
-      G (win P s' (k + 4) j') := by
-    intro s j s' j' hj hj' hGW hov c' hc'
-    obtain ⟨c, hc⟩ := exists_labCfg (k := k) (W := win P s (k + 4) j) hL
-      (Finset.filter_subset _ _) (card_win hj) h3
-    exact goodL_trans hL (hwin s j hj c hc) (hwin s' j' hj' c' hc')
-      (by rw [hc]; exact Finset.filter_subset _ _) (by rw [hc, hc']; exact hov) (hGW c hc)
-  have hall := all_windows hL (by omega) G hGstep s₀ hs₀ hG0
-  -- representatives
-  let Rep : Pt → Projectivization F (Fin 3 → F) → Prop := fun p x =>
-    ∃ (c : LabCfg k) (hc : Rigid c.img) (l : Lab k) (A : Matrix (Fin 3) (Fin 3) (RR k))
-      (hA : IsUnit A.det), (∃ lam : ℝ, lam ≠ 0 ∧ c₀.M * c.M⁻¹ = lam • A.map (ιR k)) ∧
-      c.pt l = p ∧ x = Projectivization.mk F (redv φ c hc l A) (redv_ne_zero φ c hc l hA)
-  have hwin_rep : ∀ s j, j + (k + 4) ≤ P.card → ∀ p ∈ win P s (k + 4) j,
-      ∃ (c : LabCfg k) (hc : Rigid c.img) (l : Lab k) (A : Matrix (Fin 3) (Fin 3) (RR k))
-        (hA : IsUnit A.det), (∃ lam : ℝ, lam ≠ 0 ∧ c₀.M * c.M⁻¹ = lam • A.map (ιR k)) ∧
-        c.pt l = p ∧ c.img = win P s (k + 4) j := by
-    intro s j hj p hp
-    obtain ⟨c, hc⟩ := exists_labCfg (k := k) (W := win P s (k + 4) j) hL
-      (Finset.filter_subset _ _) (card_win hj) h3
-    obtain ⟨A, hA, lam, hlam, e⟩ := hall s j hj c hc
-    rw [← hc] at hp
-    obtain ⟨l, -, hl⟩ := Finset.mem_image.1 hp
-    exact ⟨c, hwin s j hj c hc, l, A, hA, ⟨lam, hlam, e⟩, hl, hc⟩
-  have hex : ∀ p ∈ P, ∃ x, Rep p x := by
-    intro p hp
-    obtain ⟨s, j, hj, hp1, -⟩ := exists_win_pair hL (by omega) (by omega) hmn.le hp hp
-    obtain ⟨c, hc, l, A, hA, hlam, hl, -⟩ := hwin_rep s j hj p hp1
-    exact ⟨_, c, hc, l, A, hA, hlam, hl, rfl⟩
-  have huniq : ∀ p x y, Rep p x → Rep p y → x = y := by
-    rintro p x y ⟨c₁, h₁, l₁, A₁, hA₁, ⟨lam₁, hlam₁, e₁⟩, hl₁, rfl⟩
-      ⟨c₂, h₂, l₂, A₂, hA₂, ⟨lam₂, hlam₂, e₂⟩, hl₂, rfl⟩
-    obtain ⟨ν, hν⟩ := rep_eq h₁ h₂ (hl₁.trans hl₂.symm) hA₁ hlam₁ hlam₂ e₁ e₂
-    symm
-    rw [Projectivization.mk_eq_mk_iff']
-    refine ⟨φ ν, ?_⟩
-    funext i
-    simp only [redv, hν, Pi.smul_apply, smul_eq_mul, map_mul]
-  let red : P → Projectivization F (Fin 3 → F) := fun p => (hex p p.2).choose
-  have hred : ∀ p : P, Rep p (red p) := fun p => (hex p p.2).choose_spec
-  have hinj : Function.Injective red := by
-    intro p q hpq
-    by_contra hne
-    have hne' : (p : Pt) ≠ q := fun h => hne (Subtype.ext h)
-    obtain ⟨s, j, hj, hp1, hq1⟩ := exists_win_pair hL (by omega) (by omega) hmn.le p.2 q.2
-    obtain ⟨c, hc, lp, A, hA, hlam, hlp, himg⟩ := hwin_rep s j hj p hp1
-    rw [← himg] at hq1
-    obtain ⟨lq, -, hlq⟩ := Finset.mem_image.1 hq1
-    have hp' := huniq _ _ _ (hred p) ⟨c, hc, lp, A, hA, hlam, hlp, rfl⟩
-    have hq' := huniq _ _ _ (hred q) ⟨c, hc, lq, A, hA, hlam, hlq, rfl⟩
-    rw [hp', hq', Projectivization.mk_eq_mk_iff'] at hpq
-    obtain ⟨a, ha⟩ := hpq
-    have hll : lp ≠ lq := fun h => hne' (by rw [← hlp, ← hlq, h])
-    exact rep_ne φ hc hll hA a ha
-  have hcard := Nat.card_le_card_of_injective red hinj
-  rw [Nat.card_eq_fintype_card, Fintype.card_coe] at hcard
-  omega
 
 /-! ### Lemma 2.2 -/
 
@@ -496,21 +382,6 @@ lemma admissible_of_convexRestriction {L t Δ : ℕ} {P W : Finset Pt} {Del : Si
   refine ⟨hL.mono hW.1, hD.mono hW.1, fun ⟨K, hK, hKc⟩ => hno ⟨K, ?_, hKc⟩⟩
   exact hK.of_blockerClosed hW.blockerClosed
 
-/-- **Lemma 2.2** (for all parameters, without the standing hypotheses `2 ≤ t`, `2 ≤ L`,
-`Pred t`, which are not needed). -/
-theorem lemma_2_2 (t L Δ : ℕ) : Lemma22Statement t L Δ := by
-  intro hunb
-  by_contra hnr
-  simp only [UnboundedNonrigid, not_forall, not_exists, not_and, not_le] at hnr
-  obtain ⟨N₀, hN₀⟩ := hnr
-  set k := N₀ + 5 * L
-  obtain ⟨B, hB⟩ := bounded_of_rigid_windows L k (by omega)
-  obtain ⟨P, Del, hadm, hcard⟩ := hunb (B + 1)
-  have hle := hB P hadm.1 fun W hW hWc => by
-    by_contra hnrig
-    have := hN₀ W Del (admissible_of_convexRestriction hadm hW) hnrig
-    omega
-  omega
 
 end
 

@@ -67,4 +67,3 @@ lemma invariant_rep {y : Lp ℝ 1 μ} (hy : ∀ i, op ht i y = y) :
 
 end
 end BLBC.Sweep.Spatial
-

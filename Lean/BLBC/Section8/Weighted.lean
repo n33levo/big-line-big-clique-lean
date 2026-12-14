@@ -81,4 +81,3 @@ lemma wedgeMark_integral (ν : Measure Details) (i j : Test) :
 
 end
 end BLBC.Sweep.Local
-

@@ -1,5 +1,5 @@
 import Paper.Display.Conditional
-import BLBC.Section9.TransferLaw
+import BLBC.Section9.Variance
 
 /-! Section 13. Recover the transverse probability from the conditional
 endpoint measure. Divide by the Jacobian, add the transpose and take the

@@ -1,4 +1,6 @@
-import Paper.Nearest
+import Proof.Projection
+import Manuscript.Deletions
+import Manuscript.Stationary
 
 /-! §10.1. The nearest-point extension and the exact local limit of U. -/
 namespace BLBC.Sweep.Local.Paper
@@ -50,30 +52,6 @@ lemma magnified_lip (hx : InjOn Prod.fst (P : Set Pt)) (hs : ∀ p ∈ P, p ∈ 
   apply le_of_eq
   field_simp
 
-lemma same_window (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
-    (hs : ∀ n, ∀ p ∈ A n, p ∈ square) (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    {δ : ℝ} (hd : 0 < δ) (hin : ∀ᶠ n in atTop, cthickening δ Q ⊆ polygon (A n))
-    {K : Set Pt} (hk : IsCompact K) :
-    ∀ᶠ n in atTop, ∀ q ∈ Q, ∀ i : Test,
-      EqOn (signals (A n) q i).val (magnified (A n) q i) K := by
-  obtain ⟨R,hR⟩ := hk.exists_bound_of_continuousOn (continuous_id.continuousOn)
-  filter_upwards [bounded_windows hn hd hin R,hin,hn.eventually (eventually_ge_atTop 2)]
-    with n hwin hq hn' q hmem i x hx'
-  have h₀ := hq (self_subset_cthickening Q hmem)
-  have h₁ := hwin q hmem x (hR _ hx')
-  rw [signal_formula i (hx n) (hs n) hn' h₀ h₁,magnified,projected,projected,
-    nearest_self h₁,nearest_self h₀]
-
-theorem projected_iff (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
-    (hs : ∀ n, ∀ p ∈ A n, p ∈ square) (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    {δ : ℝ} (hd : 0 < δ) (hin : ∀ᶠ n in atTop, cthickening δ Q ⊆ polygon (A n))
-    {q : ℕ → Pt} (hq : ∀ n, q n ∈ Q) {K : Set Pt} (hk : IsCompact K)
-    (i : Test) (u : Pt → ℝ) :
-    TendstoUniformlyOn (fun n => (signals (A n) (q n) i).val) u atTop K ↔
-    TendstoUniformlyOn (fun n => magnified (A n) (q n) i) u atTop K := by
-  have e := same_window hx hs hn hd hin hk
-  exact ⟨fun h => h.congr (e.mono fun n hn => hn _ (hq n) i),
-    fun h => h.congr (e.mono fun n hn => (hn _ (hq n) i).symm)⟩
 
 end
 end BLBC.Sweep.Local.Paper

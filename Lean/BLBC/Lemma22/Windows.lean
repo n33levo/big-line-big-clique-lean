@@ -168,8 +168,6 @@ theorem win_convexRestriction {m j : ℕ} (h : j + m ≤ P.card) (hm : 1 ≤ m) 
 /-- The parameter at which `p` and `q` tie in the sheared order. -/
 def ev (p q : Pt) : ℝ := (p.1 - q.1) / (q.2 - p.2)
 
-lemma ev_comm (p q : Pt) : ev p q = ev q p := by
-  unfold ev; rw [← neg_div_neg_eq]; congr 1 <;> ring
 
 lemma lt_iff_of_lt {p q : Pt} (hd : p.2 < q.2) :
     toLex (sh s p) < toLex (sh s q) ↔ ev p q ≤ s := by
@@ -240,52 +238,6 @@ lemma det2_line {x : ℝ} {p q : Pt} (hne : q.2 ≠ p.2) (h : ev q p = x) :
   simp only [det2, Prod.fst_sub, Prod.snd_sub]
   linear_combination h
 
-lemma rank_le_add {L : ℕ} (hL : LineBound P L) {p : Pt} (hp : p ∈ P) {s s' x : ℝ}
-    (hss : s ≤ s') (hx : ∀ e ∈ events P, s < e → e ≤ s' → e = x) :
-    rank P s p ≤ rank P s' p + L ∧ rank P s' p ≤ rank P s p + L := by
-  have hFl := card_on_line_le hL (Finset.Subset.refl P) (a := p) (u := (x, -1))
-    (by simp [Prod.ext_iff])
-  set Fl := P.filter fun q => det2 (x, -1) (q - p) = 0
-  have key : ∀ q ∈ P, ¬ ((toLex (sh s q) < toLex (sh s p)) ↔
-      (toLex (sh s' q) < toLex (sh s' p))) → q ∈ Fl := by
-    intro q hq hflip
-    obtain ⟨hne, h1, h2⟩ := flip_ev hss hflip
-    have := hx _ (ev_mem_events hq hp hne) h1 h2
-    exact Finset.mem_filter.2 ⟨hq, det2_line hne this⟩
-  constructor
-  · calc rank P s p ≤ ((P.filter fun q => toLex (sh s' q) < toLex (sh s' p)) ∪ Fl).card := by
-          apply Finset.card_le_card
-          intro q hq
-          rw [Finset.mem_filter] at hq
-          by_cases h : toLex (sh s' q) < toLex (sh s' p)
-          · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨hq.1, h⟩)
-          · exact Finset.mem_union_right _ (key q hq.1 fun hh => h (hh.1 hq.2))
-      _ ≤ rank P s' p + Fl.card := Finset.card_union_le _ _
-      _ ≤ rank P s' p + L := by omega
-  · calc rank P s' p ≤ ((P.filter fun q => toLex (sh s q) < toLex (sh s p)) ∪ Fl).card := by
-          apply Finset.card_le_card
-          intro q hq
-          rw [Finset.mem_filter] at hq
-          by_cases h : toLex (sh s q) < toLex (sh s p)
-          · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨hq.1, h⟩)
-          · exact Finset.mem_union_right _ (key q hq.1 fun hh => h (hh.2 hq.2))
-      _ ≤ rank P s p + Fl.card := Finset.card_union_le _ _
-      _ ≤ rank P s p + L := by omega
-
-lemma card_inter_cross {L m j : ℕ} (hL : LineBound P L) (h : j + m ≤ P.card) (hm : 2 * L ≤ m)
-    {s s' x : ℝ} (hss : s ≤ s') (hx : ∀ e ∈ events P, s < e → e ≤ s' → e = x) :
-    m - 2 * L ≤ (win P s m j ∩ win P s' m j).card := by
-  have hc := card_filter_rank (P := P) (s := s) (j + L) (j + m - L) (by omega)
-  have hsub : (P.filter fun p => j + L ≤ rank P s p ∧ rank P s p < j + m - L) ⊆
-      win P s m j ∩ win P s' m j := by
-    intro p hp
-    rw [Finset.mem_filter] at hp
-    obtain ⟨hp, h1, h2⟩ := hp
-    have hd := rank_le_add hL hp hss hx
-    simp only [Finset.mem_inter, win, Finset.mem_filter]
-    refine ⟨⟨hp, ?_, ?_⟩, ⟨hp, ?_, ?_⟩⟩ <;> omega
-  have := Finset.card_le_card hsub
-  omega
 
 lemma card_inter_slide {m j : ℕ} (h : j + 1 + m ≤ P.card) :
     m - 1 ≤ (win P s m j ∩ win P s m (j + 1)).card := by
@@ -302,92 +254,6 @@ lemma card_inter_slide {m j : ℕ} (h : j + 1 + m ≤ P.card) :
 
 /-! ### Connectivity -/
 
-/-- **Connectivity of windows.**  A property of windows that holds for the first window of an
-order below all events and propagates across overlaps of more than `3L` points holds for every
-window of every sheared order. -/
-theorem all_windows {L m : ℕ} (hL : LineBound P L) (hm : 5 * L + 2 ≤ m)
-    (G : Finset Pt → Prop)
-    (hG : ∀ s j s' j', j + m ≤ P.card → j' + m ≤ P.card → G (win P s m j) →
-      3 * L < (win P s m j ∩ win P s' m j').card → G (win P s' m j'))
-    (s₀ : ℝ) (hs₀ : ∀ e ∈ events P, s₀ < e) (h0 : G (win P s₀ m 0)) :
-    ∀ s j, j + m ≤ P.card → G (win P s m j) := by
-  -- sliding within one order
-  have slide : ∀ s, G (win P s m 0) → ∀ j, j + m ≤ P.card → G (win P s m j) := by
-    intro s hs j
-    induction j with
-    | zero => intro _; exact hs
-    | succ j ih =>
-      intro hj
-      refine hG s j s (j + 1) (by omega) hj (ih (by omega)) ?_
-      have := card_inter_slide (P := P) (s := s) (m := m) (j := j) (by omega)
-      omega
-  -- crossing between two orders separated by at most one event
-  have cross : ∀ s s' x, s ≤ s' → (∀ e ∈ events P, s < e → e ≤ s' → e = x) →
-      ((∀ j, j + m ≤ P.card → G (win P s m j)) ↔ (∀ j, j + m ≤ P.card → G (win P s' m j))) := by
-    intro s s' x hss hx
-    constructor
-    · intro hs j hj
-      refine hG s j s' j hj hj (hs j hj) ?_
-      have := card_inter_cross hL hj (by omega) hss hx
-      omega
-    · intro hs j hj
-      refine hG s' j s j hj hj (hs j hj) ?_
-      have := card_inter_cross hL hj (by omega) hss hx
-      rw [Finset.inter_comm] at this
-      omega
-  have base : ∀ j, j + m ≤ P.card → G (win P s₀ m j) := slide s₀ h0
-  -- induction on the number of events `≤ s`
-  suffices H : ∀ n, ∀ s, ((events P).filter (· ≤ s)).card = n →
-      ∀ j, j + m ≤ P.card → G (win P s m j) from fun s => H _ s rfl
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro s hn
-    by_cases hne : ((events P).filter (· ≤ s)).Nonempty
-    · set x := ((events P).filter (· ≤ s)).max' hne with hxdef
-      have hxmem := Finset.max'_mem _ hne
-      rw [← hxdef, Finset.mem_filter] at hxmem
-      set F := (events P).filter (· < x)
-      set s' : ℝ := if h : F.Nonempty then (x + F.max' h) / 2 else x - 1 with hs'
-      have hs'x : s' < x := by
-        rw [hs']; split_ifs with h
-        · have := Finset.max'_mem F h
-          rw [Finset.mem_filter] at this
-          linarith [this.2]
-        · linarith
-      have honly : ∀ e ∈ events P, s' < e → e ≤ s → e = x := by
-        intro e he h1 h2
-        have hle : e ≤ x := Finset.le_max' _ _ (Finset.mem_filter.2 ⟨he, h2⟩)
-        rcases hle.lt_or_eq with hlt | heq
-        · exfalso
-          have heF : e ∈ F := Finset.mem_filter.2 ⟨he, hlt⟩
-          have hF : F.Nonempty := ⟨e, heF⟩
-          have hle' := Finset.le_max' F e heF
-          rw [hs', dite_eq_left_of_eq_true (eq_true hF)] at h1
-          linarith
-        · exact heq
-      have hlt : ((events P).filter (· ≤ s')).card < n := by
-        rw [← hn]
-        apply Finset.card_lt_card
-        refine Finset.ssubset_iff_subset_ne.2 ⟨fun e he => ?_, fun h => ?_⟩
-        · rw [Finset.mem_filter] at he ⊢
-          exact ⟨he.1, he.2.trans (hs'x.le.trans hxmem.2)⟩
-        · have : x ∈ (events P).filter (· ≤ s') := by
-            rw [h]; exact Finset.mem_filter.2 ⟨hxmem.1, hxmem.2⟩
-          rw [Finset.mem_filter] at this
-          linarith [this.2]
-      have := ih _ hlt s' rfl
-      exact (cross s' s x (hs'x.le.trans hxmem.2) honly).1 this
-    · rw [Finset.not_nonempty_iff_eq_empty] at hne
-      have hall : ∀ e ∈ events P, s < e := by
-        intro e he
-        by_contra h
-        rw [not_lt] at h
-        have : e ∈ (events P).filter (· ≤ s) := Finset.mem_filter.2 ⟨he, h⟩
-        rw [hne] at this; simp at this
-      rcases le_total s₀ s with h | h
-      · exact (cross s₀ s 0 h fun e he _ h2 => absurd (hall e he) (not_lt.2 h2)).1 base
-      · exact (cross s s₀ 0 h fun e he h1 h2 => absurd (hs₀ e he) (not_lt.2 h2)).2 base
 
 /-! ### Every pair lies in a window -/
 

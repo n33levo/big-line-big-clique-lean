@@ -39,21 +39,6 @@ lemma law_move (m : ProbabilityMeasure Pt) {P : Finset Pt} (hn : 0 < P.card)
     (m : Measure Pt).map _
   rw [law_map,Measure.map_map (move_cont _ _).measurable (raw_meas _ _ _),raw_translate hn]
 
-theorem stationary (hm : (m : Measure Pt) = centers Q) (hc : IsCompact Q) (hv : 0 < volume Q)
-    (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (ht : Tendsto (fun n => law m (A n) (D n) (v n)) atTop (𝓝 π)) (g : Grid) :
-    MeasurePreserving (shift g) (π : Measure Process) (π : Measure Process) := by
-  let _ := TopologicalSpace.metrizableSpaceMetric Process
-  have h₁ := Second.varying_map ht (fun n => (move_cont (A n).card g).measurable)
-    (shift_cont g).measurable (.of_forall (move_limit hn g))
-  have h₂ := translated_limit hm hc hv (small_move hn g)
-    (fun n => raw_meas (A n) (D n) (v n)) ht
-  have he : π.map (shift g) = π := by
-    refine tendsto_nhds_unique (h₁.congr' ?_) h₂
-    filter_upwards [hn.eventually (eventually_gt_atTop 0)] with n h
-    exact law_move m h (D n) (v n) g
-  exact ⟨(shift_cont g).measurable,congrArg (fun μ : ProbabilityMeasure Process =>
-    (μ : Measure Process)) he⟩
 
 end
 end BLBC.Sweep.Local

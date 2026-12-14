@@ -57,4 +57,3 @@ theorem finite_value (hm : (m : Measure Pt) = centers Q) (hQ : MeasurableSet Q)
 
 end
 end BLBC.Sweep.Local
-

@@ -1,4 +1,5 @@
 import Manuscript.Order
+
 /-! The residue of the free order has exactly d independent coordinates
 in the prime field. Take a maximal ideal only after this specialization. -/
 namespace BLBC.Manuscript.Reduction

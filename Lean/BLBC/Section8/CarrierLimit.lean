@@ -71,4 +71,3 @@ lemma iter_diag {ι : Type} [Countable ι] (f : ℕ × ℕ → ι → ℝ) (a : 
 
 end
 end BLBC.Sweep.Local
-

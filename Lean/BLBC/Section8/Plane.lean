@@ -83,4 +83,3 @@ theorem intensity {ξ : Measure ℝ} [IsProbabilityMeasure ξ] {κ : VelocityKer
 
 end
 end BLBC.Sweep.Local
-

@@ -1,4 +1,4 @@
-import BLBC.Section8.Linear
+import BLBC.Section8.Scales
 import Mathlib.Probability.Kernel.Condexp
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
@@ -20,7 +20,6 @@ instance process_standard : StandardBorelSpace Process := by
   let _ : PolishSpace Process := by infer_instance
   infer_instance
 
-lemma detail_countable : SecondCountableTopology C(Details,ℝ) := by infer_instance
 
 def detail (ω : Process) (k : ℕ) : Details := (atSlot ω 0 k).2
 
@@ -85,4 +84,3 @@ lemma bind_finite {ν : Measure Process} (hi : Integrable population ν) :
 
 end
 end BLBC.Sweep.Local
-

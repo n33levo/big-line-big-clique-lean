@@ -60,4 +60,3 @@ lemma bracket_product (hξ : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1)
 
 end
 end BLBC.Sweep.Local
-

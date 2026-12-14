@@ -72,12 +72,6 @@ theorem physical_sum (hs : ∀ p ∈ P, p ∈ square) (D : SimpleGraph Pt) (w : 
   simp_rw [cell_sum hs D w q _ F]
   exact collapse_cells P q _ (fun i h => hR _ h)
 
-theorem physical_lintegral (hs : ∀ p ∈ P, p ∈ square) (D : SimpleGraph Pt) (w : Pt → Pt)
-    (q : Pt) {F : Marked → ℝ≥0∞} {R : ℝ} (hR : ∀ z, R < ‖z.1‖ → F z = 0) :
-    (∫⁻ z, F z ∂counting (raw P D w q)) = ∑ i ∈ pairs P, F (physical P D w q i) := by
-  rw [lintegral_on (valid_raw _ _ _ _) hR]
-  simp_rw [cell_sum hs D w q _ F]
-  exact collapse_cells P q _ (fun i h => hR _ h)
 
 end
 end BLBC.Sweep.Local

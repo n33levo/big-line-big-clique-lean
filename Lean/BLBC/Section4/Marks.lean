@@ -38,12 +38,6 @@ lemma middle_spec (h : p ∈ hidden P) :
   rw [middle,dite_eq_left hn]
   exact hn.choose_spec
 
-lemma triple_strict (h : p ∈ hidden P) :
-    R P p.1 < R P (middle P p) ∧ R P (middle P p) < R P p.2 := by
-  obtain ⟨hi,_,hx⟩ := mem_pairs.mp (mem_filter.mp h).1
-  obtain ⟨hk,hk'⟩ := middle_spec h
-  obtain ⟨h₁,h₂,-⟩ := blocker hx hk'
-  exact ⟨R_strict hi h₁,R_strict hk h₂⟩
 
 lemma side_mem (left : Bool) (h : p ∈ hidden P) : side P left p ∈ pairs P := by
   obtain ⟨hi,hj,hx⟩ := mem_pairs.mp (mem_filter.mp h).1

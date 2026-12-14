@@ -1,4 +1,5 @@
 import Paper.Ramps
+
 /-! Identify the discontinuous weighted integral at each fixed radius
 and squeeze its large-radius limit by continuous mark tests. -/
 namespace BLBC.Sweep.Local.Paper
@@ -25,8 +26,6 @@ def high (S : Set Pt) (B j : ℕ) := probe (upper S j) (lower S j) B
 def Z (S : Set Pt) (B : ℕ) (hr : 0 < R) (ω : Process) :=
   liminf (fun j => deficitAt (low S B j) hr ω) atTop
 
-lemma Z_meas (S B) (hr : 0 < R) : Measurable (Z S B hr) :=
-  Measurable.liminf (fun j => deficit_measurable (low S B j) hr)
 
 lemma Z_exact (hw : validLists ω) (he : clearAt π ω S) (B : ℕ) (hr : 0 < R) :
     Tendsto (fun j => deficitAt (low S B j) hr ω) atTop

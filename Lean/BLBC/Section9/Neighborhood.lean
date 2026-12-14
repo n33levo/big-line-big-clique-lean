@@ -60,4 +60,3 @@ theorem changes_card (hx : InjOn Prod.fst (P : Set Pt)) (hn : 2 ≤ P.card)
 
 end
 end BLBC.Sweep.Layers
-

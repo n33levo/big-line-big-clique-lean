@@ -1,4 +1,5 @@
 import Manuscript.SmoothSpan
+
 /-! §14. Orthogonal tests under the vertical convolution. The two test
 conditions are the integrals against 1 and x. Work with all integrable
 tests, which include the Hilbert space on a probability space. -/
@@ -46,45 +47,6 @@ lemma integral_test_zero {h U V : ℝ → ℝ}
       h₀,h₁,zero_mul,zero_mul,add_zero]
   simp only [he,integral_zero]
 
-theorem orthogonal_convolution (hf : Measurable f) (hw : Measurable w)
-    (hc : ∀ᵐ x ∂ξ, Column f w x) (ha : a ∈ inner n) :
-    ∀ᵐ c ∂(volume : Measure ℝ), c ∈ slopes n →
-      ∀ h : ℝ → ℝ, Integrable h ξ → (∫ x, h x ∂ξ) = 0 → (∫ x, h x*x ∂ξ) = 0 →
-        (∫ x, h x * moving w n x a c ∂ξ) = 0 := by
-  filter_upwards [simultaneous_slices hf hw hc] with c sc hd h hh h₀ h₁
-  have hs := (ready_ae hw hc).and sc
-  obtain ⟨u,hu,su⟩ := hs.exists
-  obtain ⟨v,⟨hv,sv⟩,hne⟩ := (hs.and (other u)).exists
-  let T := fun x => testing w n x a c
-  let U := fun t => intercept u v (T u t) (T v t)
-  let V := fun t => gradient u v (T u t) (T v t)
-  have iu : Integrable (T u) := hu.testing_int _ _ _
-  have iv : Integrable (T v) := hv.testing_int _ _ _
-  have hU : Integrable U := ((iu.const_mul v).sub (iv.const_mul u)).div_const _
-  have hV : Integrable V := (iv.sub iu).div_const _
-  have hX : Integrable (fun x => h x*x) ξ := by
-    apply hh.norm.mono' (hh.aestronglyMeasurable.mul measurable_id.aestronglyMeasurable)
-    filter_upwards [hc] with x h'
-    change ‖h x*x‖ ≤ ‖h x‖
-    rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_mul]
-    exact mul_le_of_le_one_right (abs_nonneg _) (abs_unit h'.1)
-  rw [← integral_test_zero hh hX h₀ h₁ hU hV]
-  apply integral_congr_ae
-  filter_upwards [hs] with x hx
-  rw [← hx.1.integral_test,← integral_const_mul]
-  apply integral_congr_ae
-  filter_upwards [test_eq hx.1.1.1 ha hd hx.2,test_eq hu.1.1 ha hd su,
-      test_eq hv.1.1 ha hd sv] with t ex eu ev
-  change h x * T x t = h x * U t + _ * V t
-  have e : (v-u)*T x t = (v-x)*T u t + (x-u)*T v t := by
-    unfold T
-    rw [ex,eu,ev]
-    unfold lineHeight
-    ring
-  have h' : T x t = U t + x * V t :=
-    interpolate (G := fun z k => T z k) hne.symm (c := t) e
-  rw [h']
-  ring
 
 end
 end BLBC.Sweep.Fields.Manuscript

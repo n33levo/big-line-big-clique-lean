@@ -1,4 +1,5 @@
 import Manuscript.Gradients
+
 /-! Page 11. For smooth fields the mixed terms cancel identically.
 Integrate the remaining divergence against the compactly supported test. -/
 namespace BLBC.Sweep.Jacobian.Manuscript

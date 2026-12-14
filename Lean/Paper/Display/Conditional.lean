@@ -75,22 +75,6 @@ theorem restricted_mean (hQ : MeasurableSet Q) (ha : Local.average π = target Q
   rw [Measure.bind_apply hv (componentPairs_meas π).aemeasurable,smul_apply,smul_eq_mul]
   exact h
 
-/-- Equation (11.6). Integrate over any centre event, including null
-events. The symmetric measure is the weighted tensor square of the
-component base measure by symmetric_gap. -/
-theorem equation_11_6 (hQ : MeasurableSet Q) (ha : Local.average π = target Q (pairLaw ξ κ))
-    (hξ : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) {S : Set Pt} (hs : MeasurableSet S) :
-    ((π : Measure Process).restrict (Prod.fst ⁻¹' S)).bind
-      (fun ω => symmetric (componentPairs π ω)) =
-      Local.centers Q S • (intensityScale ξ • ξ.prod ξ) := by
-  rw [symmetric_bind (componentPairs_meas π), restricted_mean hQ ha hξ hs,
-    ← symmetric_gap ξ (intensityScale ξ)]
-  simp only [symmetric,divided,withDensity_smul_measure,Measure.map_smul _ measurable_swap.aemeasurable,
-    smul_add]
 
 end
 end BLBC.Sweep.Layers.Paper
-
-#print axioms BLBC.Sweep.Layers.Paper.equation_11_1
-#print axioms BLBC.Sweep.Layers.Paper.restricted_mean
-#print axioms BLBC.Sweep.Layers.Paper.equation_11_6

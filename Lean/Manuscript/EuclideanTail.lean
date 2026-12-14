@@ -1,5 +1,6 @@
 import Manuscript.EuclideanCount
 import Manuscript.Tightness
+
 /-! Absolute constants in the Euclidean form of Lemma 8.2. The threshold
 for the thin strips can shrink by a factor of two on changing the unit
 normal. Every Euclidean tube is contained in the corresponding product tube. -/

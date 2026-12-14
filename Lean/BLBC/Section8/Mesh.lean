@@ -76,4 +76,3 @@ theorem upper_mesh (hf : Continuous F) (hs : HasCompactSupport F)
 
 end
 end BLBC.Sweep.Local
-

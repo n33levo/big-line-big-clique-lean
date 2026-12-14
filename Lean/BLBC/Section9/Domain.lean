@@ -18,19 +18,6 @@ open ProbabilityTheory
 variable {ξ : Measure ℝ} [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
   {κ : VelocityKernel} [IsMarkovKernel κ] {Q : Set Pt} {π : ProbabilityMeasure Process}
 
-lemma fits_on_region (hξ : ∀ᵐ t ∂ξ, t ∈ Icc (0:ℝ) 1)
-    (hc : (π : Measure Process).map Prod.fst = Local.centers Q) (hQ : IsCompact Q)
-    (ha : Local.average π = target Q (pairLaw ξ κ))
-    (hp : ∀ᵐ ω ∂(π : Measure Process), pairCount (component π ω) = gapProduct ξ (intensityScale ξ)
-      ∧ OnLine ξ ω (component π ω)) :
-    ∀ᵐ q ∂volume.restrict Q, Fits ξ κ (inverse ξ q) := by
-  have h : ∀ᵐ q ∂Local.centers Q, Fits ξ κ (inverse ξ q) := by
-    rw [← hc]
-    apply (ae_map_iff measurable_fst.aemeasurable
-      ((fits_meas ξ κ).preimage (show Measurable (inverse ξ) by unfold inverse; fun_prop))).mpr
-    filter_upwards [transfer_law hξ hc hQ.measurableSet ha hp] with ω hω
-    exact fits_of_model hω.choose_spec
-  exact (Measure.ae_ennreal_smul_measure_iff (ENNReal.inv_ne_zero.mpr hQ.measure_lt_top.ne)).mp h
 
 lemma cover_open {P : Pt → Prop} {U : Set Pt} (hu : IsOpen U)
     (h : ∀ Q : Set Pt, IsCompact Q → 0 < volume Q → Convex ℝ Q → Q ⊆ U →
@@ -77,18 +64,6 @@ def AffineLaw (ξ : Measure ℝ) (κ : VelocityKernel) (f : Pt → Pt) :=
   ∀ᵐ p ∂(volume : Measure Pt), p ∈ domain →
     ∀ᵐ x ∂ξ, ∀ᵐ w ∂κ (x,line p x), transverse p.2 w = lineHeight (f p) x
 
-omit [NullSingletonClass ξ] in
-lemma affine_law (hd : 0 < detA ξ)
-    (h : ∀ Q : Set Pt, IsCompact Q → 0 < volume Q → Convex ℝ Q → Q ⊆ linear ξ '' domain →
-      ∀ᵐ q ∂volume.restrict Q, Fits ξ κ (inverse ξ q)) :
-    AffineLaw ξ κ (coefficients ξ κ) := by
-  filter_upwards [linear_ae hd (cover_open (region_open hd) h)] with p hp
-  intro hdom
-  have ht := hp (Set.mem_image_of_mem _ hdom)
-  rw [inverse_left hd] at ht
-  have he := ae_of_ae_map (project_meas p).aemeasurable ht
-  exact Measure.ae_ae_of_ae_compProd (μ := ξ) (κ := lineKernel κ p) he
 
 end
 end BLBC.Sweep.Layers
-

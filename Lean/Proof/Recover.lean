@@ -1,5 +1,5 @@
 import BLBC.Section8.InvariantGradient
-import BLBC.Section8.Scale
+import BLBC.Section8.Determination
 
 /-! Recover the probability m by the operation in the last paragraph
 of Lemma 11.3. No measurable choice of the three columns is used. -/

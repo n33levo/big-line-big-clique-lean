@@ -1,5 +1,6 @@
 import Submission.Atoms
 import BLBC.Section5.Main
+
 /-! Both invocations of the general Lemma 6.2 use the nonzero pair
 measure obtained from the gap integral. -/
 namespace BLBC.Sweep.Paper

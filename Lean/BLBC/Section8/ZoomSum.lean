@@ -85,4 +85,3 @@ theorem zoom_sum (hn : 2 ≤ P.card) (hR : 0 < R) {φ : Pt → ℝ} (hc : Contin
 
 end
 end BLBC.Sweep.Local
-

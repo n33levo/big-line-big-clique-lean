@@ -1,4 +1,5 @@
 import Manuscript.Polar
+
 /-! From the determinant on rectangles to the density on increasing
 pairs. The two independent sets supply coordinates even when the
 rectangle presentation does not assume additivity of its witness. -/

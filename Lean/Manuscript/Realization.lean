@@ -1,6 +1,6 @@
 import Manuscript.Skorokhod
 import BLBC.Section8.Observable
-import BLBC.Section8.Realization
+import BLBC.Section8.Process
 
 /-! §10.1. Simultaneous realization on a fixed probability space.
 Every sampled process is on the specified graph at its sampled centre. -/
@@ -59,23 +59,6 @@ theorem coupled (hc : IsCompact Q) (hm : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q)
     ae_all_iff.mpr (fun n => (hmp n).quasiMeasurePreserving.ae hm)] with z hz hr hl hu
   exact ⟨hz,hu,hl.congr' (.of_forall fun n => (hr n).symm)⟩
 
-theorem support_realization (hc : IsCompact Q) (hv : 0 < volume Q)
-    (A : ℕ → Finset Pt) (D : ℕ → SimpleGraph Pt) (v : ℕ → Pt → Pt) :
-    ∃ (m : ProbabilityMeasure Pt) (π : ProbabilityMeasure Process) (φ : ℕ → ℕ),
-      (m : Measure Pt) = centers Q ∧ StrictMono φ ∧
-      Tendsto (fun n => law m (A (φ n)) (D (φ n)) (v (φ n))) atTop (𝓝 π) ∧
-      π.map Prod.fst = m ∧
-      ∀ᵐ ω ∂(π : Measure Process), ω.1 ∈ Q ∧
-        ∃ (j : ℕ → ℕ) (q : ℕ → Pt), Tendsto j atTop atTop ∧ (∀ n, q n ∈ Q) ∧
-          Tendsto (fun n => raw (A (φ (j n))) (D (φ (j n))) (v (φ (j n))) (q n)) atTop (𝓝 ω) := by
-  let m : ProbabilityMeasure Pt := ⟨centers Q,centers_prob hc hv⟩
-  have hm : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q := centers_mem hc
-  obtain ⟨π,φ,hφ,ht,he⟩ := joint_subseq hc hm A D v
-  obtain ⟨j,q,hj,_,h⟩ := coupled (A := A ∘ φ) (D := D ∘ φ) (v := v ∘ φ) hc hm ht he
-  refine ⟨m,π,φ,rfl,hφ,ht,he,?_⟩
-  filter_upwards [Measure.ae_ae_of_ae_prod h] with ω hω
-  obtain ⟨u,hu,hq,hl⟩ := hω.exists
-  exact ⟨hu,j,(fun n => q n (ω,u)),hj.tendsto_atTop,hq,hl⟩
 
 end
 end BLBC.Sweep.Local.Manuscript

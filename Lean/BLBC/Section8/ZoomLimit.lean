@@ -66,4 +66,3 @@ theorem local_error (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
 
 end
 end BLBC.Sweep.Local
-

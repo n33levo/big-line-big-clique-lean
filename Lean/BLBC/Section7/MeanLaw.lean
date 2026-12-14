@@ -67,26 +67,6 @@ theorem mean_law (he : (ν : Measure Pt) = ξ.prod unitVolume)
   exact restrict_limit (pairs_limit he hf hξ hn ha hw hx) (over_meas hQ.measurableSet)
     (null_boundary hj hξ hQ hc hs)
 
-theorem interior_mean (he : (ν : Measure Pt) = ξ.prod unitVolume)
-    (hj : (ξ.prod unitVolume) ⊗ₘ κ = (μ : Measure Label))
-    (hξ : ∀ᵐ x ∂ξ, x ∈ Icc (0:ℝ) 1) (hn : Tendsto (fun n => (A n).card) atTop atTop)
-    (ha : Tendsto (fun n => empirical (A n) id) atTop (𝓝 ν))
-    (hw : Tendsto (fun n => joint (A n) (v n)) atTop (𝓝 μ))
-    (hx : ∀ n, InjOn Prod.fst (A n : Set Pt))
-    (F : PairData →ᵇ ℝ) (hs : InteriorTest ξ F) :
-    Tendsto (fun n => ∫ z, F z ∂(empiricalPairs (A n) (v n) : Measure PairData)) atTop
-      (𝓝 (∫ z, F z ∂pairLaw ξ κ)) := by
-  have hf : (μ : Measure Label).fst = ξ.prod unitVolume := by
-    rw [← hj,Measure.fst_compProd]
-  have ht := FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp
-    (pairs_limit he hf hξ hn ha hw hx) F
-  have he' : ∀ z ∉ over (linear ξ '' domain), F z = 0 := fun _ h => hs _ h _
-  have hlim : (∫ z, F z ∂push ξ (μ : Measure Label)) = ∫ z, F z ∂pairLaw ξ κ := by
-    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero he',
-      law_restrict hj hξ (region_open (det_pos hξ)).measurableSet (Subset.refl _),
-      setIntegral_eq_integral_of_forall_compl_eq_zero he']
-  rw [← hlim]
-  exact ht
 
 end
 end BLBC.Sweep.Second

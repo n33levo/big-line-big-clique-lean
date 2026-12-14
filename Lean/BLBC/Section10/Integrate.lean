@@ -73,4 +73,3 @@ theorem projective_on_inner (h : Shape S n U V P Q R T) (hi : Identities n P Q R
 
 end
 end BLBC.Sweep.Fields
-

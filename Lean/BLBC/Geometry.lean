@@ -34,8 +34,6 @@ theorem mem_openSegment_iff' {p q r : Pt} :
 theorem Visible.symm {P : Finset Pt} {p q : Pt} (h : Visible P p q) : Visible P q p :=
   fun r hr hrs => h r hr (by rwa [openSegment_symm])
 
-theorem visible_comm {P : Finset Pt} {p q : Pt} : Visible P p q ↔ Visible P q p :=
-  ⟨Visible.symm, Visible.symm⟩
 
 /-! ### Monotonicity of the hypotheses -/
 
@@ -57,10 +55,6 @@ theorem BlockerClosed.visible {P Q : Finset Pt} (hQ : BlockerClosed P Q) {p q : 
     (hp : p ∈ Q) (hq : q ∈ Q) (hv : Visible Q p q) : Visible P p q :=
   fun r hr hrs => hv r (hQ.2 p hp q hq r hr hrs) hrs
 
-theorem BlockerClosed.trans {P Q R : Finset Pt} (hQ : BlockerClosed P Q)
-    (hR : BlockerClosed Q R) : BlockerClosed P R :=
-  ⟨hR.1.trans hQ.1, fun p hp q hq r hr hrs =>
-    hR.2 p hp q hq r (hQ.2 p (hR.1 hp) q (hR.1 hq) r hr hrs) hrs⟩
 
 theorem blockerClosed_self (P : Finset Pt) : BlockerClosed P P :=
   ⟨subset_rfl, fun _ _ _ _ _ hr _ => hr⟩
@@ -237,8 +231,6 @@ theorem det2_smul_left (u v : Pt) (r : ℝ) : det2 (r • u) v = r * det2 u v :=
 theorem det2_sub_right (u v w : Pt) : det2 u (v - w) = det2 u v - det2 u w := by
   unfold det2; simp only [Prod.fst_sub, Prod.snd_sub]; ring
 
-theorem det2_add_right (u v w : Pt) : det2 u (v + w) = det2 u v + det2 u w := by
-  unfold det2; simp only [Prod.fst_add, Prod.snd_add]; ring
 
 theorem det2_neg_right (u v : Pt) : det2 u (-v) = -det2 u v := by
   unfold det2; simp only [Prod.fst_neg, Prod.snd_neg]; ring

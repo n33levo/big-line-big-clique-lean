@@ -136,32 +136,8 @@ theorem exists_visible_partners {P : Finset Pt} {L : ℕ} (hL : LineBound P L) {
     rw [Finset.card_insert_of_notMem hpF] at hle
     omega
 
-/-- **Base case `k = 2`.** -/
-theorem thmBound_two (L Δ : ℕ) : ThmBound L 2 Δ (Δ * (L - 1) + 2) := by
-  intro P Del hcard hL hD
-  obtain ⟨p, hp⟩ : P.Nonempty := Finset.card_pos.1 (by omega)
-  obtain ⟨V, hVsub, hVvis, hVcard⟩ := exists_visible_partners hL hp
-  have hcardErase : (P.erase p).card = P.card - 1 := Finset.card_erase_of_mem hp
-  by_cases hall : ∀ v ∈ V, Del.Adj p v
-  · exfalso
-    have hVΔ : V.card ≤ Δ := hD p hp V (hVsub.trans (Finset.erase_subset p P)) hall
-    have h1 : (L - 1) * V.card ≤ (L - 1) * Δ := Nat.mul_le_mul_left _ hVΔ
-    have h2 : (L - 1) * Δ = Δ * (L - 1) := Nat.mul_comm _ _
-    omega
-  · push Not at hall
-    obtain ⟨v, hvV, hvDel⟩ := hall
-    have hvP : v ∈ P.erase p := hVsub hvV
-    have hvp : v ≠ p := (Finset.mem_erase.1 hvP).1
-    refine ⟨insert p {v}, ?_, ?_⟩
-    · refine (isSurvivingClique_singleton Del (Finset.mem_of_mem_erase hvP)).insert hp ?_
-      intro q hq
-      rw [Finset.mem_singleton] at hq
-      subst hq
-      exact ⟨hVvis q hvV, hvDel⟩
-    · rw [Finset.card_insert_of_notMem (by simpa using hvp.symm), Finset.card_singleton]
 
 theorem pred_zero : Pred 0 := fun L Δ => ⟨0, thmBound_zero L Δ⟩
 theorem pred_one : Pred 1 := fun L Δ => ⟨1, thmBound_one L Δ⟩
-theorem pred_two : Pred 2 := fun L Δ => ⟨Δ * (L - 1) + 2, thmBound_two L Δ⟩
 
 end BLBC

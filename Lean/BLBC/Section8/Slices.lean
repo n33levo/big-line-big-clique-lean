@@ -100,4 +100,3 @@ lemma slice_prod (ν : Measure Details) [IsFiniteMeasure ν] (d : ℕ) (g : Grid
 
 end
 end BLBC.Sweep.Local
-

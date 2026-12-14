@@ -45,20 +45,6 @@ theorem interval_of_angles (P : Finset Pt) (s : ℝ) :
   have h' := hg hp hq he.1
   exact he.2.ne (congrArg (fun p => (sh u p).2) h')
 
-/-- Conversely every generic angle of the open half-turn occurs. -/
-theorem angle_order (P : Finset Pt) (θ : ℝ) (h : -(Real.pi/2) < θ) (h' : θ < Real.pi/2)
-    (hg : Set.InjOn (projection θ) (P : Set Pt)) : Rotates P (Real.tan θ) θ := by
-  refine ⟨hg,?_⟩
-  intro p hp q hq
-  have he := rotate (Real.tan θ) p q
-  rw [Real.arctan_tan h h'] at he
-  rw [he, Prod.Lex.toLex_lt_toLex]
-  refine or_iff_left (fun hh => ?_)
-  have he' := rotate (Real.tan θ) q p
-  rw [Real.arctan_tan h h'] at he'
-  have e := hg hp hq (le_antisymm (le_of_not_gt (fun a => (he'.mp a).ne hh.1.symm))
-      (le_of_not_gt (fun a => (he.mp a).ne hh.1)))
-  exact hh.2.ne (congrArg (fun p => (sh (Real.tan θ) p).2) e)
 
 /-- The interval really is a strip of a generic orthogonal projection. -/
 theorem strip {P : Finset Pt} {s : ℝ} {m j : ℕ} (h : j + m ≤ P.card) (hm : 1 ≤ m) :

@@ -84,4 +84,3 @@ lemma observe_raw {P : Finset Pt} (hs : ∀ p ∈ P, p ∈ square)
 
 end
 end BLBC.Sweep.Local
-

@@ -19,18 +19,6 @@ lemma symmetric_meas : Measurable symmetric := by
   exact (Measure.measurable_lintegral ((show Measurable (fun x => (positiveGap x)⁻¹) from positiveGap_meas.inv).indicator hs)).add
     (Measure.measurable_lintegral ((show Measurable (fun x => (positiveGap x)⁻¹) from positiveGap_meas.inv).indicator (measurable_swap hs)))
 
-lemma symmetric_bind (hp : Measurable P) :
-    π.bind (fun ω => symmetric (P ω)) = symmetric (π.bind P) := by
-  ext S hs
-  have h : Measurable (fun ω => symmetric (P ω)) := symmetric_meas.comp hp
-  rw [Measure.bind_apply hs h.aemeasurable]
-  simp_rw [symmetric_apply _ hs,← lintegral_indicator hs,← lintegral_indicator (measurable_swap hs)]
-  rw [lintegral_add_left (f := fun ω => ∫⁻ p, S.indicator (fun x => (positiveGap x)⁻¹) p ∂P ω)
-      ((Measure.measurable_lintegral
-        ((show Measurable (fun x => (positiveGap x)⁻¹) from positiveGap_meas.inv).indicator hs)).comp hp),
-    Measure.lintegral_bind hp.aemeasurable ((show Measurable (fun x => (positiveGap x)⁻¹) from positiveGap_meas.inv).indicator hs).aemeasurable,
-    Measure.lintegral_bind hp.aemeasurable
-      ((show Measurable (fun x => (positiveGap x)⁻¹) from positiveGap_meas.inv).indicator (measurable_swap hs)).aemeasurable]
 
 lemma real_bind (hp : Measurable P) [IsFiniteMeasure (π.bind P)]
     {S : Set Pt} (hs : MeasurableSet S) :
@@ -44,4 +32,3 @@ lemma real_bind (hp : Measurable P) [IsFiniteMeasure (π.bind P)]
 
 end
 end BLBC.Sweep.Local
-

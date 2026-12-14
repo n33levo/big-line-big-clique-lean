@@ -1,4 +1,5 @@
 import Paper.Nested
+
 /-! Lemma 13.2, equation (13.1) and the nested-interval argument. -/
 namespace BLBC.Sweep.Layers.Paper
 open Classical MeasureTheory Filter Topology Set Metric Finset

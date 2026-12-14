@@ -57,4 +57,3 @@ lemma Ready.converges (hx : Ready f w x) :
 
 end
 end BLBC.Sweep.Fields
-

@@ -1,4 +1,5 @@
 import Manuscript.EuclideanTail
+
 /-! §§8.2–8.3. Tightness and exclusion of a projective graph for the
 Euclidean quantile, for every permitted η. -/
 namespace BLBC.Sweep.Manuscript.Euclidean

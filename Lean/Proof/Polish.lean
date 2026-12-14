@@ -2,6 +2,7 @@ import Proof.RadonPolish
 import Proof.Position
 import Proof.Tight
 import Mathlib.Topology.MetricSpace.Polish
+
 namespace BLBC.Sweep.Local.AsWritten
 open Classical MeasureTheory Filter Topology Set Metric Finset
 open scoped ENNReal NNReal

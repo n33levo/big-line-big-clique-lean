@@ -1,4 +1,4 @@
-import BLBC.Section9.TransferLaw
+import BLBC.Section9.Variance
 
 /-!
 # Measurable coefficients obtained by interpolation of iid samples
@@ -32,13 +32,6 @@ def projKernel (ξ : Measure ℝ) [IsProbabilityMeasure ξ]
 instance : IsMarkovKernel (projKernel ξ κ) :=
   ⟨fun p => (inferInstance : IsProbabilityMeasure (original ξ κ p))⟩
 
-lemma coefficients_meas (ξ : Measure ℝ) [IsProbabilityMeasure ξ] (κ : VelocityKernel)
-    [IsMarkovKernel κ] : Measurable (coefficients ξ κ) := by
-  have hf : Measurable fit := by unfold fit through; fun_prop
-  have h := StronglyMeasurable.integral_kernel (κ := projKernel ξ κ ×ₖ projKernel ξ κ)
-    hf.stronglyMeasurable
-  simp_rw [Kernel.prod_apply] at h
-  exact h.measurable
 
 lemma measurable_kernel_ae {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {k : Kernel X Y} [IsSFiniteKernel k] {P : X → Y → Prop}
@@ -47,13 +40,6 @@ lemma measurable_kernel_ae {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
   exact measurableSet_eq_fun (Kernel.measurable_kernel_prodMk_left (κ := k) hp.compl)
     measurable_const
 
-lemma fits_meas (ξ : Measure ℝ) [IsProbabilityMeasure ξ] (κ : VelocityKernel)
-    [IsMarkovKernel κ] : MeasurableSet {p | Fits ξ κ p} := by
-  apply measurable_kernel_ae (k := projKernel ξ κ)
-    (P := fun p z => z.2 = lineHeight (coefficients ξ κ p) z.1)
-  exact measurableSet_eq_fun measurable_snd.snd
-    ((((coefficients_meas ξ κ).comp measurable_fst).fst.mul measurable_snd.fst).add
-      ((coefficients_meas ξ κ).comp measurable_fst).snd)
 
 lemma on_model (ξ : Measure ℝ) (a : Pt) :
     ∀ᵐ z ∂model ξ a, z.2 = lineHeight a z.1 := by
@@ -61,22 +47,6 @@ lemma on_model (ξ : Measure ℝ) (a : Pt) :
     (measurableSet_eq_fun measurable_snd (by unfold lineHeight; fun_prop))).mpr
       (ae_of_all _ (fun _ => rfl))
 
-omit [IsMarkovKernel κ] in
-lemma fits_of_model {p a : Pt} (he : original ξ κ p = model ξ a) : Fits ξ κ p := by
-  have hm := on_model ξ a
-  have hf : fit =ᵐ[(model ξ a).prod (model ξ a)] fun _ => a := by
-    filter_upwards [independent_x (model_fst ξ a),Measure.quasiMeasurePreserving_fst.ae hm,
-      Measure.quasiMeasurePreserving_snd.ae hm] with z h h₁ h₂
-    have hd := sub_ne_zero.mpr h.symm
-    unfold fit
-    rw [h₁,h₂]
-    ext <;> simp only [through,lineHeight] <;> field_simp <;> ring
-  have hc : coefficients ξ κ p = a := by
-    rw [coefficients,he,integral_congr_ae hf]
-    simp
-  unfold Fits
-  rwa [hc,he]
 
 end
 end BLBC.Sweep.Layers
-

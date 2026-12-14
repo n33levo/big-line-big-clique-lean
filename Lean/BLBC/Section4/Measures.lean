@@ -53,14 +53,6 @@ lemma scaled_integral (μ : FiniteMeasure PairMark) (g : PairMark → ℝ) (k : 
     (∫ x, g x ∂((k:ℝ≥0) • (μ : Measure PairMark))) = k * ∫ x, g x ∂μ := by
   rw [integral_smul_nnreal_measure,NNReal.smul_def,smul_eq_mul,NNReal.coe_natCast]
 
-theorem projections (hL : LineBound P L) :
-    (T P).map ends = H P ∧ (H P : Measure PairMark) ≤ M P ∧
-    ∀ b, ((T P).map (adj b) : Measure PairMark) ≤ (L:ℝ≥0) • (M P : Measure PairMark) := by
-  refine ⟨T_ends P,measure_le_tests fun f hf _ => H_test P _ hf,fun b => ?_⟩
-  apply measure_le_tests
-  intro f hf _
-  rw [scaled_integral]
-  exact adj_test hL b f hf
 
 lemma sample_bound {E : Type} [MetricSpace E] [MeasurableSpace E] [BorelSpace E]
     (f : Pt × Pt → E) {S : Finset (Pt × Pt)} (hs : S ⊆ pairs P) :

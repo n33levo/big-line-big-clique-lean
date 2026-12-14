@@ -83,4 +83,3 @@ lemma blow_slopes (hn : 2 ≤ P.card) (hR : 0 < R)
 
 end
 end BLBC.Sweep.Local
-

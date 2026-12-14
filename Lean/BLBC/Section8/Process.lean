@@ -61,14 +61,6 @@ lemma law_center (m : ProbabilityMeasure Pt) (P : Finset Pt) (D : SimpleGraph Pt
 variable {m : ProbabilityMeasure Pt} {Q : Set Pt} {A : ℕ → Finset Pt}
   {D : ℕ → SimpleGraph Pt} {v : ℕ → Pt → Pt}
 
-lemma signal_formula (i : Test) {P : Finset Pt}
-    (hx : InjOn Prod.fst (P : Set Pt)) (hs : ∀ p ∈ P, p ∈ square) (hn : 2 ≤ P.card)
-    {q z : Pt} (hq : q ∈ Second.polygon P) (hz : atOffset P.card q z ∈ Second.polygon P) :
-    (signals P q i).val z = (P.card:ℝ) * (Second.potential P (test i) (atOffset P.card q z)
-        - Second.potential P (test i) q) := by
-  have he := (extension_exists P i).choose_spec.2 hx hs hn
-  rw [he hz,he hq]
-  rfl
 
 lemma law_support (hc : IsCompact Q) (hm : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q) (P : Finset Pt)
     (D : SimpleGraph Pt) (w : Pt → Pt) : law m P D w (allowed Q)ᶜ = 0 := by
@@ -76,20 +68,6 @@ lemma law_support (hc : IsCompact Q) (hm : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q
     Measure.map_apply (raw_meas _ _ _) (allowed_compact hc).measurableSet.compl]
   exact measure_eq_zero_iff_ae_notMem.mpr (hm.mono fun q hq hn => hn ⟨hq,mem_univ _⟩)
 
-theorem joint_subseq (hc : IsCompact Q) (hm : ∀ᵐ q ∂(m : Measure Pt), q ∈ Q)
-    (A : ℕ → Finset Pt) (D : ℕ → SimpleGraph Pt) (v : ℕ → Pt → Pt) :
-    ∃ (π : ProbabilityMeasure Process) (φ : ℕ → ℕ), StrictMono φ ∧
-      Tendsto (fun n => law m (A (φ n)) (D (φ n)) (v (φ n))) atTop (𝓝 π) ∧
-      π.map Prod.fst = m := by
-  let _ := TopologicalSpace.metrizableSpaceMetric Process
-  have hk := isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
-    (u := fun _ => 0) (K := fun _ => allowed Q) tendsto_const_nhds
-    (fun _ => allowed_compact hc) (.inl inferInstance)
-  obtain ⟨π,_,φ,hφ,ht⟩ := hk.tendsto_subseq (x := fun n => law m (A n) (D n) (v n))
-    (fun _ _ => (law_support hc hm _ _ _).le)
-  have hpr := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ ht continuous_fst
-  simp only [Function.comp_apply,law_center] at hpr
-  exact ⟨π,φ,hφ,ht,tendsto_nhds_unique hpr tendsto_const_nhds⟩
 
 end
 end BLBC.Sweep.Local

@@ -1,4 +1,5 @@
 import BLBC.Section10.Closure
+
 /-! Page 31. The exceptional slopes of an entire positive-mass interval. -/
 namespace BLBC.Sweep.Fields.Manuscript
 open Classical MeasureTheory Filter Topology Set Metric

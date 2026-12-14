@@ -61,4 +61,3 @@ lemma unpack_cont {b : CompactMark} (hb : ordinary b) : ContinuousAt unpack b :=
 
 end
 end BLBC.Sweep.Layers
-

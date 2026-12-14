@@ -79,25 +79,6 @@ lemma finite_support (h : ∀ z ∈ μ.support, ∃ n : ℕ, 0 < n ∧ μ {z} = 
 variable {ω : Process} {A : ℕ → Finset Pt} {D : ℕ → SimpleGraph Pt}
     {v : ℕ → Pt → Pt} {q : ℕ → Pt}
 
-theorem shrinking_balls (hw : validLists ω)
-    (ht : Tendsto (fun n => raw (A n) (D n) (v n) (q n)) atTop (𝓝 ω)) :
-    (∀ z ∈ (counting ω).support, ∃ n : ℕ, 0 < n ∧ counting ω {z} = n) ∧
-    ∀ s, IsCompact s → ((counting ω).support ∩ s).Finite := by
-  let _ := TopologicalSpace.metrizableSpaceMetric Details
-  have := counting_locally_finite hw
-  suffices h : ∀ z ∈ (counting ω).support, ∃ n : ℕ, 0 < n ∧ counting ω {z} = n from
-    ⟨h,fun _ hs => finite_support h hs⟩
-  intro z hz
-  apply shrink z hz
-  intro r _ hb
-  have hs : ball z r ⊆ spatial (r+‖z.1‖) := by
-    intro x hx
-    have h := (show dist x.1 z.1 ≤ dist x z from le_max_left _ _).trans (mem_ball.mp hx).le
-    rw [dist_eq_norm] at h
-    exact (norm_le_norm_sub_add x.1 z.1).trans (add_le_add_left h _)
-  obtain ⟨n,hn⟩ := (Paper.continuity_count ht hw hs hb).exists
-  rw [← hn]
-  exact Paper.integer_mass (valid_raw _ _ _ _) hs
 
 end
 end BLBC.Sweep.Local.AsWritten

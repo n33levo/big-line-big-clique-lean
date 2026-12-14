@@ -66,4 +66,3 @@ lemma graph_mean (hξ : ∀ᵐ t ∂ξ, t ∈ Icc (0:ℝ) 1) {ω : Process} {a :
 
 end
 end BLBC.Sweep.Layers
-

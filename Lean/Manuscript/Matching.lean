@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Sub
 import Mathlib.Probability.Kernel.Representation
 import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+
 /-! §10.1. Construct finite couplings by matching mass on small
 continuity sets, then couple the two remaining marginals independently. -/
 namespace BLBC.Manuscript.Coupling

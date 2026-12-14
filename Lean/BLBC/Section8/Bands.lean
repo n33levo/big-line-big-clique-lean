@@ -29,15 +29,6 @@ def tags (m p : ℕ) := Finset.range (m+1) ×ˢ Finset.range (p+1)
 
 def divisions (P : Finset Pt) (K : ℕ) := P.card/K+1
 
-lemma sum_bands (hx : InjOn Prod.fst (P : Set Pt)) (hs : ∀ x ∈ P, x ∈ square)
-    (i : Pt) (m p : ℕ) (F : Pt → ℝ) :
-    (∑ r ∈ tags m p, ∑ j ∈ band P m p i r, F j) = ∑ j ∈ partners P i, F j := by
-  apply sum_fiberwise_of_maps_to (g := tag P m p i) _ F
-  intro j hj
-  rw [tag,X_true hx]
-  exact Finset.mem_product.mpr
-    ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le (bin_le _ (progress_bounds _ _ _).2)),
-    Finset.mem_range.mpr (Nat.lt_succ_of_le (bin_le _ (hs j (mem_filter.mp hj).1).1.2))⟩
 
 lemma origin_under (P : Finset Pt) (i j : Pt) :
     Second.origin P i j = Second.point P (under P i (slope P i j)) := by
@@ -45,34 +36,6 @@ lemma origin_under (P : Finset Pt) (i j : Pt) :
   intro k hk
   simp [below,under,hk]
 
-lemma origin_dist (hs : ∀ x ∈ P, x ∈ square) (h : slope P i j ≤ slope P i k) :
-    dist (Second.origin P i k) (Second.origin P i j) ≤
-      progress P i (slope P i k) - progress P i (slope P i j) := by
-  rw [origin_under,origin_under,Prod.dist_eq,max_le_iff,Real.dist_eq,Real.dist_eq]
-  refine ⟨?_,under_bound P i h Prod.fst (fun x hx => ?_)⟩
-  · simpa only [Second.point,mul_one] using under_bound P i h (fun _ => 1) (by simp)
-  · rw [abs_of_nonneg (hs _ hx).1.1]
-    exact (hs _ hx).1.2
-
-lemma site_dist (hs : ∀ x ∈ P, x ∈ square) (hK : 0 < K)
-    (e : tag P (divisions P K) p i j = tag P (divisions P K) p i k) (q : Pt) :
-    dist (site P q (i,j)) (site P q (i,k)) < (K:ℝ) := by
-  let m := divisions P K
-  have hm : 0 < m := Nat.succ_pos _
-  have h := bin_close hm (progress_bounds P i (slope P i j)).1
-    (progress_bounds P i (slope P i k)).1 (Prod.mk.inj e).1
-  have h' : dist (Second.origin P i j) (Second.origin P i k) < 1 / (m:ℝ) := by
-    rcases le_total (slope P i k) (slope P i j) with h₁|h₁
-    · exact (origin_dist hs h₁).trans_lt (lt_of_le_of_lt (le_abs_self _) h)
-    · rw [dist_comm]
-      rw [abs_sub_comm] at h
-      exact (origin_dist hs h₁).trans_lt (lt_of_le_of_lt (le_abs_self _) h)
-  change dist ((P.card:ℝ) • (Second.origin P i j - q))
-    ((P.card:ℝ) • (Second.origin P i k - q)) < _
-  rw [dist_smul₀,Real.norm_natCast,dist_sub_right]
-  refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left h'.le (Nat.cast_nonneg _)) ?_
-  rw [← mul_div_assoc,mul_one,div_lt_iff₀ (by positivity),mul_comm]
-  exact_mod_cast (Nat.div_lt_iff_lt_mul hK).mp (Nat.lt_succ_self (P.card / K))
 
 private lemma mix_min_max {u v x y z : ℝ} (hu : 0 < u) (hv : 0 < v)
     (he : (u + v) * z = u*x + v*y) :

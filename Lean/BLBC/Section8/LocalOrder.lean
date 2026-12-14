@@ -81,4 +81,3 @@ theorem local_atom_exclusion (hp : ∀ᵐ p ∂pairCount ν, orderedEnds p)
 
 end
 end BLBC.Sweep.Local
-

@@ -27,16 +27,6 @@ def counting (ω : Process) : Measure Marked :=
 lemma atSlot_cont (h : Grid) (k : ℕ) : Continuous (fun ω => atSlot ω h k) :=
   ((place_cont h).comp (slot_cont h k)).prodMk (slot_cont h k).snd.snd
 
-lemma contribution_meas (h : Grid) (k : ℕ) : Measurable (fun ω => contribution ω h k) :=
-  Measurable.ite (occupied_open h k).measurableSet
-    (Measure.measurable_dirac.comp (atSlot_cont h k).measurable) measurable_const
-
-lemma counting_meas : Measurable counting := by
-  apply Measure.measurable_of_measurable_coe
-  intro S hs
-  simp only [counting,Measure.sum_apply _ hs]
-  exact Measurable.tsum fun h => Measurable.tsum fun k =>
-    (Measure.measurable_coe hs).comp (contribution_meas h k)
 
 variable {ω : Process} {R : ℝ}
 
@@ -71,24 +61,6 @@ lemma counting_locally_finite (hw : validLists ω) : IsLocallyFiniteMeasure (cou
   · rw [count_on hw _ (Subset.refl _)]
     exact ENNReal.sum_lt_top.mpr fun _ _ => ENNReal.sum_lt_top.mpr fun _ _ => measure_lt_top _ _
 
-lemma lintegral_on (hw : validLists ω) {F : Marked → ℝ≥0∞}
-    (hs : ∀ z, R < ‖z.1‖ → F z = 0) :
-    (∫⁻ z, F z ∂counting ω) = ∑ h ∈ box R, ∑ k ∈ Finset.range (size ω h), F (atSlot ω h k) := by
-  rw [counting,lintegral_sum_measure,tsum_eq_sum (s := box R)]
-  · refine sum_congr rfl fun h _ => ?_
-    rw [lintegral_sum_measure,tsum_eq_sum (s := Finset.range (size ω h))]
-    · exact sum_congr rfl fun k hk => by
-        rw [contribution,ite_eq_left ((hw h k).mpr (mem_range.mp hk)),lintegral_dirac]
-    · intro k hk
-      rw [contribution,ite_eq_right (mt (hw h k).mp (mt mem_range.mpr hk)),lintegral_zero_measure]
-  · intro h hh
-    rw [lintegral_sum_measure]
-    refine tsum_eq_zero_iff.mpr fun k => ?_
-    unfold contribution
-    split
-    · rw [lintegral_dirac]
-      exact hs _ (lt_of_not_ge fun he => hh (place_mem he))
-    · exact lintegral_zero_measure _
 
 end
 end BLBC.Sweep.Local

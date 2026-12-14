@@ -1,4 +1,5 @@
 import Proof.Assembly
+import Submission.PageOne
 
 /-! §§12–14 and the deduction of §1. Equation (12.1) comes before the
 measurable coefficient choice and the point mass argument. -/
@@ -169,3 +170,33 @@ theorem green70_verified : Green70Statement := green_70
 
 end
 end BLBC.AsWritten
+
+namespace Printed
+open Classical
+noncomputable section
+
+/-- The infimum in the definition of N is attained by a natural number. -/
+theorem least_threshold (ℓ k : ℕ) (hℓ : 2 ≤ ℓ) (hk : 2 ≤ k) :
+    ∃ n : ℕ, IsLeast {m | Works ℓ k m} n ∧ N ℓ k = n := by
+  have h : ∃ n, Works ℓ k n := BLBC.AsWritten.corollary_1_2 ℓ k hℓ hk
+  let n := Nat.find h
+  have hn : Works ℓ k n := Nat.find_spec h
+  have hmin : ∀ m, Works ℓ k m → n ≤ m := fun _ hm => Nat.find_min' h hm
+  refine ⟨n,⟨hn,fun {m} hm => hmin m hm⟩,?_⟩
+  unfold N
+  refine le_antisymm (sInf_le ⟨n,hn,rfl⟩) (le_sInf ?_)
+  rintro _ ⟨m,hm,rfl⟩
+  change (n:ℕ∞) ≤ (m:ℕ∞)
+  exact_mod_cast hmin m hm
+
+theorem infinity_iff (ℓ k : ℕ) : N ℓ k = ⊤ ↔ ¬∃ n, Works ℓ k n := by
+  constructor
+  · rintro h ⟨n,hn⟩
+    have hu : N ℓ k ≤ n := sInf_le ⟨n,hn,rfl⟩
+    exact (hu.trans_lt (ENat.natCast_lt_top _)).ne h
+  · intro h
+    have he : {n | Works ℓ k n} = ∅ := Set.eq_empty_of_forall_notMem fun n hn => h ⟨n,hn⟩
+    simp [N,he]
+
+end
+end Printed

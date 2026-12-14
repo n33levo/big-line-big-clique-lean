@@ -57,23 +57,6 @@ lemma square_identity (i : Test) (b : Bool) (ω : Process) (g : Grid)
   simp only [mul_inv,pow_two]
   ring
 
-theorem squares (ht : ∀ g, MeasurePreserving (shift g) (π : Measure Process) (π : Measure Process)) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ᵐ ω ∂(π : Measure Process), ∀ (i : Test) d (g : Grid) b,
-      Tendsto (fun k => ∫ x in smallCell d g, gradComp b (blow i ω (φ k).factorial) x)
-        atTop (𝓝 (volume.real (smallCell d g) * Manuscript.gradient π i b ω)) := by
-  let I := Test × ℕ × Grid × Bool
-  let a := fun (p : I) n => width p.2.1 n
-  have ha (p : I) : Tendsto (a p) atTop atTop := width_limit _
-  have hi (p : I) : Integrable (cellDerivative p.1 p.2.2.2) (π : Measure Process) := by
-    rw [cellDerivative_eq]
-    exact flux_int π _ _
-  obtain ⟨φ,hφ,hw⟩ := Spatial.averaging ht shift_zero shift_add
-    (fun p : I => cellDerivative p.1 p.2.2.2) hi a a (fun p n => a p n • p.2.2.1) ha ha
-  refine ⟨φ,hφ,?_⟩
-  filter_upwards [hw] with ω hω i d g b
-  apply ((hω (i,d,g,b)).const_mul (volume.real (smallCell d g))).congr'
-  filter_upwards [hφ.tendsto_atTop.eventually (eventually_ge_atTop (denom d))]
-    with k hk using (square_identity i b ω g hk).symm
 
 end
 end BLBC.Sweep.Local.Paper

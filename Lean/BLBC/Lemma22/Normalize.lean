@@ -45,9 +45,6 @@ lemma eq_zero_of_chartVec_zero (ch : Fin 3) (y : Fin 2 → ℝ) (h : chartVec 0 
   have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2
   ext t; fin_cases t <;> fin_cases ch <;> simp_all [chartVec]
 
-lemma map_chartVec {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (o : R) (ch : Fin 3)
-    (y : Fin 2 → R) : (fun i => f (chartVec o ch y i)) = chartVec (f o) ch (fun t => f (y t)) := by
-  ext i; fin_cases ch <;> fin_cases i <;> simp [chartVec]
 
 lemma map_det3 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (a b c : Fin 3 → R) :
     f (det3 a b c) = det3 (fun i => f (a i)) (fun i => f (b i)) (fun i => f (c i)) := by
@@ -320,8 +317,6 @@ def solSet (ch : Fin k → Fin 3) (e : Var k → Trip k) : Set (Var k → ℝ) :
   {x | (∀ i, aeval x ((fun v => eqn ch (e v)) i) = 0) ∧
     aeval x (Alg.jac fun v => eqn ch (e v)).det ≠ 0}
 
-lemma solSet_finite (ch : Fin k → Fin 3) (e : Var k → Trip k) : (solSet ch e).Finite :=
-  Alg.finite_nonsingular_solutions _
 
 namespace LabCfg
 
@@ -358,16 +353,5 @@ theorem exists_solSet (hrig : Rigid c.img) : ∃ e : Var k → Trip k, c.y ∈ s
 
 end LabCfg
 
-/-- **Finiteness of normalized rigid configurations** (Lemma 2.2, step 4).  For each `k`, only
-finitely many normalized tuples arise from rigid labelled configurations with `k + 4` points. -/
-theorem finite_normalized (k : ℕ) :
-    {N : Lab k → V3 | ∃ c : LabCfg k, Rigid c.img ∧ c.N = N}.Finite := by
-  classical
-  have hfin : (⋃ (p : (Fin k → Fin 3) × (Var k → Trip k)), (VR p.1) '' solSet p.1 p.2).Finite :=
-    Set.finite_iUnion fun p => (solSet_finite p.1 p.2).image _
-  refine hfin.subset ?_
-  rintro N ⟨c, hrig, rfl⟩
-  obtain ⟨e, he⟩ := c.exists_solSet hrig
-  exact Set.mem_iUnion.2 ⟨(c.ch, e), c.y, he, c.VR_eq_N⟩
 
 end BLBC

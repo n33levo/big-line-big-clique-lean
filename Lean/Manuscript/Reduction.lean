@@ -1,6 +1,7 @@
 import Manuscript.Residue
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+
 /-! Pages 4 and 5. Work over the field of fractions of ℤ[t], the
 rational function field ℚ(t). Adjoin the specified reciprocals first. -/
 namespace BLBC.Manuscript.Reduction

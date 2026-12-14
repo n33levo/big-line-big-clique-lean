@@ -47,8 +47,6 @@ theorem page_one_of_main (h : MainTheorem) : PageOne := by
   exact (SimpleGraph.sdiff_adj _ _ _ _).mpr
     ⟨⟨hxy,hv⟩,fun a => hne ((SimpleGraph.map_adj_apply (f := e)).mpr a)⟩
 
-theorem page_one : PageOne := page_one_of_main theorem_1_1
-
 /-- The greedy colouring step used in the converse on page 1. -/
 private theorem colour {P : Finset Pt} {D : SimpleGraph Pt} {Δ : ℕ}
     (hd : DegBound P D Δ) (S : Finset Pt) (hs : S ⊆ P) :

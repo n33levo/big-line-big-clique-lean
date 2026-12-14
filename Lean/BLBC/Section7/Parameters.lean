@@ -1,4 +1,4 @@
-import BLBC.Section7.Limit
+import BLBC.Section7.Joint
 
 /-!
 # The limiting prefix map and the matrix of moments

@@ -57,5 +57,3 @@ theorem lemma_6_2 (D : VectorMeasure ℝ Pt) [IsFiniteMeasure D.variation]
     zero_pairing _ _ _ hn (hz _ measurableSet_Iio) (hz _ measurableSet_Ioi), eNorm_zero]
 
 end BLBC.Submission
-
-#print axioms BLBC.Submission.lemma_6_2

@@ -1,4 +1,5 @@
 import Manuscript.LocalField
+
 /-! Polynomial uniqueness on overlapping strips, followed by exhaustion. -/
 namespace BLBC.Sweep.Fields.Manuscript
 open Classical MeasureTheory Filter Topology Set Metric
@@ -60,22 +61,6 @@ theorem unique_fields [IsProbabilityMeasure ξ] [NullSingletonClass ξ] {A B : M
 
 end
 
-theorem global_field [IsProbabilityMeasure ξ] [NullSingletonClass ξ]
-    (hw : Measurable w) (hc : ∀ᵐ x ∂ξ, Column f w x) :
-    ∃ M, ∀ᵐ z ∂ξ.prod unitVolume, w z = asField M z := by
-  choose A hA using field_on_inner hw hc
-  have he (k : ℕ) : asField (A k) = asField (A 0) := by
-    apply unique_fields (ξ := ξ)
-    filter_upwards [hA k,hA 0] with x hk h₀
-    filter_upwards [hk,h₀] with y hy h₀' h
-    exact (hy (inner_increasing (Nat.zero_le k) h)).symm.trans (h₀' h)
-  refine ⟨A 0,(Measure.ae_prod_iff_ae_ae
-    (measurableSet_eq_fun hw (field_cont (A 0)).measurable)).mpr ?_⟩
-  filter_upwards [ae_all_iff.mpr hA] with x hx
-  rw [unitVolume,← Measure.restrict_congr_set Ioo_ae_eq_Icc,ae_restrict_iff' measurableSet_Ioo]
-  filter_upwards [ae_all_iff.mpr hx] with y hy h
-  obtain ⟨k,hk⟩ := (eventually_inner h).exists
-  exact (hy k hk).trans (congrFun (he k) (x,y))
 
 end
 end BLBC.Sweep.Fields.Manuscript

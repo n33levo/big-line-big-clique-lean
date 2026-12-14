@@ -1,5 +1,6 @@
 import Manuscript.BlockerPairs
 import Mathlib.Analysis.Normed.Lp.ProdLp
+
 /-! §8. The Euclidean normalization on velocities, with the same ceiling
 and the same exceptional fraction as in the projected-coordinate proof. -/
 namespace BLBC.Sweep.Manuscript.Euclidean

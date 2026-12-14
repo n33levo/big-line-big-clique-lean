@@ -56,4 +56,3 @@ lemma two_anchors {a : Pt3} (ha : a ∈ normals) {u v w : ℝ} (h : x < y)
 
 end
 end BLBC.Sweep.Layers
-

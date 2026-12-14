@@ -80,4 +80,3 @@ lemma tagAt_dist (hs : ∀ x ∈ P, x ∈ square) (hl : LineBound P L) (hn : 0 <
 
 end
 end BLBC.Sweep.Local
-
