@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying arXiv paper when using this formalization."
+title: "The Big-Line-Big-Clique Conjecture is True — Lean 4 formalization"
+type: software
+authors:
+  - family-names: Sarkar
+    given-names: Neel
+repository-code: "https://github.com/n33levo/big-line-big-clique-lean"
+url: "https://arxiv.org/abs/2612.20478"
+keywords:
+  - big-line-big-clique conjecture
+  - visibility graphs
+  - discrete geometry
+  - combinatorics
+  - projective rigidity
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: article
+  title: "The Big-Line-Big-Clique Conjecture is True"
+  authors:
+    - family-names: Sarkar
+      given-names: Neel
+  journal: arXiv
+  year: 2026
+  url: "https://arxiv.org/abs/2612.20478"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.20478"
